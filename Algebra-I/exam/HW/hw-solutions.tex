@@ -1,0 +1,620 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{pifont}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\id}{\iota}
+
+\newmdenv[linecolor=black!20, linewidth=0.4pt, innertopmargin=6pt,
+    innerbottommargin=6pt, innerleftmargin=8pt, innerrightmargin=8pt,
+    backgroundcolor=gray!5]{probbox}
+
+\theoremstyle{remark}
+\newtheorem*{solution}{Solution}
+
+\titleformat{\section}[block]{\large\bfseries}{}{0pt}{}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Homework Solutions}}\\[6pt]
+    {\large Abstract Algebra I — Fraleigh 8th ed.}\\[3pt]
+    Sections 12, 13, 14, 16, 17
+\end{center}
+
+\vspace{6pt}
+\textit{Note: Among clusters of similar exercises, only the most substantive are solved.
+Omitted: \S12\#4 (trivial subst.\ into \#6), \S12\#10 (subsumed by \#12), \S13\#6 (immediate),
+\S14\#9 (subsumed by \#10), \S16\#1 (same method as \#2), \S17\#1 (trivial case of \#2).}
+
+\bigskip
+
+%=============================================================
+\section*{Section 12 — Factor Groups}
+%=============================================================
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.6}
+\begin{probbox}
+Find the order of the factor group $({\Z}_{50} \times \Z_{75})/\langle(15,15)\rangle$.
+\end{probbox}
+
+\begin{solution}
+The order of the factor group is $|\Z_{50}\times\Z_{75}|/|\langle(15,15)\rangle|$.
+We first compute $|\langle(15,15)\rangle| = \mathrm{ord}(15,15)$ in $\Z_{50}\times\Z_{75}$, which equals
+$\mathrm{lcm}\bigl(\mathrm{ord}_{\Z_{50}}(15),\,\mathrm{ord}_{\Z_{75}}(15)\bigr)$.
+\[
+    \mathrm{ord}_{\Z_{50}}(15) = \frac{50}{\gcd(15,50)} = \frac{50}{5} = 10,
+    \qquad
+    \mathrm{ord}_{\Z_{75}}(15) = \frac{75}{\gcd(15,75)} = \frac{75}{15} = 5.
+\]
+So $|\langle(15,15)\rangle| = \mathrm{lcm}(10,5) = 10$, and
+\[
+    \left|(\Z_{50}\times\Z_{75})/\langle(15,15)\rangle\right| = \frac{50\cdot 75}{10} = \boxed{375}.
+\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.8}
+\begin{probbox}
+Find the order of the factor group $(\Z_8 \times S_3)/\langle(2,(1,2,3))\rangle$.
+\end{probbox}
+
+\begin{solution}
+We compute $|\langle(2,(1,2,3))\rangle| = \mathrm{ord}\bigl(2,(1,2,3)\bigr)$ in $\Z_8\times S_3$.
+\[
+    \mathrm{ord}_{\Z_8}(2) = \frac{8}{\gcd(2,8)} = 4, \qquad
+    \mathrm{ord}_{S_3}(1,2,3) = 3 \quad \text{(since it is a 3-cycle)}.
+\]
+Hence $|\langle(2,(1,2,3))\rangle| = \mathrm{lcm}(4,3) = 12$, and
+\[
+    \left|(\Z_8\times S_3)/\langle(2,(1,2,3))\rangle\right| = \frac{8\cdot 6}{12} = \boxed{4}.
+\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.12}
+\begin{probbox}
+Give the order of $(3,1)+\langle(1,1)\rangle$ in $(\Z_4\times\Z_4)/\langle(1,1)\rangle$.
+\end{probbox}
+
+\begin{solution}
+Let $N = \langle(1,1)\rangle = \{(0,0),(1,1),(2,2),(3,3)\}$. The order of $(3,1)+N$ is the smallest
+$n \geq 1$ such that $n(3,1) \in N$, i.e., $(3n\bmod 4,\, n\bmod 4) = k(1,1)$ for some $k$, which
+requires $3n\equiv n\pmod{4}$, i.e., $2n\equiv 0\pmod{4}$, i.e., $n\equiv 0\pmod{2}$.
+
+The smallest such positive $n$ is $n = 2$. Indeed, $2(3,1) = (6\bmod 4,\, 2\bmod 4) = (2,2) = 2\cdot(1,1)\in N$.
+
+Therefore, $\mathrm{ord}\bigl((3,1)+N\bigr) = \boxed{2}$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.14}
+\begin{probbox}
+Give the order of $(2,5)+\langle(1,2)\rangle$ in $(\Z_3\times\Z_6)/\langle(1,2)\rangle$.
+\end{probbox}
+
+\begin{solution}
+Let $N = \langle(1,2)\rangle$. Since $\mathrm{ord}(1,2) = \mathrm{lcm}(3,3)=3$, we have
+$N = \{(0,0),(1,2),(2,4)\}$, so $|(\Z_3\times\Z_6)/N| = 18/3 = 6$.
+
+The order of $(2,5)+N$ is the smallest $n\geq 1$ with $n(2,5)\in N$.
+Computing $n(2,5) = (2n\bmod 3,\,5n\bmod 6)$:
+
+\medskip
+\begin{tabular}{c|c|c|c}
+$n$ & $2n\bmod 3$ & $5n\bmod 6$ & in $N$? \\
+\hline
+1 & 2 & 5 & no \\
+2 & 1 & 4 & no $(1,4)\notin N$ \\
+3 & 0 & 3 & no \\
+4 & 2 & 2 & no $(2,2)\notin N$ \\
+5 & 1 & 1 & no \\
+6 & 0 & 0 & yes $(0,0)\in N$ \\
+\end{tabular}
+\medskip
+
+Therefore, $\mathrm{ord}\bigl((2,5)+N\bigr) = \boxed{6}$.
+In particular, $(2,5)+N$ generates the entire factor group.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.32}
+\begin{probbox}
+Let $H$ be a normal subgroup of a group $G$, and let $m=(G:H)$.
+Show that $a^m\in H$ for every $a\in G$.
+\end{probbox}
+
+\begin{solution}
+Consider the natural homomorphism $\gamma: G\to G/H$ defined by $\gamma(a) = aH$.
+The factor group $G/H$ has order $m$. By Lagrange's theorem, the order of every
+element of $G/H$ divides $|G/H| = m$, so $(aH)^m = a^m H = H$ in $G/H$,
+which means precisely that $a^m\in H$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.33}
+\begin{probbox}
+Show that an intersection of normal subgroups of a group $G$ is again a normal subgroup of $G$.
+\end{probbox}
+
+\begin{solution}
+Let $\{N_i\}_{i\in I}$ be a (possibly infinite) family of normal subgroups of $G$, and set
+$N = \bigcap_{i\in I} N_i$. We already know $N$ is a subgroup (intersection of subgroups is a subgroup).
+To verify normality: let $g\in G$ and $n\in N$. Since $n\in N_i$ for every $i$, and each $N_i\trianglelefteq G$,
+we have $gng^{-1}\in N_i$ for every $i$. Hence $gng^{-1}\in\bigcap_{i\in I} N_i = N$, so $N\trianglelefteq G$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 12.36}
+\begin{probbox}
+Show that if a finite group $G$ has exactly one subgroup $H$ of a given order, then $H$ is a normal subgroup of $G$.
+\end{probbox}
+
+\begin{solution}
+Let $|H| = s$. For any $g\in G$, the conjugate $gHg^{-1}$ is a subgroup of $G$ with $|gHg^{-1}| = |H| = s$
+(conjugation is an automorphism, hence preserves order). By the uniqueness assumption, $gHg^{-1} = H$.
+Since $g\in G$ was arbitrary, $H\trianglelefteq G$.
+\end{solution}
+
+%=============================================================
+\section*{Section 13 — Factor-Group Computations and Simple Groups}
+%=============================================================
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.4}
+\begin{probbox}
+Classify $(\Z_4\times\Z_8)/\langle(1,2)\rangle$ according to the fundamental theorem.
+\end{probbox}
+
+\begin{solution}
+Since $\mathrm{ord}(1,2) = \mathrm{lcm}(4,4) = 4$, the subgroup $N = \langle(1,2)\rangle$ has order 4 and
+the quotient has order $32/4 = 8$.
+
+Define $\phi: \Z_4\times\Z_8 \to \Z_8$ by $\phi(a,b) = b - 2a \pmod{8}$, where we compute $2a$ as
+an integer and reduce mod 8. This is well-defined: replacing $a$ by $a+4$ gives $b - 2(a+4) \equiv b - 2a\pmod{8}$.
+
+\textit{Homomorphism}: $\phi(a+a', b+b') = (b+b') - 2(a+a') = (b-2a)+(b'-2a') = \phi(a,b)+\phi(a',b')$.
+
+\textit{Kernel}: $\phi(a,b)=0$ iff $b\equiv 2a\pmod{8}$. In $\Z_4\times\Z_8$, this gives
+\[N = \{(0,0),(1,2),(2,4),(3,6)\} = \langle(1,2)\rangle.\]
+
+\textit{Surjectivity}: $\phi(0,c) = c$ for any $c\in\Z_8$.
+
+By the First Isomorphism Theorem,
+\[\boxed{(\Z_4\times\Z_8)/\langle(1,2)\rangle \cong \Z_8.}\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.8}
+\begin{probbox}
+Classify $(\Z\times\Z\times\Z)/\langle(1,1,1)\rangle$ according to the fundamental theorem.
+\end{probbox}
+
+\begin{solution}
+Define $\phi: \Z^3 \to \Z^2$ by $\phi(a,b,c) = (a-b,\, b-c)$.
+
+\textit{Homomorphism}: Componentwise, $\phi(a+a',b+b',c+c') = \phi(a,b,c)+\phi(a',b',c')$.
+
+\textit{Kernel}: $a-b=0$ and $b-c=0$, i.e., $a=b=c$. So $\ker\phi = \{(n,n,n)\mid n\in\Z\} = \langle(1,1,1)\rangle$.
+
+\textit{Surjectivity}: Given $(m,n)\in\Z^2$, take $\phi(m+n,\,n,\,0) = (m,n)$.
+
+By the First Isomorphism Theorem,
+\[\boxed{(\Z\times\Z\times\Z)/\langle(1,1,1)\rangle \cong \Z\times\Z.}\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.12}
+\begin{probbox}
+Classify $(\Z\times\Z\times\Z)/\langle(3,3,3)\rangle$ according to the fundamental theorem.
+\end{probbox}
+
+\begin{solution}
+Define $\phi: \Z^3 \to \Z\times\Z\times\Z_3$ by
+\[\phi(a,b,c) = (a-b,\; b-c,\; a\bmod 3).\]
+
+\textit{Homomorphism}: Each component is linear, and reduction mod 3 is a ring homomorphism, so $\phi$ is a group homomorphism.
+
+\textit{Kernel}: We need $a-b=0$, $b-c=0$, and $a\equiv 0\pmod{3}$. The first two conditions give $a=b=c$; the third gives $a=3k$ for some $k\in\Z$. Thus $\ker\phi = \{(3k,3k,3k)\mid k\in\Z\} = \langle(3,3,3)\rangle$.
+
+\textit{Surjectivity}: Given $(m,n,r)\in\Z\times\Z\times\Z_3$ (with $r\in\{0,1,2\}$), take
+$(a,b,c) = (r,\,r-m,\,r-m-n)$: then $a-b=m$, $b-c=n$, and $a\bmod 3 = r$.
+
+By the First Isomorphism Theorem,
+\[\boxed{(\Z\times\Z\times\Z)/\langle(3,3,3)\rangle \cong \Z\times\Z\times\Z_3.}\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.14}
+\begin{probbox}
+Classify $(\Z\times\Z\times\Z_2)/\langle(1,1,1)\rangle$ according to the fundamental theorem.
+\end{probbox}
+
+\begin{solution}
+Note that in $G = \Z\times\Z\times\Z_2$, we have $\langle(1,1,1)\rangle = \{(n,n,n\bmod 2)\mid n\in\Z\}$,
+which is infinite cyclic.
+
+Define $\phi: G \to \Z\times\Z_2$ by
+\[\phi(a,b,c) = \bigl(a-b,\; (c - b) \bmod 2\bigr),\]
+where $b\bmod 2$ denotes the reduction of the integer $b$ modulo 2.
+
+\textit{Homomorphism}: Immediate from linearity.
+
+\textit{Kernel}: $a - b = 0$ and $(c - b) \equiv 0 \pmod{2}$. So $a = b$ and $c\equiv b\pmod{2}$.
+An element $(b,b,c)$ with $c\equiv b\pmod{2}$ satisfies $c = b\bmod 2$, giving exactly $(n,n,n\bmod 2)$
+for $n = b$. Hence $\ker\phi = \langle(1,1,1)\rangle$.
+
+\textit{Surjectivity}: For any $(m,r)\in\Z\times\Z_2$, $\phi(m,0,r) = (m, r - 0) = (m,r)$.
+
+By the First Isomorphism Theorem,
+\[\boxed{(\Z\times\Z\times\Z_2)/\langle(1,1,1)\rangle \cong \Z\times\Z_2.}\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.16}
+\begin{probbox}
+Find both the center and the commutator subgroup of $\Z_3\times S_3$.
+\end{probbox}
+
+\begin{solution}
+\textbf{Center.}
+For a direct product, $Z(G_1\times G_2) = Z(G_1)\times Z(G_2)$.
+Since $\Z_3$ is abelian, $Z(\Z_3) = \Z_3$.
+Since $S_3$ is nonabelian — e.g., $(1,2)(1,3) = (1,3,2)$ while $(1,3)(1,2) = (1,2,3)$ —
+one checks that no non-identity element commutes with all of $S_3$, so $Z(S_3) = \{e\}$.
+Therefore,
+\[Z(\Z_3\times S_3) = \Z_3\times\{e\} \cong \Z_3.\]
+
+\textbf{Commutator Subgroup.}
+For a direct product, $[G_1\times G_2,\, G_1\times G_2] = [G_1,G_1]\times[G_2,G_2]$.
+(Every commutator $[(a_1,a_2),(b_1,b_2)] = ([a_1,b_1],[a_2,b_2])$, and the commutator subgroup is generated by all such elements.)
+
+Since $\Z_3$ is abelian, $[\Z_3,\Z_3] = \{0\}$.
+For $S_3$: the quotient $S_3/A_3\cong\Z_2$ is abelian, so $[S_3,S_3]\leq A_3$.
+One can verify directly that $(1,2,3) = [(1,2),(2,3)]$ is a commutator, so $[S_3,S_3]$
+contains $(1,2,3)$, which generates $A_3$. Thus $[S_3,S_3] = A_3\cong\Z_3$.
+
+Therefore,
+\[[\Z_3\times S_3,\; \Z_3\times S_3] = \{0\}\times A_3 \cong \Z_3.\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.36}
+\begin{probbox}
+Show that if a finite group $G$ contains a nontrivial subgroup of index 2 in $G$, then $G$ is not simple.
+\end{probbox}
+
+\begin{solution}
+Let $H\leq G$ with $[G:H]=2$. We claim $H\trianglelefteq G$.
+Let $g\in G$. The left cosets of $H$ partition $G$ into exactly two cosets: $H$ and $gH$ (for any $g\notin H$).
+Equally the right cosets are $H$ and $Hg$. Since there are only two cosets, $gH$ must equal the unique
+non-$H$ left coset, and similarly $Hg$ is the unique non-$H$ right coset; both equal $G\setminus H$.
+Hence $gH = G\setminus H = Hg$ for all $g\in G$, so $H\trianglelefteq G$.
+
+Since $H$ is nontrivial and $[G:H] = 2 > 1$ means $H\neq G$, the subgroup $H$ is a proper nontrivial
+normal subgroup of $G$. Therefore $G$ is not simple.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.37}
+\begin{probbox}
+Let $\phi: G\to G'$ be a group homomorphism, and let $N$ be a normal subgroup of $G$.
+Show that $\phi[N]$ is a normal subgroup of $\phi[G]$.
+\end{probbox}
+
+\begin{solution}
+We already know $\phi[N]$ is a subgroup of $\phi[G]$ (image of a subgroup under a homomorphism is a subgroup).
+
+To verify normality in $\phi[G]$: let $\phi(g)\in\phi[G]$ and $\phi(n)\in\phi[N]$ be arbitrary.
+Then
+\[\phi(g)\,\phi(n)\,\phi(g)^{-1} = \phi(g)\,\phi(n)\,\phi(g^{-1}) = \phi(gng^{-1}).\]
+Since $N\trianglelefteq G$, we have $gng^{-1}\in N$, so $\phi(gng^{-1})\in\phi[N]$.
+Hence $\phi[N]\trianglelefteq\phi[G]$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 13.38}
+\begin{probbox}
+Let $\phi: G\to G'$ be a group homomorphism, and let $N'$ be a normal subgroup of $G'$.
+Show that $\phi^{-1}[N']$ is a normal subgroup of $G$.
+\end{probbox}
+
+\begin{solution}
+We know $\phi^{-1}[N']$ is a subgroup of $G$ (preimage of a subgroup is a subgroup).
+
+Let $a\in\phi^{-1}[N']$ and $g\in G$. Then $\phi(a)\in N'$. Since $N'\trianglelefteq G'$,
+\[\phi(gag^{-1}) = \phi(g)\,\phi(a)\,\phi(g)^{-1} \in N'.\]
+Therefore $gag^{-1}\in\phi^{-1}[N']$, so $\phi^{-1}[N']\trianglelefteq G$.
+\end{solution}
+
+%=============================================================
+\section*{Section 14 — Group Action on a Set}
+%=============================================================
+
+%-------------------------------------------------------------
+\subsection*{Exercise 14.6}
+\begin{probbox}
+Let $G = X = S_3$ and make $X$ a $G$-set via conjugation: $\sigma * \tau = \sigma\tau\sigma^{-1}$.
+Find all orbits of $X$ under this action.
+\end{probbox}
+
+\begin{solution}
+The orbits under conjugation are exactly the conjugacy classes of $S_3$.
+Write $S_3 = \{\id,(1\,2),(1\,3),(2\,3),(1\,2\,3),(1\,3\,2)\}$.
+
+\textbf{Class of $\id$}: $\sigma\id\sigma^{-1} = \id$ for all $\sigma$, so $\{\id\}$ is a conjugacy class.
+
+\textbf{Class of $(1\,2)$}: Conjugating a transposition $(a\,b)$ by $\sigma$ yields $(\sigma(a)\,\sigma(b))$, hence all transpositions are conjugate.
+\[(1\,2)\leftrightarrow (1\,3)\leftrightarrow (2\,3).\]
+
+\textbf{Class of $(1\,2\,3)$}: Conjugating a $k$-cycle gives a $k$-cycle. The two 3-cycles are inverse to each other; one checks $(1\,2)(1\,2\,3)(1\,2)^{-1} = (1\,3\,2)$, so both are conjugate.
+
+The three orbits are:
+\[O_1 = \{\id\},\qquad O_2 = \{(1\,2),(1\,3),(2\,3)\},\qquad O_3 = \{(1\,2\,3),(1\,3\,2)\}.\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 14.8}
+\begin{probbox}
+Let $G = U = \{z\in\C\mid |z|=1\}$ and $X = \C$, with action $z\cdot w = zw$.
+Find all orbits of this action, and find $X_G = \{w\in X\mid gw = w\ \forall g\in G\}$.
+\end{probbox}
+
+\begin{solution}
+\textbf{Orbits.}
+For $w\in\C$, the orbit $Gw = \{zw\mid z\in U\} = \{w'\in\C\mid |w'| = |w|\}$,
+since multiplying by $z\in U$ preserves absolute value and every $w'$ with $|w'|=|w|$ can be written as
+$w' = (w'/w)\cdot w$ with $|w'/w|=1$ (assuming $w\neq 0$).
+\begin{itemize}
+    \item The orbit of $0$ is $\{0\}$.
+    \item For $w\neq 0$, the orbit is the circle $\{w'\in\C\mid |w'|=|w|\}$ of radius $|w|$.
+\end{itemize}
+
+\textbf{Fixed-point set $X_G$.}
+We need $zw = w$ for every $z\in U$. Since $U$ contains elements $z\neq 1$ (for instance $z = -1$),
+this forces $w(z-1) = 0$ for all $z\in U$, hence $w = 0$.
+Therefore $X_G = \{0\}$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 14.10}
+\begin{probbox}
+Let $G$ be a group of order 9 and suppose $|X| = 10$.
+For each possible action of $G$ on $X$, give a list of the orbit sizes (largest to smallest).
+\end{probbox}
+
+\begin{solution}
+By the Orbit-Stabilizer Theorem, each orbit size divides $|G| = 9$, so each orbit has size $1$, $3$, or $9$.
+
+Since $G$ has order $9 = 3^2$, it is a $p$-group. By the fixed-point congruence
+(Theorem 14.19 in the text), $|X|\equiv |X_G|\pmod{3}$, where $X_G$ is the set of fixed points.
+As $|X| = 10\equiv 1\pmod{3}$, the number of fixed points satisfies $|X_G|\equiv 1\pmod{3}$.
+Possible values: $|X_G|\in\{1, 4, 7, 10\}$, leaving $|X|-|X_G|\in\{9,6,3,0\}$ non-fixed elements,
+each partitioned into orbits of size 3 or 9.
+
+Enumerating:
+\begin{itemize}
+    \item $|X_G|=1$: remaining 9 elements form one orbit of size 9 \emph{or} three orbits of size 3.
+    Orbit size lists: $\mathbf{\{9,1\}}$ and $\mathbf{\{3,3,3,1\}}$.
+    \item $|X_G|=4$: remaining 6 non-fixed elements, partitioned into orbits of size 3 or 9.
+    Only $6 = 3+3$ works. Orbit list: $\mathbf{\{3,3,1,1,1,1\}}$.
+    \item $|X_G|=7$: remaining 3 non-fixed elements form one orbit of size 3.
+    Orbit list: $\mathbf{\{3,1,1,1,1,1,1,1\}}$.
+    \item $|X_G|=10$: trivial action. Orbit list: $\mathbf{\{1,1,1,1,1,1,1,1,1,1\}}$.
+\end{itemize}
+There are exactly \textbf{five} possible orbit-size lists.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 14.19}
+\begin{probbox}
+Let $X$ be a $G$-set. Show that $G$ acts faithfully on $X$ if and only if no two distinct elements
+of $G$ have the same action on each element of $X$.
+\end{probbox}
+
+\begin{solution}
+The action induces a homomorphism $\phi: G\to S_X$ defined by $\phi(g) = \sigma_g$, where $\sigma_g(x) = gx$.
+$G$ acts \emph{faithfully} means $\phi$ is injective, i.e., $\ker\phi = \{e\}$.
+
+The condition ``no two distinct elements of $G$ have the same action on each element of $X$'' means:
+$g_1 x = g_2 x$ for all $x\in X$ implies $g_1 = g_2$.
+This is equivalent to: $\sigma_{g_1} = \sigma_{g_2}$ implies $g_1 = g_2$, i.e., $\phi$ is injective.
+
+These two conditions are identical, so the equivalence holds.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 14.20}
+\begin{probbox}
+Let $X$ be a $G$-set and $Y\subseteq X$. Let $G_Y = \{g\in G\mid gy = y\ \forall y\in Y\}$.
+Show that $G_Y$ is a subgroup of $G$.
+\end{probbox}
+
+\begin{solution}
+We verify the subgroup axioms.
+
+\textit{Identity}: $ey = y$ for all $y$, so $e\in G_Y$.
+
+\textit{Closure}: If $g_1,g_2\in G_Y$, then for any $y\in Y$:
+$(g_1g_2)y = g_1(g_2 y) = g_1 y = y$.
+So $g_1g_2\in G_Y$.
+
+\textit{Inverses}: If $g\in G_Y$ and $y\in Y$, then $gy = y$, so
+$g^{-1}y = g^{-1}(gy) = (g^{-1}g)y = ey = y$.
+Hence $g^{-1}\in G_Y$.
+
+Therefore $G_Y\leq G$. \qed
+\end{solution}
+
+%=============================================================
+\section*{Section 16 — Isomorphism Theorems}
+%=============================================================
+
+%-------------------------------------------------------------
+\subsection*{Exercise 16.2}
+\begin{probbox}
+Let $\phi: \Z_{18}\to\Z_{12}$ be the homomorphism where $\phi(1) = 10$.
+\begin{enumerate}[label=(\alph*)]
+    \item Find the kernel $K$ of $\phi$.
+    \item List the cosets in $\Z_{18}/K$, showing the elements in each coset.
+    \item Find the group $\phi[\Z_{18}]$.
+    \item Give the correspondence between $\Z_{18}/K$ and $\phi[\Z_{18}]$ given by the map $\mu$ of Theorem 16.2 (First Isomorphism Theorem).
+\end{enumerate}
+\end{probbox}
+
+\begin{solution}
+Since $\phi$ is a homomorphism determined by $\phi(1) = 10$, we have $\phi(k) = 10k\bmod 12$.
+
+\textbf{(a)} $K = \ker\phi = \{k\in\Z_{18}\mid 10k\equiv 0\pmod{12}\}$.
+This requires $12\mid 10k$, i.e., $\dfrac{12}{\gcd(12,10)}\mid k$, i.e., $6\mid k$.
+Hence $K = \{0, 6, 12\} = \langle 6\rangle$.
+
+\textbf{(b)} Since $|K| = 3$, there are $18/3 = 6$ cosets:
+\begin{align*}
+0+K &= \{0,6,12\},\\
+1+K &= \{1,7,13\},\\
+2+K &= \{2,8,14\},\\
+3+K &= \{3,9,15\},\\
+4+K &= \{4,10,16\},\\
+5+K &= \{5,11,17\}.
+\end{align*}
+
+\textbf{(c)} $\phi[\Z_{18}] = \{10k\bmod 12\mid k = 0,1,\ldots,5\} = \{0,10,8,6,4,2\} = \langle 2\rangle\leq\Z_{12}$.
+This is the subgroup of even residues mod 12, isomorphic to $\Z_6$.
+
+\textbf{(d)} The isomorphism $\mu: \Z_{18}/K\to\phi[\Z_{18}]$ is $\mu(k+K) = 10k\bmod 12$:
+\[
+\mu(0+K)=0,\quad\mu(1+K)=10,\quad\mu(2+K)=8,\quad\mu(3+K)=6,\quad\mu(4+K)=4,\quad\mu(5+K)=2.
+\]
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 16.7}
+\begin{probbox}
+Show directly from the definition of a normal subgroup that if $H$ and $N$ are subgroups of $G$
+and $N$ is normal in $G$, then $H\cap N$ is normal in $H$.
+\end{probbox}
+
+\begin{solution}
+Let $h\in H$ and $x\in H\cap N$. We must show $hxh^{-1}\in H\cap N$.
+
+\textit{Closure in $H$}: Since $h, x\in H$ and $H$ is a subgroup, $hxh^{-1}\in H$.
+
+\textit{Closure in $N$}: Since $x\in N$ and $N\trianglelefteq G$, and $h\in H\leq G$, we have $hxh^{-1}\in N$.
+
+Thus $hxh^{-1}\in H\cap N$. Since $h\in H$ was arbitrary, $H\cap N\trianglelefteq H$. \qed
+\end{solution}
+
+%=============================================================
+\section*{Section 17 — Sylow Theorems}
+%=============================================================
+
+%-------------------------------------------------------------
+\subsection*{Exercise 17.2}
+\begin{probbox}
+A Sylow 3-subgroup of a group of order 54 has order $n_1$. Determine $n_1$.
+\end{probbox}
+
+\begin{solution}
+$54 = 2\cdot 3^3$. The Sylow 3-subgroups have order $3^3 = \boxed{27}$.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 17.5}
+\begin{probbox}
+Find all Sylow 3-subgroups of $S_4$ and demonstrate that they are all conjugate.
+\end{probbox}
+
+\begin{solution}
+$|S_4| = 24 = 2^3\cdot 3$. By the First Sylow Theorem, Sylow 3-subgroups have order 3;
+by the Third Sylow Theorem, their count $s$ satisfies $s\equiv 1\pmod{3}$ and $s\mid 8$,
+giving $s\in\{1,4\}$. We exhibit 4 distinct ones.
+
+Every subgroup of order 3 is cyclic, generated by an element of order 3. The elements of order 3
+in $S_4$ are exactly the 3-cycles, of which there are $\binom{4}{3}\cdot 2 = 8$. Each subgroup
+of order 3 contains exactly 2 such elements (a 3-cycle and its inverse), giving
+$4$ distinct Sylow 3-subgroups:
+\begin{align*}
+P_1 &= \{e,(1\,2\,3),(1\,3\,2)\},\\
+P_2 &= \{e,(1\,2\,4),(1\,4\,2)\},\\
+P_3 &= \{e,(1\,3\,4),(1\,4\,3)\},\\
+P_4 &= \{e,(2\,3\,4),(2\,4\,3)\}.
+\end{align*}
+
+\textbf{Conjugacy.}
+By the Second Sylow Theorem, all Sylow $p$-subgroups are conjugate; we also verify directly.
+Using the rule $\sigma(a_1\,\cdots\,a_k)\sigma^{-1} = (\sigma(a_1)\,\cdots\,\sigma(a_k))$:
+\begin{align*}
+(1\,4)\,P_1\,(1\,4)^{-1} &= \{e,(4\,2\,3),(4\,3\,2)\} = \{e,(2\,3\,4),(2\,4\,3)\} = P_4,\\
+(1\,4)(1\,2)\,P_1\,[(1\,4)(1\,2)]^{-1} &= P_2,\\
+(1\,4)(1\,3)\,P_1\,[(1\,4)(1\,3)]^{-1} &= P_3.
+\end{align*}
+Hence all four Sylow 3-subgroups lie in the same conjugacy class.
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 17.14}
+\begin{probbox}
+Let $H$ be a subgroup of $G$. Show that $N[H] = \{g\in G\mid gHg^{-1} = H\}$ is a subgroup of $G$
+directly, without invoking the isotropy-subgroup theorem.
+\end{probbox}
+
+\begin{solution}
+\textit{Identity}: $eHe^{-1} = H$, so $e\in N[H]$.
+
+\textit{Closure}: Let $g_1,g_2\in N[H]$. Then
+\[(g_1g_2)H(g_1g_2)^{-1} = g_1(g_2 H g_2^{-1})g_1^{-1} = g_1 H g_1^{-1} = H,\]
+so $g_1g_2\in N[H]$.
+
+\textit{Inverses}: Let $g\in N[H]$, so $gHg^{-1} = H$. Multiplying on the left by $g^{-1}$ and on
+the right by $g$ gives $H = g^{-1}Hg$, i.e., $g^{-1}H(g^{-1})^{-1} = H$, so $g^{-1}\in N[H]$.
+
+Therefore $N[H]\leq G$. \qed
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 17.15}
+\begin{probbox}
+Let $G$ be a finite group and let primes $p$ and $q\neq p$ divide $|G|$.
+Prove that if $G$ has precisely one Sylow $p$-subgroup, it is a normal subgroup, so $G$ is not simple.
+\end{probbox}
+
+\begin{solution}
+Let $P$ be the unique Sylow $p$-subgroup of $G$. For any $g\in G$, the conjugate $gPg^{-1}$ is also
+a Sylow $p$-subgroup (conjugation is an automorphism and hence preserves both the group structure and
+the order $|P|$). By uniqueness, $gPg^{-1} = P$ for all $g\in G$, so $P\trianglelefteq G$.
+
+Write $|G| = p^n m$ with $p\nmid m$. Since $q\mid |G|$ and $q\neq p$, we have $m > 1$, so $|P| = p^n < |G|$
+and $P$ is a proper subgroup. As $|P| = p^n \geq p \geq 2$, $P$ is nontrivial.
+Hence $P$ is a proper nontrivial normal subgroup of $G$, so $G$ is not simple. \qed
+\end{solution}
+
+%-------------------------------------------------------------
+\subsection*{Exercise 17.16}
+\begin{probbox}
+Show that every group of order 45 has a normal subgroup of order 9.
+\end{probbox}
+
+\begin{solution}
+$45 = 3^2\cdot 5$. By the Third Sylow Theorem, the number $s_3$ of Sylow 3-subgroups satisfies
+\[s_3 \equiv 1\pmod{3} \quad\text{and}\quad s_3 \mid 5.\]
+The divisors of 5 are 1 and 5. We check: $1\equiv 1\pmod{3}$ \checkmark, but $5\equiv 2\pmod{3}$ \ding{55}.
+Therefore $s_3 = 1$.
+
+The unique Sylow 3-subgroup $P$ satisfies $gPg^{-1} = P$ for all $g\in G$
+(by the same argument as Exercise 17.15), so $P\trianglelefteq G$. Since $|P| = 9$,
+every group of order 45 has a normal subgroup of order 9. \qed
+\end{solution}
+
+\end{document}

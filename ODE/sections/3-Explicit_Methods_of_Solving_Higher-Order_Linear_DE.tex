@@ -1159,13 +1159,11 @@ The corresponding homogeneous equation: \[
 The method of undetermined coefficients is quite straightforward, but its application is also restricted. Thus we seek a general method that applies in all cases. Let a nonhomogeneous linear differential equation be
 \begin{equation}
     \label{eq:vop-nonhomog}
-    \tag{3.4.1}
     a_0(x)y'' + a_1(x)y' + a_2(x)y = F(x)
 \end{equation}
 The corresponding homogeneous equation is
 \begin{equation}
     \label{eq:vop-homog}
-    \tag{3.4.2}
     a_0(x)y'' + a_1(x)y' + a_2(x)y = 0
 \end{equation}
 Suppose the complimentary functions \[
@@ -1202,7 +1200,7 @@ Substituting into \eqref{eq:vop-nonhomog},
     \end{split}
 \end{equation*}
 Since $y_1$ and $y_2$ are solutions of \eqref{eq:vop-homog}, we get \[
-     v_1(x)y_1(x) + v_2(x)y_2(x) = \frac{F(x)}{a_0(x)}
+     v_1'(x)y_1'(x) + v_2'(x)y_2'(x) = \frac{F(x)}{a_0(x)}
 \]
 Now, $v_1$ and $v_2$ have to be chosen such that the following system of equation is satisfied:
 \begin{align}
@@ -1265,6 +1263,446 @@ Now,
 Therefore, a particular integral $y_p$ of \eqref{eq:vop-nonhomog} is defined by \[
     y_p = v_1(x)y_1(x) + v_2(x)y_2(x)
 \] where $v_1$ and $v_2$ are defined by \eqref{eq:vop-system}.
+
+\vspace{10pt}
+\Note[Method of Variation of Parameters]{
+    To find a particular integral $y_p$ of $a_0(x)y'' + a_1(x)y' + a_2(x)y = F(x)$,
+    given that the complementary function $y_c = c_1y_1(x) + c_2y_2(x)$ is known:
+    \begin{enumerate}
+        \item Assume $y_p = v_1(x)y_1(x) + v_2(x)y_2(x)$.
+        \item Solve the system \eqref{eq:vop-system} for $v_1'(x)$ and $v_2'(x)$ by Cramer's rule:
+            \[
+                v_1'(x) = -\frac{F(x)y_2(x)}{a_0(x)\,W[y_1(x),y_2(x)]}, \qquad
+                v_2'(x) = \frac{F(x)y_1(x)}{a_0(x)\,W[y_1(x),y_2(x)]}
+            \]
+        \item Integrate to obtain $v_1(x)$ and $v_2(x)$, setting all constants of integration to zero.
+        \item Then $y_p = v_1(x)y_1(x) + v_2(x)y_2(x)$ and the general solution is $y = y_c + y_p$.
+    \end{enumerate}
+    The method extends to the $n$th-order case with complementary function $y_c = c_1y_1 + \cdots + c_ny_n$:
+    assume $y_p = v_1y_1 + \cdots + v_ny_n$, impose the $n-1$ auxiliary conditions
+    $\sum_{k=1}^n v_k' y_k^{(j)} = 0$ for $j = 0, \ldots, n-2$, together with the basic
+    condition $\sum_{k=1}^n v_k' y_k^{(n-1)} = F/a_0$. This gives a linear system for
+    $v_1', \ldots, v_n'$ whose determinant of coefficients is precisely the Wronskian
+    $W[y_1, \ldots, y_n] \neq 0$.
+}
+
+%%%%%%%%%%%%%
+%  Examples  %
+%%%%%%%%%%%%%
+\vspace{20pt}
+\subsubsection{Examples}
+\lineskip
+
+\Example{
+    Solve the differential equation
+    \[
+        y'' + y = \tan x
+    \]
+}{
+    The corresponding homogeneous equation $y'' + y = 0$ has auxiliary equation $m^2 + 1 = 0$, giving $m = \pm i$. Thus
+    \[
+        y_c = c_1\sin x + c_2\cos x, \qquad y_1 = \sin x,\; y_2 = \cos x.
+    \]
+    Note that the nonhomogeneous term $\tan x$ is not a UC function, so the method of undetermined coefficients does not apply. The Wronskian is
+    \[
+        W[y_1, y_2] = \begin{vmatrix} \sin x & \cos x \\ \cos x & -\sin x \end{vmatrix}
+        = -\sin^2 x - \cos^2 x = -1.
+    \]
+    We assume $y_p = v_1(x)\sin x + v_2(x)\cos x$ and impose the system \eqref{eq:vop-system}:
+    \begin{align*}
+        v_1'(x)\sin x + v_2'(x)\cos x &= 0, \\
+        v_1'(x)\cos x - v_2'(x)\sin x &= \tan x.
+    \end{align*}
+    Solving (Cramer's rule with $W = -1$):
+    \begin{align*}
+        v_1'(x) &= -\frac{\tan x \cdot \cos x}{-1} = \sin x, \\
+        v_2'(x) &= -\frac{\tan x \cdot \sin x}{1} = -\frac{\sin^2 x}{\cos x} = \cos x - \sec x.
+    \end{align*}
+    Integrating:
+    \begin{align*}
+        v_1(x) &= -\cos x, \\
+        v_2(x) &= \sin x - \ln|\sec x + \tan x|.
+    \end{align*}
+    Therefore,
+    \begin{align*}
+        y_p &= (-\cos x)\sin x + (\sin x - \ln|\sec x + \tan x|)\cos x \\
+            &= -\sin x\cos x + \sin x\cos x - \cos x\ln|\sec x + \tan x| \\
+            &= -\cos x\ln|\sec x + \tan x|.
+    \end{align*}
+    The general solution is \[
+        \boxed{y = c_1\sin x + c_2\cos x - \cos x\ln|\sec x + \tan x|}
+    \]
+}
+
+\Example{
+    Solve the differential equation
+    \[
+        y''' - 6y'' + 11y' - 6y = e^x
+    \]
+}{
+    The auxiliary equation $m^3 - 6m^2 + 11m - 6 = (m-1)(m-2)(m-3) = 0$ gives $m = 1, 2, 3$, so
+    \[
+        y_c = c_1 e^x + c_2 e^{2x} + c_3 e^{3x}, \qquad y_1 = e^x,\; y_2 = e^{2x},\; y_3 = e^{3x}.
+    \]
+    The Wronskian is
+    \[
+        W[y_1, y_2, y_3] = e^{6x}
+        \begin{vmatrix}
+            1 & 1 & 1 \\
+            1 & 2 & 3 \\
+            1 & 4 & 9
+        \end{vmatrix} = 2e^{6x}.
+    \]
+    We assume $y_p = v_1 e^x + v_2 e^{2x} + v_3 e^{3x}$ and impose conditions analogous to \eqref{eq:vop-system}. After imposing two auxiliary conditions, the basic condition gives the system
+    \begin{align*}
+        v_1' e^x    + v_2' e^{2x}  + v_3' e^{3x}  &= 0, \\
+        v_1' e^x    + 2v_2' e^{2x} + 3v_3' e^{3x} &= 0, \\
+        v_1' e^x    + 4v_2' e^{2x} + 9v_3' e^{3x} &= e^x.
+    \end{align*}
+    Solving by Cramer's rule:
+    \begin{align*}
+        v_1'(x) &= \frac{1}{2e^{6x}}
+        \begin{vmatrix}
+            0 & e^{2x} & e^{3x} \\
+            0 & 2e^{2x} & 3e^{3x} \\
+            e^x & 4e^{2x} & 9e^{3x}
+        \end{vmatrix} = \frac{e^{6x}}{2e^{6x}} = \frac{1}{2}, \\[6pt]
+        v_2'(x) &= \frac{1}{2e^{6x}}
+        \begin{vmatrix}
+            e^x & 0 & e^{3x} \\
+            e^x & 0 & 3e^{3x} \\
+            e^x & e^x & 9e^{3x}
+        \end{vmatrix} = \frac{-2e^{5x}}{2e^{6x}} = -e^{-x}, \\[6pt]
+        v_3'(x) &= \frac{1}{2e^{6x}}
+        \begin{vmatrix}
+            e^x & e^{2x} & 0 \\
+            e^x & 2e^{2x} & 0 \\
+            e^x & 4e^{2x} & e^x
+        \end{vmatrix} = \frac{e^{4x}}{2e^{6x}} = \frac{e^{-2x}}{2}.
+    \end{align*}
+    Integrating (constants set to zero):
+    \[
+        v_1 = \frac{x}{2}, \qquad v_2 = e^{-x}, \qquad v_3 = -\frac{e^{-2x}}{4}.
+    \]
+    Therefore,
+    \[
+        y_p = \frac{x}{2}e^x + e^{-x} \cdot e^{2x} - \frac{e^{-2x}}{4} \cdot e^{3x}
+            = \frac{x}{2}e^x + e^x - \frac{e^x}{4} = \frac{x}{2}e^x + \frac{3}{4}e^x.
+    \]
+    Since $\tfrac{3}{4}e^x$ is already a solution of the homogeneous equation, it is absorbed into $c_1$, giving the general solution \[
+        \boxed{y = c_1 e^x + c_2 e^{2x} + c_3 e^{3x} + \frac{1}{2}xe^x}
+    \]
+}
+
+\Example{
+    Find the general solution of
+    \[
+        (x^2+1)y'' - 2xy' + 2y = 6(x^2+1)^2
+    \]
+    given that $y_1 = x$ and $y_2 = x^2 - 1$ are linearly independent solutions of the corresponding homogeneous equation (cf.\ Example 3.1.8).
+}{
+    The complementary function is $y_c = c_1 x + c_2(x^2-1)$. We assume
+    \[
+        y_p = v_1(x)\cdot x + v_2(x)\cdot(x^2-1).
+    \]
+    The Wronskian is
+    \[
+        W[x,\, x^2-1] = \begin{vmatrix} x & x^2-1 \\ 1 & 2x \end{vmatrix}
+        = 2x^2 - (x^2-1) = x^2+1.
+    \]
+    With $a_0(x) = x^2+1$ and $F(x) = 6(x^2+1)^2$, the system \eqref{eq:vop-system} becomes
+    \begin{align*}
+        x\,v_1' + (x^2-1)\,v_2' &= 0, \\
+        v_1' + 2x\,v_2' &= \frac{6(x^2+1)^2}{x^2+1} = 6(x^2+1).
+    \end{align*}
+    Solving:
+    \begin{align*}
+        v_1'(x) &= \frac{1}{x^2+1}
+        \begin{vmatrix}
+            0 & x^2-1 \\
+            6(x^2+1) & 2x
+        \end{vmatrix}
+        = \frac{-6(x^2-1)(x^2+1)}{x^2+1} = -6(x^2-1), \\[4pt]
+        v_2'(x) &= \frac{1}{x^2+1}
+        \begin{vmatrix}
+            x & 0 \\
+            1 & 6(x^2+1)
+        \end{vmatrix}
+        = \frac{6x(x^2+1)}{x^2+1} = 6x.
+    \end{align*}
+    Integrating:
+    \[
+        v_1 = -2x^3 + 6x, \qquad v_2 = 3x^2.
+    \]
+    Therefore,
+    \[
+        y_p = (-2x^3+6x)\cdot x + 3x^2\cdot(x^2-1) = -2x^4+6x^2+3x^4-3x^2 = x^4+3x^2.
+    \]
+    The general solution is \[
+        \boxed{y = c_1 x + c_2(x^2-1) + x^4 + 3x^2}
+    \]
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Cauchy-Euler Equation     %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{The Cauchy-Euler Equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Equation and Method           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Equation and the Method of Solution}
+
+The \textbf{Cauchy-Euler equation} (also called the equidimensional equation) of order $n$ is
+\begin{equation}
+    \label{eq:cauchy-euler}
+    \tag{3.5.1}
+    a_0 x^n y^{(n)} + a_1 x^{n-1} y^{(n-1)} + \cdots + a_{n-1} x y' + a_n y = F(x),
+\end{equation}
+where $a_0, a_1, \ldots, a_n$ are real constants. The characteristic feature is that each term on the left is a constant multiple of $x^k d^k y/dx^k$ for some $k$.
+
+\Theorem{Reduction to Constant Coefficients}{
+The transformation $x = e^t$ (assuming $x > 0$) reduces the Cauchy-Euler equation \eqref{eq:cauchy-euler} to a linear equation with constant coefficients.
+}
+
+\textbf{Proof (second-order case):} Consider
+\begin{equation}
+    \label{eq:cauchy-euler-2nd}
+    \tag{3.5.2}
+    a_0 x^2 y'' + a_1 x y' + a_2 y = F(x).
+\end{equation}
+Let $x = e^t$, so $t = \ln x$. Then
+\[
+    \frac{dy}{dx} = \frac{dy}{dt}\frac{dt}{dx} = \frac{1}{x}\frac{dy}{dt}
+    \implies x\frac{dy}{dx} = \frac{dy}{dt}.
+\]
+\[
+    \frac{d^2y}{dx^2} = \frac{1}{x}\frac{d}{dx}\!\left(\frac{dy}{dt}\right) - \frac{1}{x^2}\frac{dy}{dt}
+    = \frac{1}{x^2}\!\left(\frac{d^2y}{dt^2} - \frac{dy}{dt}\right)
+    \implies x^2\frac{d^2y}{dx^2} = \frac{d^2y}{dt^2} - \frac{dy}{dt}.
+\]
+Substituting into \eqref{eq:cauchy-euler-2nd}:
+\[
+    a_0\!\left(\frac{d^2y}{dt^2} - \frac{dy}{dt}\right) + a_1\frac{dy}{dt} + a_2 y = G(t),
+\]
+or
+\begin{equation}
+    \tag{3.5.3}
+    a_0 y'' + (a_1 - a_0)y' + a_2 y = G(t), \qquad G(t) = F(e^t),
+\end{equation}
+which has constant coefficients. \qquad $\square$
+
+\vspace{6pt}
+\textbf{General rule.} Under $x = e^t$ (assuming $x>0$), the term $x^n \dfrac{d^n y}{dx^n}$ transforms according to the following four-step procedure:
+\begin{enumerate}
+    \item Form $r(r-1)(r-2)\cdots(r-n+1)$.
+    \item Expand as a polynomial of degree $n$ in $r$.
+    \item Replace each $r^k$ by $\dfrac{d^k y}{dt^k}$.
+    \item The result equals $x^n \dfrac{d^n y}{dx^n}$.
+\end{enumerate}
+
+\noindent In particular:
+\begin{align*}
+    x\,\frac{dy}{dx} &= \frac{dy}{dt} \\[4pt]
+    x^2\frac{d^2y}{dx^2} &= \frac{d^2y}{dt^2} - \frac{dy}{dt} \\[4pt]
+    x^3\frac{d^3y}{dx^3} &= \frac{d^3y}{dt^3} - 3\frac{d^2y}{dt^2} + 2\frac{dy}{dt}
+\end{align*}
+
+\Note{
+    If $x < 0$, use the substitution $x = -e^t$ instead. Unless stated otherwise, we assume $x > 0$.
+}
+
+%%%%%%%%%%%%%
+%  Examples  %
+%%%%%%%%%%%%%
+\vspace{20pt}
+\subsubsection{Examples}
+\lineskip
+
+\Example{
+    Solve
+    \begin{equation}
+        \tag{A}
+        \label{eq:ce-ex1}
+        x^2 y'' - 2xy' + 2y = x^3
+    \end{equation}
+}{
+    Let $x = e^t$ ($x > 0$), $t = \ln x$. Using the identities above:
+    \[
+        x^2y'' - 2xy' + 2y = x^3 \implies (y'' - y') - 2y' + 2y = e^{3t}
+        \implies y'' - 3y' + 2y = e^{3t}.
+    \]
+    \textbf{Complementary function:} AE $m^2 - 3m + 2 = (m-1)(m-2) = 0 \Rightarrow m = 1, 2$, so
+    $y_c = c_1 e^t + c_2 e^{2t}$.\\[4pt]
+    \textbf{Particular integral:} Assume $y_p = Ae^{3t}$; then $y_p'' - 3y_p' + 2y_p = (9A-9A+2A)e^{3t} = 2Ae^{3t} = e^{3t}$,
+    giving $A = \tfrac{1}{2}$. General solution in $t$:
+    \[
+        y = c_1 e^t + c_2 e^{2t} + \tfrac{1}{2}e^{3t}.
+    \]
+    Returning to $x$ via $e^t = x$: \[
+        \boxed{y = c_1 x + c_2 x^2 + \tfrac{1}{2}x^3}
+    \]
+}
+
+\Example{
+    Solve
+    \begin{equation}
+        \tag{B}
+        \label{eq:ce-ex2}
+        x^3 y''' - 4x^2 y'' + 8xy' - 8y = 4\ln x \quad (x>0)
+    \end{equation}
+}{
+    Let $x = e^t$. Using $x^3 y''' = y''' - 3y'' + 2y'$:
+    \begin{align*}
+        (y''' - 3y'' + 2y') - 4(y'' - y') + 8y' - 8y &= 4t \\
+        y''' - 7y'' + 14y' - 8y &= 4t.
+    \end{align*}
+    \textbf{AE:} $m^3 - 7m^2 + 14m - 8 = (m-1)(m-2)(m-4) = 0 \Rightarrow m = 1, 2, 4$, so
+    \[
+        y_c = c_1 e^t + c_2 e^{2t} + c_3 e^{4t}.
+    \]
+    \textbf{PI:} Assume $y_p = At + B$ (UC set of $t$). Then $y_p' = A$, $y_p'' = y_p''' = 0$:
+    \[
+        0 - 0 + 14A - 8(At+B) = 4t \implies -8At + (14A-8B) = 4t.
+    \]
+    Equating coefficients: $-8A = 4 \Rightarrow A = -\tfrac{1}{2}$; $14A - 8B = 0 \Rightarrow B = -\tfrac{7}{8}$.
+    General solution in $t$:
+    \[
+        y = c_1 e^t + c_2 e^{2t} + c_3 e^{4t} - \tfrac{1}{2}t - \tfrac{7}{8}.
+    \]
+    Returning to $x$ ($e^t = x$, $t = \ln x$): \[
+        \boxed{y = c_1 x + c_2 x^2 + c_3 x^4 - \tfrac{1}{2}\ln x - \tfrac{7}{8}}
+    \]
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Statements and Proofs: Second-Order Homogeneous Linear DE       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{Statements and Proofs of Theorems on the Second-Order Homogeneous Linear Equation}
+
+We now present detailed proofs of the basic theorems concerning the second-order
+homogeneous linear differential equation
+\begin{equation}
+    \label{eq:second-order-proof}
+    \tag{3.6.1}
+    a_0(x)y'' + a_1(x)y' + a_2(x)y = 0,
+\end{equation}
+where $a_0, a_1, a_2$ are continuous real functions on $a \le x \le b$ and $a_0(x) \neq 0$
+on this interval. We make use of the following basic results:
+
+\Theorem{Basic Existence and Uniqueness (Theorem A)}{
+Given any $x_0 \in [a,b]$ and constants $c_0, c_1$, there exists a unique solution $f$ of
+\eqref{eq:second-order-proof} such that $f(x_0) = c_0$ and $f'(x_0) = c_1$, defined on all of $[a,b]$.
+In particular, the unique solution with $f(x_0) = f'(x_0) = 0$ is identically zero.
+}
+
+We also use the standard results from linear algebra:
+\begin{itemize}
+    \item \textbf{Theorem B:} Two homogeneous linear equations in two unknowns have a nontrivial solution iff the determinant of coefficients is zero.
+    \item \textbf{Theorem C:} Two linear equations in two unknowns have a unique solution iff the determinant of coefficients is nonzero.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Main Theorems with Proofs %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\vspace{10pt}
+\subsubsection{Main Theorems}
+
+\Theorem{Linear Combinations of Solutions}{
+\\\textbf{Hypothesis:} Let $f_1$ and $f_2$ be any two solutions of \eqref{eq:second-order-proof} on $[a,b]$,
+and let $c_1, c_2$ be arbitrary constants.\\~\\
+\textbf{Conclusion:} $c_1 f_1 + c_2 f_2$ is also a solution of \eqref{eq:second-order-proof} on $[a,b]$.\\~\\
+\textbf{Proof:} Let $f = c_1 f_1 + c_2 f_2$. Then $f'' = c_1 f_1'' + c_2 f_2''$, etc.
+Substituting into the left member of \eqref{eq:second-order-proof}:
+\[
+a_0 f'' + a_1 f' + a_2 f
+= c_1(a_0 f_1'' + a_1 f_1' + a_2 f_1) + c_2(a_0 f_2'' + a_1 f_2' + a_2 f_2) = 0,
+\]
+since each bracket is zero ($f_1, f_2$ are solutions). \qquad $\square$
+}
+
+\Theorem{Existence of a Linearly Independent Pair}{
+\\\textbf{Hypothesis:} Equation \eqref{eq:second-order-proof} on $[a,b]$.\\~\\
+\textbf{Conclusion:} There exist two linearly independent solutions of \eqref{eq:second-order-proof} on $[a,b]$.\\~\\
+\textbf{Proof:} Fix $x_0 \in [a,b]$. By Theorem A, there exist unique solutions:
+\[
+    f_1: \quad f_1(x_0) = 1,\; f_1'(x_0) = 0;
+    \qquad
+    f_2: \quad f_2(x_0) = 0,\; f_2'(x_0) = 1.
+\]
+Suppose $f_1, f_2$ were linearly dependent. Then $c_1 f_1 + c_2 f_2 = 0$ for some
+$(c_1, c_2) \neq (0,0)$. Evaluating at $x_0$:
+$c_1 \cdot 1 + c_2 \cdot 0 = 0$ and $c_1 \cdot 0 + c_2 \cdot 1 = 0$,
+so $c_1 = c_2 = 0$, a contradiction. Hence $f_1, f_2$ are linearly independent. \qquad $\square$
+}
+
+\Theorem{Wronskian Criterion}{
+Two solutions $f_1, f_2$ of \eqref{eq:second-order-proof} are linearly independent on $[a,b]$ if and
+only if $W(f_1, f_2)(x) \neq 0$ for some $x \in [a,b]$.\\~\\
+\textbf{Proof} (via the equivalent Theorem 3.6.4 below): Two solutions are linearly \emph{dependent}
+on $[a,b]$ iff $W(f_1, f_2)(x) = 0$ for all $x \in [a,b]$.\\[4pt]
+\emph{Part 1} ($W \equiv 0 \Rightarrow$ dependent): Suppose $W(f_1,f_2)(x) = 0$ for all $x$.
+At any $x_0 \in [a,b]$, the determinant of the system
+\[
+    c_1 f_1(x_0) + c_2 f_2(x_0) = 0, \quad c_1 f_1'(x_0) + c_2 f_2'(x_0) = 0
+\]
+equals $W(f_1,f_2)(x_0) = 0$. By Theorem B, a nontrivial solution $(c_1, c_2) \neq (0,0)$ exists.
+Define $f = c_1 f_1 + c_2 f_2$; then $f(x_0) = 0$ and $f'(x_0) = 0$, so by Theorem A,
+$f \equiv 0$ on $[a,b]$. Hence $f_1$ and $f_2$ are linearly dependent.\\[4pt]
+\emph{Part 2} (dependent $\Rightarrow W \equiv 0$): If $c_1 f_1 + c_2 f_2 \equiv 0$ for some
+$(c_1,c_2) \neq (0,0)$, then also $c_1 f_1' + c_2 f_2' \equiv 0$. For any $x_0$, evaluating both
+relations gives a homogeneous system with nontrivial solution $(c_1, c_2)$, so by Theorem B,
+$W(f_1, f_2)(x_0) = 0$. Since $x_0$ is arbitrary, $W \equiv 0$. \qquad $\square$
+}
+
+\Theorem{Abel's Identity — Wronskian Is All-Zero or Never-Zero}{
+The Wronskian of two solutions $f_1, f_2$ of \eqref{eq:second-order-proof} is either identically zero on
+$[a,b]$ or is never zero on $[a,b]$.\\~\\
+\textbf{Proof:} If $f_1, f_2$ are linearly dependent, $W \equiv 0$ (by Part 2 above).
+Now suppose $f_1, f_2$ are linearly independent. Set $W(x) = W(f_1, f_2)(x)$. Differentiating:
+\[
+    W'(x) =
+    \begin{vmatrix} f_1' & f_2' \\ f_1' & f_2' \end{vmatrix}
+    +
+    \begin{vmatrix} f_1 & f_2 \\ f_1'' & f_2'' \end{vmatrix}
+    =
+    \begin{vmatrix} f_1 & f_2 \\ f_1'' & f_2'' \end{vmatrix}.
+\]
+Since $f_1, f_2$ satisfy \eqref{eq:second-order-proof}, $f_i'' = -\tfrac{a_1}{a_0} f_i' - \tfrac{a_2}{a_0} f_i$. Substituting and
+simplifying (the $a_2/a_0$ terms cancel because the row becomes proportional):
+\[
+    W'(x) = -\frac{a_1(x)}{a_0(x)} W(x).
+\]
+This is a separable first-order ODE for $W$. Integrating from $x_0$ to $x$:
+\begin{equation}
+    \tag{3.6.2}\label{eq:abel}
+    W(x) = W(x_0)\exp\!\left[-\int_{x_0}^{x}\frac{a_1(t)}{a_0(t)}\,dt\right] \qquad \text{(Abel's formula).}
+\end{equation}
+Since the exponential is never zero, $W(x) = 0 \Leftrightarrow W(x_0) = 0$. If $W(x_0) = 0$ for some $x_0$, then
+$W \equiv 0$ and by Theorem 3.6.3 the solutions are linearly dependent, contradicting our
+assumption. Hence $W(x_0) \neq 0$ for all $x_0$, i.e.\ $W$ is never zero. \qquad $\square$
+}
+
+\Theorem{General Solution from a Fundamental Set}{
+\\\textbf{Hypothesis:} Let $f_1, f_2$ be any two linearly independent solutions of \eqref{eq:second-order-proof} on $[a,b]$.\\~\\
+\textbf{Conclusion:} Every solution $f$ of \eqref{eq:second-order-proof} can be expressed as
+$f = c_1 f_1 + c_2 f_2$ for some constants $c_1, c_2$.\\~\\
+\textbf{Proof:} Fix $x_0 \in [a,b]$. Consider the algebraic system for $k_1, k_2$:
+\[
+    k_1 f_1(x_0) + k_2 f_2(x_0) = f(x_0), \qquad
+    k_1 f_1'(x_0) + k_2 f_2'(x_0) = f'(x_0).
+\]
+The determinant of coefficients is $W(f_1,f_2)(x_0) \neq 0$ (by Theorems 3.6.3 and 3.6.4).
+By Theorem C, this system has a unique solution $k_1 = c_1, k_2 = c_2$.
+Define $g = c_1 f_1 + c_2 f_2$; then $g(x_0) = f(x_0)$ and $g'(x_0) = f'(x_0)$. By Theorem A
+(uniqueness), $f \equiv g$ on $[a,b]$. \qquad $\square$
+}
 
 
 

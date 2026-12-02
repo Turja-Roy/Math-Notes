@@ -1,0 +1,451 @@
+\documentclass[10pt, twoside]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{mdframed}
+
+\setlist{noitemsep, topsep=2pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{3pt}{1pt}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+
+\newmdenv[linecolor=black!30, linewidth=0.5pt, innertopmargin=3pt, innerbottommargin=3pt, innerleftmargin=5pt, innerrightmargin=5pt]{keybox}
+\newmdenv[linecolor=blue!40, linewidth=0.5pt, innertopmargin=3pt, innerbottommargin=3pt, innerleftmargin=5pt, innerrightmargin=5pt]{thmbox}
+\newmdenv[linecolor=red!40, linewidth=0.5pt, innertopmargin=3pt, innerbottommargin=3pt, innerleftmargin=5pt, innerrightmargin=5pt]{warnbox}
+
+\newcommand{\Def}[2]{\textbf{#1.} #2}
+\newcommand{\Thm}[2]{\textit{\textbf{Theorem} (#1).} #2}
+\newcommand{\Cor}[1]{\textit{\textbf{Corollary.}} #1}
+\newcommand{\Lemma}[2]{\textit{\textbf{Lemma} (#1).} #2}
+\newcommand{\Key}[1]{\begin{keybox}#1\end{keybox}}
+\newcommand{\Alert}[1]{\begin{warnbox}\textbf{Warning:} #1\end{warnbox}}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Abstract Algebra I — Exam Summary}}\\[2pt]
+    {\small Cumulative review in sequence}
+\end{center}
+
+\begin{multicols}{2}
+
+%==========================================================
+    \section{Sets, Relations, Functions}
+%==========================================================
+
+    \Def{Equivalence Relation}{$\sim$ on $S$ is reflexive, symmetric, transitive. Equivalence class: $[a] = \{x \in S \mid x \sim a\}$.}
+
+    \Thm{Equiv. Relations $\leftrightarrow$ Partitions}{$\sim$ on $S$ gives a partition of $S$ into disjoint equivalence classes; conversely each partition defines an equivalence relation.}
+
+    \Def{Congruence mod $n$}{$x \equiv y \pmod{n} \iff n \mid (x-y)$.}
+
+    \Def{Bijection}{$f : A \to B$ injective + surjective. If bijection exists, $|A| = |B|$.}
+
+%==========================================================
+    \section{Binary Operations and Groups}
+%==========================================================
+
+    \Def{Binary Operation}{$* : S \times S \to S$. $H \subseteq S$ is \emph{closed} under $*$ if $a,b \in H \implies a*b \in H$.}
+
+    \Key{
+        \Def{Group}{$\langle G, * \rangle$ satisfying:
+            \begin{enumerate}[label=$\mathcal{G}_\arabic*$:]
+                \item Associativity: $(a*b)*c = a*(b*c)$
+                \item Identity: $\exists\, e \in G,\ \forall x,\; e*x = x*e = x$
+                \item Inverses: $\forall a,\; \exists\, a' \in G,\; a*a' = a'*a = e$
+            \end{enumerate}
+        $G$ is \textbf{Abelian} if $\forall a,b,\; a*b = b*a$.}
+    }
+
+    \textbf{Key elementary facts:}
+    \begin{itemize}
+        \item Identity and inverses are unique.
+        \item $(ab)^{-1} = b^{-1}a^{-1}$.
+        \item Left/right cancellation holds: $ab = ac \implies b = c$.
+        \item $ax = b$ and $ya = b$ each have unique solutions.
+        \item Left identity + left inverses $\implies$ full group axioms.
+    \end{itemize}
+
+    \Def{Notation}{Multiplicative: identity $e$, inverse $a^{-1}$, power $a^n$. Additive (always Abelian): identity $0$, inverse $-a$, power $na$.}
+
+    \Def{Isomorphism}{$\phi : G_1 \to G_2$ bijective with $\phi(a*b) = \phi(a)*\phi(b)$. Write $G_1 \cong G_2$.}
+
+%==========================================================
+    \section{Examples of Groups}
+%==========================================================
+
+    \textbf{Abelian:} $\langle \Z, + \rangle$, $\langle \Q, + \rangle$, $\langle \R, + \rangle$, $\langle \C, + \rangle$, $\langle \Z_n, +_n \rangle$, $U$ (circle group), $U_n$ ($n$th roots of unity), $\Z_m \times \Z_n$, vector spaces under $+$.
+
+    \textbf{Nonabelian:} $GL_n(\R)$ (invertible $n\times n$ matrices under $\times$), $S_n$ (symmetric group, $|S_n|=n!$), $D_n$ (dihedral group, $|D_n|=2n$).
+
+    \textbf{Isomorphisms to know:}
+    \begin{itemize}
+        \item $U_n \cong \Z_n$ (via $e^{2\pi i k/n} \leftrightarrow k$).
+        \item $U \cong \R_{2\pi}$ (circle group $\cong$ reals mod $2\pi$).
+        \item $D_3 \cong S_3$ (smallest nonabelian group, order 6).
+        \item $V = \Z_2 \times \Z_2$ (Klein 4-group): every nonidentity element has order 2; NOT isomorphic to $\Z_4$.
+    \end{itemize}
+
+    \subsection{Dihedral Group $D_n$}
+    $D_n = \{\iota, \rho, \rho^2, \dots, \rho^{n-1}, \mu, \mu\rho, \dots, \mu\rho^{n-1}\}$, $|D_n| = 2n$.
+    \begin{itemize}
+        \item $\rho(k) = k+_n 1$ (rotation), $\mu(k) = -k$ (reflection).
+        \item $\rho^n = \iota$, $\mu^2 = \iota$, $(\rho^k)^{-1} = \rho^{n-k}$.
+        \item \textbf{Key relation:} $\rho^k \mu = \mu \rho^{n-k}$ (move $\mu$ left, flip exponent).
+        \item $(\mu\rho^k)^{-1} = \mu\rho^k$ (every reflection is its own inverse).
+        \item $D_n$ is nonabelian for $n \geq 3$.
+    \end{itemize}
+
+%==========================================================
+    \section{Subgroups}
+%==========================================================
+
+    \Def{Subgroup}{$H \leq G$ if $H$ is a group under $G$'s operation. $\{e\}$ is trivial, $G$ is improper.}
+
+    \Key{
+        \textbf{Subgroup Tests:}
+        \begin{itemize}
+            \item \textbf{Two-step:} $H \neq \emptyset$, closed, contains inverses.
+            \item \textbf{One-step:} $H \neq \emptyset$ and $a,b \in H \implies ab^{-1} \in H$.
+            \item \textbf{Finite:} $H$ nonempty finite subset $\implies$ closure suffices.
+        \end{itemize}
+    }
+
+    \Thm{Intersection}{The intersection of any nonempty collection of subgroups of $G$ is a subgroup of $G$.}
+
+    \Alert{Union of subgroups is generally NOT a subgroup (e.g., $2\Z \cup 3\Z \not\leq \Z$).}
+
+    \Def{Cyclic subgroup generated by $g$}{$\langle g \rangle = \{g^n \mid n \in \Z\}$, the smallest subgroup containing $g$.}
+
+    \Def{Order of $g$}{$|\langle g \rangle|$; equivalently the smallest $n > 0$ with $g^n = e$ (if exists), else infinite order.}
+
+%==========================================================
+    \section{Cyclic Groups}
+%==========================================================
+
+    \Def{Cyclic Group}{$G = \langle g \rangle$ for some $g \in G$.}
+
+    \Key{
+        \Thm{Classification of Cyclic Groups}{Every cyclic group is isomorphic to $\Z$ (infinite order) or $\Z_n$ (order $n$). In particular there is exactly one cyclic group of each order up to isomorphism.}
+    }
+
+    \Thm{Cyclic $\implies$ Abelian}{Converse fails: $V = \Z_2 \times \Z_2$ is Abelian but not cyclic.}
+
+    \Thm{Subgroups of Cyclic Groups}{Every subgroup of a cyclic group is cyclic.}
+
+    \Key{
+        \Thm{Subgroups of $\Z_n$}{In $G = \langle g \rangle$ of order $n$, the element $g^s$ generates a subgroup of order $n/\gcd(n,s)$. $\langle g^s \rangle = \langle g^t \rangle \iff \gcd(n,s)=\gcd(n,t)$. For each divisor $d$ of $n$, there is exactly one subgroup of order $d$ (generated by $g^{n/d}$).}
+
+        \Cor{$g^r$ is a generator of $G = \langle g \rangle$ of order $n$ iff $\gcd(r,n) = 1$.}
+    }
+
+    \textbf{Order formula in $\Z_n$:} $\text{ord}(r) = n/\gcd(n,r)$.
+
+    \textbf{Order of $k$-cycle in $S_n$:} $k$.
+
+    \textbf{Order in direct product:} $\text{ord}(a_1,\dots,a_r) = \text{lcm}(\text{ord}(a_1),\dots,\text{ord}(a_r))$.
+
+%==========================================================
+    \section{Generating Sets \& Cayley Digraphs}
+%==========================================================
+
+    \Def{Generated subgroup}{$\langle a_i \mid i \in I \rangle$ = all finite products of integer powers of the $a_i$ = smallest subgroup containing all $a_i$.}
+
+    \textbf{Cayley digraph:} Vertex per element; arc of type $s$ from $g$ to $gs$ for each generator $s$.
+    \begin{itemize}
+        \item Connected, exactly one arc of each type per vertex.
+        \item If $s^2 = e$: undirected edge.
+    \end{itemize}
+
+%==========================================================
+    \section{Permutation Groups}
+%==========================================================
+
+    \Def{Permutation}{Bijection $\sigma : A \to A$. $S_A$ = group of all permutations of $A$. $S_n = S_{\{1,\dots,n\}}$, $|S_n| = n!$.}
+
+    \Def{Cycle notation}{$(a_1, a_2, \dots, a_k)$ sends $a_i \mapsto a_{i+1}$, $a_k \mapsto a_1$. Disjoint cycles commute. Inverse: reverse the cycle.}
+
+    \textbf{Transpositions:} 2-cycles. Every permutation = product of transpositions; parity (even/odd) is well-defined.
+
+    \Key{
+        \Thm{Parity Invariance}{No permutation can be both even and odd. A $k$-cycle = product of $k-1$ transpositions $\implies k$-cycle is even iff $k$ is odd.}
+
+        \Def{Alternating Group}{$A_n$ = all even permutations of $S_n$, $|A_n| = n!/2$.}
+
+        \Thm{$A_n$ simple for $n \geq 5$}{$A_n$ has no proper nontrivial normal subgroup for $n \geq 5$.}
+    }
+
+    \subsection{Homomorphisms}
+
+    \Def{Homomorphism}{$\phi : G \to G'$ with $\phi(ab) = \phi(a)\phi(b)$. Bijective homomorphism = isomorphism.}
+
+    \Key{
+        \Thm{Properties of Homomorphisms}{Let $\phi : G \to G'$ be a homomorphism.
+            \begin{enumerate}
+                \item $\phi(e) = e'$
+                \item $\phi(a^{-1}) = \phi(a)^{-1}$
+                \item $H \leq G \implies \phi[H] \leq G'$
+                \item $K' \leq G' \implies \phi^{-1}[K'] \leq G$
+        \end{enumerate}}
+    }
+
+    \Def{Kernel}{$\ker(\phi) = \{x \in G \mid \phi(x) = e'\} \leq G$.}
+
+    \Cor{$\phi$ injective $\iff \ker(\phi) = \{e\}$.}
+
+    \subsection{Cayley's Theorem}
+
+    \Key{
+        \Thm{Cayley's Theorem}{Every group is isomorphic to a group of permutations.}
+        \textit{Proof idea:} Map $x \mapsto \lambda_x$ (left multiplication by $x$) is an injective homomorphism $G \to S_G$.
+    }
+
+%==========================================================
+    \section{Direct Products \& Finitely Generated Abelian Groups}
+%==========================================================
+
+    \Def{Direct Product}{$G_1 \times G_2 \times \cdots \times G_n$: componentwise operation. $|(G_1 \times \cdots \times G_n)| = |G_1| \cdots |G_n|$.}
+
+    \Key{
+        \Thm{$\Z_m \times \Z_n \cong \Z_{mn} \iff \gcd(m,n)=1$}{More generally, $\prod \Z_{m_i} \cong \Z_{m_1 \cdots m_n}$ iff all $m_i$ are pairwise coprime.}
+    }
+
+    \Key{
+        \Thm{Fundamental Theorem of Finitely Generated Abelian Groups}{
+            \textbf{Primary Factor Form:} Every f.g.\ Abelian group is isomorphic to
+            \[
+                \Z_{p_1^{r_1}} \times \cdots \times \Z_{p_n^{r_n}} \times \underbrace{\Z \times \cdots \times \Z}_{\text{Betti number}}
+            \]
+            where $p_i$ are primes (not necessarily distinct). The decomposition is unique up to rearrangement.
+
+            \textbf{Invariant Factor Form:} Also isomorphic to $\Z_{d_1} \times \cdots \times \Z_{d_k} \times \Z^s$ where $d_i \geq 2$ and $d_i \mid d_{i+1}$.
+        }
+    }
+
+    \textbf{To classify Abelian groups of order $n$:} Factor $n = p_1^{a_1} \cdots p_r^{a_r}$; for each $p_i^{a_i}$ list all partitions of $a_i$; take all combinations.
+
+    \Thm{Indecomposable finite Abelian groups}{Exactly the $\Z_{p^r}$ for prime $p$, $r \geq 1$.}
+
+    \Thm{}{If $m \mid |G|$ for finite Abelian $G$, then $G$ has a subgroup of order $m$.}
+
+    \Thm{}{Every Abelian group of square-free order is cyclic.}
+
+%==========================================================
+    \section{Cosets and Lagrange's Theorem}
+%==========================================================
+
+    \Def{Left Coset}{$aH = \{ah \mid h \in H\}$. Right coset: $Ha = \{ha \mid h \in H\}$.}
+
+    \textbf{Cosets partition $G$; all have the same size as $H$.}
+
+    \Key{
+        \Thm{Lagrange's Theorem}{If $H \leq G$ finite, then $|H|$ divides $|G|$.
+            \[|G| = [G:H] \cdot |H|\]
+        where $[G:H]$ = number of left cosets of $H$ in $G$ (\textbf{index}).}
+    }
+
+    \textbf{Corollaries of Lagrange:}
+    \begin{itemize}
+        \item Every group of prime order is cyclic ($\cong \Z_p$).
+        \item Order of any element divides $|G|$.
+        \item Hence $g^{|G|} = e$ for all $g \in G$.
+    \end{itemize}
+
+    \Alert{Converse of Lagrange fails in general: $A_4$ has order 12 but no subgroup of order 6. (True for finite Abelian groups.)}
+
+    \Thm{Multiplicativity of Index}{$K \leq H \leq G$: $[G:K] = [G:H][H:K]$.}
+
+    \Thm{Cosets of $\ker(\phi)$}{For $\phi : G \to G'$ homomorphism: $a,b$ in same coset of $\ker(\phi) \iff \phi(a)=\phi(b)$. Left and right cosets of $\ker(\phi)$ coincide.}
+
+%==========================================================
+    \section{Normal Subgroups and Factor Groups}
+%==========================================================
+
+    \Key{
+        \Def{Normal Subgroup}{$H \trianglelefteq G$ if $gH = Hg$ for all $g \in G$, equivalently $ghg^{-1} \in H$ for all $g \in G$, $h \in H$, equivalently $gHg^{-1} = H$ for all $g \in G$.}
+    }
+
+    \textbf{Normal subgroups arise as:}
+    \begin{itemize}
+        \item Kernels of homomorphisms.
+        \item Subgroups of index 2.
+        \item Every subgroup of an Abelian group.
+        \item $A_n \trianglelefteq S_n$ (kernel of sign map).
+        \item $SL(n,\R) \trianglelefteq GL(n,\R)$ (kernel of det).
+        \item $Z(G) \trianglelefteq G$ (center is always normal).
+    \end{itemize}
+
+    \Thm{Coset multiplication is well-defined $\iff H \trianglelefteq G$}{$(aH)(bH) = (ab)H$.}
+
+    \Def{Factor (Quotient) Group}{If $H \trianglelefteq G$, then $G/H = \{aH \mid a \in G\}$ is a group under coset multiplication. $|G/H| = [G:H] = |G|/|H|$.}
+
+    \textbf{Key examples of factor groups:}
+    \begin{itemize}
+        \item $\Z/n\Z \cong \Z_n$.
+        \item $G/\{e\} \cong G$, $G/G \cong \{e\}$.
+        \item $S_n/A_n \cong \Z_2$.
+        \item $G = H \times K$: $G/H' \cong K$ where $H' = \{(h,e)\}$.
+        \item Cyclic $G$, $N \leq G$ $\implies$ $G/N$ cyclic.
+    \end{itemize}
+
+    \Def{Natural homomorphism}{$\gamma : G \to G/H$, $\gamma(x) = xH$, has $\ker(\gamma) = H$.}
+
+    \Def{Simple Group}{Nontrivial group with no proper nontrivial normal subgroup. $A_n$ simple for $n \geq 5$.}
+
+    \Def{Maximal Normal Subgroup}{Normal $M \neq G$ not properly contained in any other proper normal subgroup.}
+    \Thm{}{$M$ maximal normal $\iff G/M$ is simple.}
+
+    \subsection{Center and Commutator Subgroup}
+
+    \Def{Center}{$Z(G) = \{z \in G \mid zg = gz,\; \forall g \in G\}$. Always $\trianglelefteq G$.}
+
+    \Def{Commutator Subgroup}{$C = [G,G]$ = subgroup generated by all $aba^{-1}b^{-1}$.}
+
+    \Key{
+        \Thm{Commutator Subgroup}{$C \trianglelefteq G$; $G/C$ is Abelian; if $N \trianglelefteq G$ then $G/N$ Abelian $\iff C \leq N$.}
+    }
+
+%==========================================================
+    \section{The Three Isomorphism Theorems}
+%==========================================================
+
+    \Key{
+        \Thm{First Isomorphism Theorem (FIT)}{Let $\phi : G \to G'$ be a homomorphism with $K = \ker(\phi)$. Then
+            \[G/K \cong \phi[G]\]
+        via $\mu : G/K \to \phi[G]$, $\mu(gK) = \phi(g)$. The diagram $G \xrightarrow{\gamma} G/K \xrightarrow{\mu} \phi[G]$ commutes.}
+    }
+
+    \textbf{FIT strategy:} To show $G/N \cong H$, find a surjective homomorphism $\phi : G \to H$ with $\ker(\phi) = N$.
+
+    \Thm{Lattice Lemma}{If $N \trianglelefteq G$, there is a bijection between normal subgroups of $G$ containing $N$ and normal subgroups of $G/N$.}
+
+    \Key{
+        \Thm{Second Isomorphism Theorem}{$H \leq G$, $N \trianglelefteq G$. Then $HN \leq G$, $H \cap N \trianglelefteq H$, and
+        \[HN/N \cong H/(H \cap N)\]}
+
+        \Thm{Third Isomorphism Theorem}{$K \trianglelefteq H \trianglelefteq G$ (both normal in $G$). Then $H/K \trianglelefteq G/K$ and
+        \[(G/K)/(H/K) \cong G/H\]}
+    }
+
+    \textbf{Memory aid 3rd:} ``Cancel the $K$'s.''
+
+%==========================================================
+    \section{Group Actions}
+%==========================================================
+
+    \Def{Group Action}{$G$ acts on $X$: map $G \times X \to X$ with $ex = x$ and $(g_1 g_2)x = g_1(g_2 x)$.}
+
+    \Def{Orbit of $x$}{$Gx = \{gx \mid g \in G\}$. Orbits partition $X$.}
+
+    \Def{Stabilizer (Isotropy subgroup) of $x$}{$G_x = \{g \in G \mid gx = x\} \leq G$.}
+
+    \Key{
+        \Thm{Orbit-Stabilizer Theorem}{$|Gx| = [G : G_x]$. In particular if $G$ finite, $|Gx|$ divides $|G|$.}
+    }
+
+    \Thm{Every action is a permutation action}{$g \mapsto \sigma_g$ (where $\sigma_g(x) = gx$) is a homomorphism $G \to S_X$.}
+
+    \textbf{Key actions:}
+    \begin{itemize}
+        \item Left multiplication: $g \cdot x = gx$ (this proves Cayley's theorem).
+        \item Conjugation: $g \cdot x = gxg^{-1}$. Fixed points = $Z(G)$.
+        \item $G$ acts on set of cosets of $H$ by left multiplication.
+        \item $G$ acts on set of its subgroups by conjugation; stabilizer of $H$ = $N[H]$.
+    \end{itemize}
+
+    \Thm{Cauchy's Theorem}{If prime $p$ divides $|G|$, then $G$ has an element of order $p$.}
+
+    \Thm{Center of $p$-group}{If $|G| = p^n$, then $Z(G) \neq \{e\}$.}
+
+    \Thm{Groups of order $p^2$}{Every group of order $p^2$ is Abelian ($\cong \Z_{p^2}$ or $\Z_p \times \Z_p$).}
+
+    \Def{$p$-group}{Group where every element has order a power of $p$.}
+
+    \Key{
+        \Thm{Burnside's Formula}{If $G$ finite acts on finite $X$, number of orbits $= \dfrac{1}{|G|}\displaystyle\sum_{g \in G} |X_g|$, where $X_g = \{x \mid gx = x\}$.}
+    }
+
+%==========================================================
+    \section{Sylow Theorems}
+%==========================================================
+
+    \Def{Sylow $p$-subgroup}{$|G| = p^n m$, $\gcd(p,m) = 1$. A Sylow $p$-subgroup has order $p^n$.}
+
+    \Def{Normalizer}{$N[H] = \{g \in G \mid gHg^{-1} = H\}$; largest subgroup of $G$ in which $H$ is normal.}
+
+    \Lemma{$p$-subgroup lemma}{$H$ a $p$-subgroup of $G$: $(N[H]:H) \equiv (G:H) \pmod{p}$. Corollary: $p \mid (G:H) \implies N[H] \neq H$.}
+
+    \Key{
+        \Thm{First Sylow Theorem}{$|G| = p^n m$, $p \nmid m$. Then:
+            \begin{enumerate}
+                \item $G$ has subgroups of orders $p, p^2, \dots, p^n$.
+                \item Every subgroup of order $p^i$ ($i < n$) is normal in some subgroup of order $p^{i+1}$.
+        \end{enumerate}}
+    }
+
+    \Key{
+        \Thm{Second Sylow Theorem}{Any two Sylow $p$-subgroups of $G$ are conjugate.}
+
+        \Thm{Third Sylow Theorem}{The number $s$ of Sylow $p$-subgroups satisfies:
+            \begin{enumerate}
+                \item $s \equiv 1 \pmod{p}$
+                \item $s$ divides $m$ (where $|G| = p^n m$)
+        \end{enumerate}}
+    }
+
+    \Cor{A Sylow $p$-subgroup is normal $\iff$ it is the unique Sylow $p$-subgroup.}
+
+    \textbf{Strategy to show $G$ is not simple:} Show some Sylow subgroup is unique (hence normal).
+
+    \textbf{Product counting lemma:} If $H,K \leq G$ finite, $|HK| = |H||K|/|H \cap K|$.
+
+    \Thm{Groups of order $pq$}{$p < q$ primes. $G$ has a unique (normal) Sylow $q$-subgroup. If $q \not\equiv 1 \pmod{p}$, then $G \cong \Z_{pq}$ (cyclic).}
+
+    \textbf{Example applications:}
+    \begin{itemize}
+        \item $|G|=15=3\cdot 5$: cyclic (since $5 \not\equiv 1 \pmod 3$).
+        \item $|G|=p^r$: never simple (for $r > 1$) — has nontrivial center.
+        \item $|G|=20$: unique Sylow 5-subgroup $\implies$ not simple.
+        \item $|G|=30$: either Sylow-5 or Sylow-3 unique $\implies$ not simple.
+    \end{itemize}
+
+%==========================================================
+    \section{Quick Reference: Important Groups}
+%==========================================================
+
+    \begin{tabular}{lll}
+        $\Z_n$ & cyclic, Abelian & order $n$ \\
+        $V = \Z_2 \times \Z_2$ & Klein 4, Abelian, not cyclic & order 4 \\
+        $S_n$ & symmetric, nonabelian ($n\geq 3$) & order $n!$ \\
+        $A_n$ & alternating, simple ($n\geq 5$) & order $n!/2$ \\
+        $D_n$ & dihedral, nonabelian ($n\geq 3$) & order $2n$ \\
+        $D_3 \cong S_3$ & smallest nonabelian & order 6 \\
+        $GL_n(\R)$ & invertible matrices & infinite \\
+        $SL_n(\R)$ & $\ker(\det)$ & infinite \\
+    \end{tabular}
+
+    \subsection*{Orders of elements in common groups}
+    \begin{itemize}
+        \item In $\Z_n$: $\text{ord}(k) = n/\gcd(n,k)$.
+        \item In $S_n$: order of permutation = lcm of cycle lengths.
+        \item In $D_n$: $\text{ord}(\rho^k) = n/\gcd(n,k)$; $\text{ord}(\mu\rho^k) = 2$.
+        \item In direct product: lcm of orders of components.
+    \end{itemize}
+
+    \subsection*{Plane Isometries (Leonardo's Theorem)}
+    Four types: translation, rotation, reflection, glide reflection. Orientation-preserving = translations + rotations. Every \textit{finite} group of plane isometries $\cong \Z_n$ or $D_n$.
+
+    7 frieze groups; 17 wallpaper groups.
+
+\end{multicols}
+
+\end{document}

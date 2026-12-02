@@ -1,0 +1,382 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Systems of Linear Differential Equations        %
+%  Matrix Method (Sections 7.6 and 7.7)            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Systems of Linear Differential Equations: The Matrix Method}
+
+We now develop the matrix method for solving homogeneous linear systems with constant
+coefficients. A system of $n$ first-order equations
+\begin{align*}
+    \frac{dx_1}{dt} &= a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n, \\
+    \frac{dx_2}{dt} &= a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n, \\
+    &\vdots \\
+    \frac{dx_n}{dt} &= a_{n1}x_1 + a_{n2}x_2 + \cdots + a_{nn}x_n,
+\end{align*}
+where the $a_{ij}$ are real constants, may be written as the \textbf{vector differential equation}
+\begin{equation}
+    \label{eq:sys-matrix}
+    \tag{5.0.1}
+    \frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x},
+\end{equation}
+where $\mathbf{A} = (a_{ij})$ is the constant $n\times n$ coefficient matrix and
+$\mathbf{x} = (x_1, x_2, \ldots, x_n)^T$ is the unknown column-vector function.
+
+We seek solutions of the form
+\begin{equation}
+    \label{eq:sys-trial}
+    \tag{5.0.2}
+    \mathbf{x} = \boldsymbol{\alpha} e^{\lambda t},
+\end{equation}
+where $\boldsymbol{\alpha}$ is a constant column vector and $\lambda$ is a scalar. Substituting
+\eqref{eq:sys-trial} into \eqref{eq:sys-matrix} gives $\lambda\boldsymbol{\alpha}e^{\lambda t}
+= \mathbf{A}\boldsymbol{\alpha}e^{\lambda t}$, hence
+\begin{equation}
+    \label{eq:sys-eigval}
+    \tag{5.0.3}
+    (\mathbf{A} - \lambda \mathbf{I})\boldsymbol{\alpha} = \mathbf{0}.
+\end{equation}
+This homogeneous system has a nontrivial solution iff $|\mathbf{A} - \lambda\mathbf{I}| = 0$.
+
+\Definition{Characteristic Equation, Values, and Vectors}{
+The equation
+\[
+    |\mathbf{A} - \lambda\mathbf{I}| = 0
+\]
+is the \textbf{characteristic equation} of $\mathbf{A}$. Its roots $\lambda_1, \lambda_2, \ldots, \lambda_n$ are
+the \textbf{characteristic values} (eigenvalues). For each $\lambda_i$, a nontrivial solution
+$\boldsymbol{\alpha}^{(i)}$ of $(\mathbf{A} - \lambda_i\mathbf{I})\boldsymbol{\alpha} = \mathbf{0}$ is
+called a \textbf{characteristic vector} (eigenvector) corresponding to $\lambda_i$.
+}
+
+The Wronskian of $n$ solution-vectors $\mathbf{x}^{(1)}, \ldots, \mathbf{x}^{(n)}$ is the
+$n\times n$ determinant of their components; solutions are linearly independent on $[a,b]$
+iff this Wronskian is nonzero for all $t \in [a,b]$.
+
+\Theorem{General Solution (Linear Combinations)}{
+Any linear combination of $n$ solutions of \eqref{eq:sys-matrix} is itself a solution. Moreover, there
+exist sets of $n$ linearly independent solutions, and every solution is a linear combination of
+any such fundamental set.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Matrix Method: 2x2 System                        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{The Matrix Method: Two Equations in Two Unknown Functions}
+
+We consider the $2\times 2$ system
+\begin{equation}
+    \label{eq:sys2x2}
+    \tag{5.1.1}
+    \frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x},
+    \quad
+    \mathbf{A} = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix},
+    \quad
+    \mathbf{x} = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+\end{equation}
+The characteristic equation is $\lambda^2 - (a_{11}+a_{22})\lambda + (a_{11}a_{22}-a_{12}a_{21}) = 0$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Case 1: Distinct Values         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Case of Two Distinct Characteristic Values}
+
+\Theorem{}{
+\\\textbf{Hypothesis:} The characteristic values $\lambda_1, \lambda_2$ of $\mathbf{A}$ are distinct, with
+corresponding characteristic vectors $\boldsymbol{\alpha}^{(1)}, \boldsymbol{\alpha}^{(2)}$.\\~\\
+\textbf{Conclusion:} The two vector functions
+\[
+    \mathbf{x}^{(1)} = \boldsymbol{\alpha}^{(1)} e^{\lambda_1 t}
+    \quad \text{and} \quad
+    \mathbf{x}^{(2)} = \boldsymbol{\alpha}^{(2)} e^{\lambda_2 t}
+\]
+are linearly independent solutions of \eqref{eq:sys2x2}. The general solution is
+\[
+    \mathbf{x} = c_1 \boldsymbol{\alpha}^{(1)} e^{\lambda_1 t} + c_2 \boldsymbol{\alpha}^{(2)} e^{\lambda_2 t}.
+\]
+\emph{Note:} Distinct complex characteristic values $\lambda = a \pm bi$ give complex solutions
+which may be replaced by a real linearly independent pair using Euler's formula
+$e^{(a\pm bi)t} = e^{at}(\cos bt \pm i\sin bt)$.
+}
+
+\Example{
+    Find the general solution of
+    \[
+        \frac{d\mathbf{x}}{dt} = \begin{pmatrix} 6 & -3 \\ 2 & 1 \end{pmatrix}\mathbf{x}.
+    \]
+}{
+    \textbf{Characteristic equation:}
+    \[
+        \begin{vmatrix} 6-\lambda & -3 \\ 2 & 1-\lambda \end{vmatrix}
+        = \lambda^2 - 7\lambda + 12 = (\lambda-3)(\lambda-4) = 0
+        \implies \lambda_1 = 3,\; \lambda_2 = 4.
+    \]
+    \textbf{Characteristic vector for $\lambda_1 = 3$:} $(A - 3I)\boldsymbol{\alpha} = 0$:
+    \[
+        \begin{pmatrix} 3 & -3 \\ 2 & -2 \end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix} = \mathbf{0}
+        \implies \alpha_1 = \alpha_2.
+    \]
+    Take $\boldsymbol{\alpha}^{(1)} = \begin{pmatrix}1\\1\end{pmatrix}$,
+    giving solution $\mathbf{x}^{(1)} = \begin{pmatrix}e^{3t}\\e^{3t}\end{pmatrix}$.
+
+    \textbf{Characteristic vector for $\lambda_2 = 4$:} $(A-4I)\boldsymbol{\alpha}=0$:
+    \[
+        \begin{pmatrix}2&-3\\2&-3\end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix}=\mathbf{0}
+        \implies 2\alpha_1 = 3\alpha_2.
+    \]
+    Take $\boldsymbol{\alpha}^{(2)} = \begin{pmatrix}3\\2\end{pmatrix}$,
+    giving solution $\mathbf{x}^{(2)} = \begin{pmatrix}3e^{4t}\\2e^{4t}\end{pmatrix}$.
+
+    \textbf{General solution:}
+    \[
+        \boxed{\mathbf{x} = c_1\begin{pmatrix}1\\1\end{pmatrix}e^{3t} + c_2\begin{pmatrix}3\\2\end{pmatrix}e^{4t}}
+        \quad\text{i.e.,}\quad
+        \begin{cases} x_1 = c_1 e^{3t} + 3c_2 e^{4t} \\ x_2 = c_1 e^{3t} + 2c_2 e^{4t} \end{cases}
+    \]
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Case 2: Repeated Value          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Case of a Double Characteristic Value}
+
+If $\lambda_1 = \lambda_2 = \lambda$ (repeated), there is generally only one solution of the
+form $\boldsymbol{\alpha} e^{\lambda t}$. We seek a second linearly independent solution of the form
+\begin{equation}
+    \label{eq:sys-double}
+    \tag{5.1.2}
+    \mathbf{x} = (\boldsymbol{\alpha} t + \boldsymbol{\beta})e^{\lambda t}.
+\end{equation}
+Substituting \eqref{eq:sys-double} into \eqref{eq:sys2x2} and equating powers of $t$:
+\begin{align*}
+    \text{coefficient of } t: &\quad (\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\alpha} = \mathbf{0}
+    \quad \Rightarrow \quad \boldsymbol{\alpha} \text{ is a characteristic vector}, \\
+    \text{constant term:} &\quad (\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\beta} = \boldsymbol{\alpha}.
+\end{align*}
+
+\Theorem{}{
+\\\textbf{Hypothesis:} The two characteristic values of $\mathbf{A}$ are real and equal: $\lambda_1=\lambda_2=\lambda$.
+(This applies unless $A$ is a scalar multiple of $I$.) Let $\boldsymbol{\alpha}$ be a
+characteristic vector and $\boldsymbol{\beta}$ satisfy $(\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\beta}=\boldsymbol{\alpha}$.\\~\\
+\textbf{Conclusion:} The vector functions $\boldsymbol{\alpha}e^{\lambda t}$ and $(\boldsymbol{\alpha} t+\boldsymbol{\beta})e^{\lambda t}$
+are linearly independent solutions of \eqref{eq:sys2x2}, and the general solution is
+\[
+    \mathbf{x} = c_1 \boldsymbol{\alpha} e^{\lambda t} + c_2(\boldsymbol{\alpha} t + \boldsymbol{\beta})e^{\lambda t}.
+\]
+}
+
+\Example{
+    Find the general solution of
+    \[
+        \frac{d\mathbf{x}}{dt} = \begin{pmatrix}4 & -1 \\ 1 & 2\end{pmatrix}\mathbf{x}.
+    \]
+}{
+    \textbf{Characteristic equation:}
+    $\lambda^2 - 6\lambda + 9 = (\lambda-3)^2 = 0 \implies \lambda = 3$ (double).
+
+    \textbf{Characteristic vector:} $(A-3I)\boldsymbol{\alpha}=0$:
+    \[
+        \begin{pmatrix}1&-1\\1&-1\end{pmatrix}\begin{pmatrix}\alpha_1\\\alpha_2\end{pmatrix}=\mathbf{0}
+        \implies \alpha_1 = \alpha_2.
+    \]
+    Take $\boldsymbol{\alpha} = \begin{pmatrix}1\\1\end{pmatrix}$,
+    giving first solution $\mathbf{x}^{(1)} = \begin{pmatrix}e^{3t}\\e^{3t}\end{pmatrix}$.
+
+    \textbf{Find $\boldsymbol{\beta}$:} Solve $(\mathbf{A}-3\mathbf{I})\boldsymbol{\beta} = \boldsymbol{\alpha}$:
+    \[
+        \begin{pmatrix}1&-1\\1&-1\end{pmatrix}\begin{pmatrix}\beta_1\\\beta_2\end{pmatrix}
+        = \begin{pmatrix}1\\1\end{pmatrix}
+        \implies \beta_1 - \beta_2 = 1.
+    \]
+    Take $\beta_1 = 1, \beta_2 = 0$, so $\boldsymbol{\beta} = \begin{pmatrix}1\\0\end{pmatrix}$.
+    Second solution: $\mathbf{x}^{(2)} = \left(\begin{pmatrix}1\\1\end{pmatrix}t + \begin{pmatrix}1\\0\end{pmatrix}\right)e^{3t}
+    = \begin{pmatrix}(t+1)e^{3t}\\te^{3t}\end{pmatrix}$.
+
+    \textbf{General solution:}
+    \[
+        \boxed{\mathbf{x} = c_1\begin{pmatrix}1\\1\end{pmatrix}e^{3t}
+        + c_2\begin{pmatrix}t+1\\t\end{pmatrix}e^{3t}}
+        \quad\text{i.e.,}\quad
+        \begin{cases} x_1 = c_1 e^{3t} + c_2(t+1)e^{3t} \\ x_2 = c_1 e^{3t} + c_2 t e^{3t} \end{cases}
+    \]
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Matrix Method: n x n System                      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{The Matrix Method: $n$ Equations in $n$ Unknown Functions}
+
+We now extend to the general $n\times n$ system \eqref{eq:sys-matrix}. The method is identical in
+structure to the $2\times2$ case; we seek solutions $\mathbf{x} = \boldsymbol{\alpha}e^{\lambda t}$ leading
+to the characteristic equation $|\mathbf{A}-\lambda\mathbf{I}|=0$, an $n$th-degree polynomial in $\lambda$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Case 1: n Distinct Values       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Case of $n$ Distinct Characteristic Values}
+
+\Theorem{}{
+\\\textbf{Hypothesis:} Each of the $n$ characteristic values $\lambda_1,\ldots,\lambda_n$ of $\mathbf{A}$ is
+distinct, with corresponding characteristic vectors $\boldsymbol{\alpha}^{(1)}, \ldots, \boldsymbol{\alpha}^{(n)}$.\\~\\
+\textbf{Conclusion:} The $n$ vector functions
+\[
+    \boldsymbol{\alpha}^{(1)}e^{\lambda_1 t},\; \boldsymbol{\alpha}^{(2)}e^{\lambda_2 t},\;\ldots,\; \boldsymbol{\alpha}^{(n)}e^{\lambda_n t}
+\]
+are linearly independent solutions, and the general solution of \eqref{eq:sys-matrix} is
+\[
+    \mathbf{x} = c_1 \boldsymbol{\alpha}^{(1)}e^{\lambda_1 t} + c_2 \boldsymbol{\alpha}^{(2)}e^{\lambda_2 t} + \cdots + c_n \boldsymbol{\alpha}^{(n)}e^{\lambda_n t}.
+\]
+\textbf{Proof sketch:} Linear independence follows because the Wronskian equals
+$e^{(\lambda_1+\cdots+\lambda_n)t} \cdot |\boldsymbol{\alpha}^{(1)}\;\cdots\;\boldsymbol{\alpha}^{(n)}|$
+and distinct characteristic values guarantee linearly independent characteristic vectors.
+}
+
+\Example{
+    Find the general solution of
+    \[
+        \frac{d\mathbf{x}}{dt} = \begin{pmatrix}7&-1&6\\-10&4&-12\\-2&1&-1\end{pmatrix}\mathbf{x}.
+    \]
+}{
+    \textbf{Characteristic equation:}
+    \[
+        |\mathbf{A}-\lambda\mathbf{I}|
+        = -\lambda^3 + 10\lambda^2 - 31\lambda + 30
+        = -(\lambda-2)(\lambda-3)(\lambda-5) = 0
+        \implies \lambda_1=2,\;\lambda_2=3,\;\lambda_3=5.
+    \]
+    \textbf{Characteristic vector for $\lambda_1=2$:}
+    $(A-2I)\boldsymbol{\alpha}=\mathbf{0}$ gives the system
+    $5\alpha_1-\alpha_2+6\alpha_3=0$, $-2\alpha_1+\alpha_2-3\alpha_3=0$.
+    Solving: $\alpha_2 = -\alpha_1$, $\alpha_3 = -\alpha_1$.
+    Take $\boldsymbol{\alpha}^{(1)} = (1,-1,-1)^T$.
+
+    \textbf{Characteristic vector for $\lambda_2=3$:}
+    $(A-3I)\boldsymbol{\alpha}=\mathbf{0}$ gives
+    $4\alpha_1-\alpha_2+6\alpha_3=0$, $-2\alpha_1+\alpha_2-4\alpha_3=0$.
+    Solving: $\alpha_2=-2\alpha_1$, $\alpha_3=-\alpha_1$.
+    Take $\boldsymbol{\alpha}^{(2)} = (1,-2,-1)^T$.
+
+    \textbf{Characteristic vector for $\lambda_3=5$:}
+    $(A-5I)\boldsymbol{\alpha}=\mathbf{0}$ gives
+    $2\alpha_1-\alpha_2+6\alpha_3=0$, $-2\alpha_1+\alpha_2-6\alpha_3=0$ (identical).
+    Solving: $\alpha_2=-2\alpha_1$, $\alpha_3=-\tfrac{2}{3}\alpha_1$.
+    Take $\boldsymbol{\alpha}^{(3)} = (3,-6,-2)^T$.
+
+    \textbf{General solution:}
+    \[
+        \boxed{\mathbf{x} = c_1\begin{pmatrix}1\\-1\\-1\end{pmatrix}e^{2t}
+        + c_2\begin{pmatrix}1\\-2\\-1\end{pmatrix}e^{3t}
+        + c_3\begin{pmatrix}3\\-6\\-2\end{pmatrix}e^{5t}}
+    \]
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Case 2: Repeated Values         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Case of Repeated Characteristic Values}
+
+Suppose $\mathbf{A}$ has a characteristic value $\lambda$ of multiplicity $m$, and let $p$
+denote the number of linearly independent characteristic vectors corresponding to $\lambda$
+($1 \le p \le m$). Two subcases arise.
+
+\textbf{Subcase 1: $p = m$.} There are $m$ linearly independent characteristic vectors
+$\boldsymbol{\alpha}^{(1)}, \ldots, \boldsymbol{\alpha}^{(m)}$ corresponding to $\lambda$. Each gives a solution
+$\boldsymbol{\alpha}^{(k)}e^{\lambda t}$, and these $m$ solutions (together with solutions for other
+characteristic values) form a fundamental set. This always occurs when $\mathbf{A}$ is
+real and symmetric.
+
+\textbf{Subcase 2: $p < m$.} There are fewer linearly independent characteristic vectors than
+the multiplicity. In this case generalized solutions involving polynomial factors in $t$ must
+be sought. The pattern, analogous to the $2\times2$ case, is:
+
+For $m = 2$, $p = 1$: seek $\boldsymbol{\alpha}e^{\lambda t}$ and $(\boldsymbol{\alpha}t+\boldsymbol{\beta})e^{\lambda t}$
+where $(A-\lambda I)\boldsymbol{\alpha}=\mathbf{0}$ and $(A-\lambda I)\boldsymbol{\beta}=\boldsymbol{\alpha}$.
+
+For $m = 3$, $p = 1$: also seek $\left(\boldsymbol{\alpha}\dfrac{t^2}{2}+\boldsymbol{\beta}t+\boldsymbol{\gamma}\right)e^{\lambda t}$
+where $(A-\lambda I)\boldsymbol{\gamma}=\boldsymbol{\beta}$.
+
+For $m = 3$, $p = 2$: two solutions $\boldsymbol{\alpha}^{(1)}e^{\lambda t}$, $\boldsymbol{\alpha}^{(2)}e^{\lambda t}$, and a
+third $(\boldsymbol{\alpha}t+\boldsymbol{\beta})e^{\lambda t}$ where $\boldsymbol{\alpha} = k_1\boldsymbol{\alpha}^{(1)} + k_2\boldsymbol{\alpha}^{(2)}$
+for constants $k_1, k_2$ chosen so that $(A-\lambda I)\boldsymbol{\beta}=\boldsymbol{\alpha}$ has a solution.
+
+\Example{
+    Find the general solution of
+    \[
+        \frac{d\mathbf{x}}{dt} =
+        \begin{pmatrix}3&1&-1\\1&3&-1\\3&3&-1\end{pmatrix}\mathbf{x}.
+        \tag{Subcase 1: $p=m$}
+    \]
+}{
+    \textbf{Characteristic equation:}
+    $|\mathbf{A}-\lambda\mathbf{I}| = -(\lambda-1)(\lambda-2)^2 = 0
+    \implies \lambda_1=1,\;\lambda_2=\lambda_3=2$.
+
+    \textbf{For $\lambda_1=1$:} $(A-I)\boldsymbol{\alpha}=0$: $2\alpha_1+\alpha_2-\alpha_3=0$, $\alpha_1+2\alpha_2-\alpha_3=0$,
+    $3\alpha_1+3\alpha_2-2\alpha_3=0$. One solution: $(\alpha_1,\alpha_2,\alpha_3)=(1,1,3)$. Thus
+    $\boldsymbol{\alpha}^{(1)}=(1,1,3)^T$.
+
+    \textbf{For $\lambda_{2,3}=2$:} $(A-2I)\boldsymbol{\alpha}=0$ reduces to $\alpha_1+\alpha_2-\alpha_3=0$
+    (all three equations are equivalent). Two independent solutions:
+    $\boldsymbol{\alpha}^{(2)}=(1,-1,0)^T$ and $\boldsymbol{\alpha}^{(3)}=(1,0,1)^T$ (both satisfy $\alpha_1+\alpha_2=\alpha_3$).
+    Since $p=2=m$, both give independent solutions of the form $\boldsymbol{\alpha}e^{2t}$.
+
+    \textbf{General solution:}
+    \[
+        \boxed{\mathbf{x} = c_1\begin{pmatrix}1\\1\\3\end{pmatrix}e^{t}
+        + c_2\begin{pmatrix}1\\-1\\0\end{pmatrix}e^{2t}
+        + c_3\begin{pmatrix}1\\0\\1\end{pmatrix}e^{2t}}
+    \]
+}
+
+\Example{
+    Find the general solution of
+    \[
+        \frac{d\mathbf{x}}{dt} =
+        \begin{pmatrix}4&3&1\\-4&-4&-2\\8&12&6\end{pmatrix}\mathbf{x}.
+        \tag{Subcase 2: $p<m$}
+    \]
+}{
+    \textbf{Characteristic equation:}
+    $|\mathbf{A}-\lambda\mathbf{I}| = -(\lambda-2)^3 = 0 \implies \lambda=2$ (triple, $m=3$).
+
+    \textbf{Characteristic vectors:} $(A-2I)\boldsymbol{\alpha}=0$ gives the single relation
+    $2\alpha_1+3\alpha_2+\alpha_3=0$, yielding $p=2$ independent vectors:
+    \[
+        \boldsymbol{\alpha}^{(1)} = \begin{pmatrix}1\\0\\-2\end{pmatrix},
+        \quad
+        \boldsymbol{\alpha}^{(2)} = \begin{pmatrix}0\\1\\-3\end{pmatrix}.
+    \]
+    Two solutions: $\boldsymbol{\alpha}^{(1)}e^{2t}$ and $\boldsymbol{\alpha}^{(2)}e^{2t}$.
+
+    \textbf{Third solution} (form $(\boldsymbol{\alpha}t+\boldsymbol{\beta})e^{2t}$): Since $p=2<m=3$,
+    we use $\boldsymbol{\alpha} = k_1\boldsymbol{\alpha}^{(1)} + k_2\boldsymbol{\alpha}^{(2)}$ and solve
+    $(A-2I)\boldsymbol{\beta}=\boldsymbol{\alpha}$.
+    The system $(A-2I)\boldsymbol{\beta}=k_1\boldsymbol{\alpha}^{(1)}+k_2\boldsymbol{\alpha}^{(2)}$ has solution iff
+    $k_2 = -2k_1$. Choose $k_1=1, k_2=-2$:
+    \[
+        \boldsymbol{\alpha} = \boldsymbol{\alpha}^{(1)}-2\boldsymbol{\alpha}^{(2)} = \begin{pmatrix}1\\-2\\4\end{pmatrix}.
+    \]
+    Solve $(A-2I)\boldsymbol{\beta}=\boldsymbol{\alpha}$: $2\beta_1+3\beta_2+\beta_3=1$ (one relation).
+    Choose $\beta_1=\beta_2=0, \beta_3=1$:
+    $\boldsymbol{\beta} = (0,0,1)^T$.
+
+    Third solution:
+    \[
+        \mathbf{x}^{(3)} = \left(\begin{pmatrix}1\\-2\\4\end{pmatrix}t + \begin{pmatrix}0\\0\\1\end{pmatrix}\right)e^{2t}.
+    \]
+    \textbf{General solution:}
+    \[
+        \boxed{\mathbf{x} = c_1\begin{pmatrix}1\\0\\-2\end{pmatrix}e^{2t}
+        + c_2\begin{pmatrix}0\\1\\-3\end{pmatrix}e^{2t}
+        + c_3\left(\begin{pmatrix}1\\-2\\4\end{pmatrix}t+\begin{pmatrix}0\\0\\1\end{pmatrix}\right)e^{2t}}
+    \]
+    In component form:
+    \[
+        x_1 = c_1 e^{2t} + c_3 t\,e^{2t}, \quad
+        x_2 = c_2 e^{2t} - 2c_3 t\,e^{2t}, \quad
+        x_3 = -2c_1 e^{2t} - 3c_2 e^{2t} + c_3(4t+1)e^{2t}.
+    \]
+}

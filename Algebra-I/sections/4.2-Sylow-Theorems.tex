@@ -1,0 +1,190 @@
+%%%%%%%%%%%%%%%%%%%%%
+%  Sylow Theorems   %
+%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Sylow Theorems}
+
+The Fundamental Theorem for Finitely Generated Abelian Groups gives us complete control over finite abelian groups. For nonabelian groups the situation is far more subtle. Cauchy's theorem (Theorem 14.20) guarantees a subgroup of order $p$ whenever a prime $p$ divides $|G|$. The Sylow theorems dramatically extend this: if $p^n$ divides $|G|$, then $G$ has a subgroup of order $p^n$ (as long as $p$ is prime). Furthermore, these theorems describe how the various $p$-subgroups of $G$ are related.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Normalizer of H in G %
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Normalizer}
+
+\Definition{Normalizer}{
+    Let $H$ be a subgroup of $G$. The \textbf{normalizer} of $H$ in $G$ is \[
+        N[H] = \{g \in G \mid gHg^{-1} = H\}.
+    \]
+    It is the largest subgroup of $G$ in which $H$ is normal. In other words, $H \trianglelefteq N[H]$.
+}
+
+\Note{
+    $N[H]$ arises naturally when $G$ acts on the set of all its subgroups by conjugation: $g \cdot H = gHg^{-1}$. The isotropy subgroup of $H$ under this action is precisely $N[H]$.
+}
+
+\Lemma{}{
+    Let $H$ be a $p$-subgroup of a finite group $G$. Then \[
+        (N[H] : H) \equiv (G : H) \pmod{p}.
+    \]
+}
+
+\Proof{
+    Let $\mathcal{L}$ be the set of left cosets of $H$ in $G$, and let $H$ act on $\mathcal{L}$ by left multiplication: $h \cdot (xH) = (hx)H$. Then $|\mathcal{L}| = (G : H)$. 
+
+    A coset $xH$ is fixed by all $h \in H$ if and only if $x^{-1}hx \in H$ for all $h \in H$, i.e., $x \in N[H]$. So the set of fixed points $\mathcal{L}^H$ consists of the cosets of $H$ that lie inside $N[H]$, and $|\mathcal{L}^H| = (N[H] : H)$.
+
+    Since $H$ is a $p$-group, the orbit-counting result (Theorem 14.19) gives $|\mathcal{L}| \equiv |\mathcal{L}^H| \pmod{p}$.
+}
+
+\Corollary{}{
+    Let $H$ be a $p$-subgroup of a finite group $G$. If $p$ divides $(G:H)$, then $N[H] \neq H$.
+}
+
+\Proof{
+    By the lemma, $p$ divides $(N[H] : H)$, which must therefore be greater than $1$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The First Sylow Theorem       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The First Sylow Theorem}
+
+\Definition{Sylow $p$-Subgroup}{
+    Let $G$ be a finite group and $p$ a prime. A \textbf{Sylow $p$-subgroup} of $G$ is a maximal $p$-subgroup of $G$, that is, a $p$-subgroup not properly contained in any larger $p$-subgroup. If $|G| = p^n m$ with $\gcd(p, m) = 1$, the Sylow $p$-subgroups are precisely the subgroups of order $p^n$.
+}
+
+\Theorem{First Sylow Theorem}{
+    Let $G$ be a finite group with $|G| = p^n m$, where $n \geq 1$ and $p \nmid m$. Then:
+    \begin{enumerate}
+        \item $G$ contains a subgroup of order $p^i$ for each $1 \leq i \leq n$.
+        \item Every subgroup of $G$ of order $p^i$ (for $i < n$) is a normal subgroup of some subgroup of order $p^{i+1}$.
+    \end{enumerate}
+}
+
+\Proof{
+    \begin{enumerate}
+        \item By Cauchy's theorem, $G$ has a subgroup of order $p$. We proceed by induction. Suppose $H \leq G$ with $|H| = p^i$ and $i < n$. Then $p$ divides $(G:H) = p^{n-i}m$, so by the corollary above, $N[H] \neq H$. Since $H \trianglelefteq N[H]$, we can form $N[H]/H$. The prime $p$ divides $|N[H]/H|$, so by Cauchy's theorem $N[H]/H$ has a subgroup $K$ of order $p$. Pulling back via the canonical homomorphism $\gamma : N[H] \to N[H]/H$ gives $\gamma^{-1}[K]$, a subgroup of $G$ of order $p^{i+1}$ containing $H$.
+        \item By the construction above, $H \trianglelefteq \gamma^{-1}[K]$, which has order $p^{i+1}$.
+    \end{enumerate}
+}
+
+\Example{}{
+    Let $G$ be a group of order $24 = 2^3 \cdot 3$. The First Sylow Theorem guarantees subgroups of orders $2, 4, 8$, and each is normal inside some subgroup of the next larger power of $2$. The Sylow $2$-subgroups have order $8$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Second Sylow Theorem      %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Second Sylow Theorem}
+
+\Theorem{Second Sylow Theorem}{
+    Let $P_1$ and $P_2$ be Sylow $p$-subgroups of a finite group $G$. Then $P_1$ and $P_2$ are conjugate: there exists $g \in G$ such that $P_1 = gP_2g^{-1}$.
+}
+
+\Proof{
+    Let $\mathcal{L}$ be the set of left cosets of $P_1$ in $G$. Let $P_2$ act on $\mathcal{L}$ by left multiplication: $y \cdot (xP_1) = (yx)P_1$. By Theorem 14.19, $|\mathcal{L}^{P_2}| \equiv |\mathcal{L}| \pmod{p}$. Since $|\mathcal{L}| = (G : P_1) = m$ and $p \nmid m$, we have $|\mathcal{L}^{P_2}| \not\equiv 0 \pmod{p}$, so there is at least one fixed point.
+
+    Let $xP_1 \in \mathcal{L}^{P_2}$. Then $yxP_1 = xP_1$ for all $y \in P_2$, so $x^{-1}yx \in P_1$ for all $y \in P_2$. This means $x^{-1}P_2 x \leq P_1$. Since $|P_1| = |P_2|$, we conclude $P_1 = x^{-1}P_2 x$.
+}
+
+\Corollary{}{
+    A Sylow $p$-subgroup $P$ of $G$ is normal in $G$ if and only if $P$ is the unique Sylow $p$-subgroup of $G$.
+}
+
+\Proof{
+    If $P \trianglelefteq G$, then $gPg^{-1} = P$ for all $g$, so every conjugate of $P$ is $P$ itself. By the Second Sylow Theorem, every Sylow $p$-subgroup is a conjugate of $P$, hence equals $P$.
+
+    Conversely, if $P$ is the only Sylow $p$-subgroup, then $gPg^{-1}$ is also a Sylow $p$-subgroup and must equal $P$, so $P \trianglelefteq G$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Third Sylow Theorem       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Third Sylow Theorem}
+
+\Theorem{Third Sylow Theorem}{
+    If $G$ is a finite group and $p$ divides $|G|$, then the number $s$ of Sylow $p$-subgroups satisfies:
+    \begin{enumerate}
+        \item $s \equiv 1 \pmod{p}$,
+        \item $s$ divides $|G|$; in fact, if $|G| = p^n m$ with $\gcd(p, m) = 1$, then $s$ divides $m$.
+    \end{enumerate}
+}
+
+\Proof{
+    Let $P$ be one Sylow $p$-subgroup and let $\mathcal{S}$ be the set of all Sylow $p$-subgroups. Let $P$ act on $\mathcal{S}$ by conjugation: $x \cdot T = xTx^{-1}$.
+
+    A subgroup $T \in \mathcal{S}$ is fixed by $P$ if and only if $P \leq N[T]$. Since both $P$ and $T$ are Sylow $p$-subgroups of $N[T]$, the Second Sylow Theorem (applied inside $N[T]$) forces $T = P$ (because $T \trianglelefteq N[T]$ is its own only conjugate in $N[T]$). Thus $\mathcal{S}^P = \{P\}$.
+
+    By the orbit-counting result, $|\mathcal{S}| \equiv |\mathcal{S}^P| = 1 \pmod{p}$.
+
+    Now let $G$ act on $\mathcal{S}$ by conjugation. The Second Sylow Theorem shows there is only one orbit. By the Orbit-Stabilizer Theorem, $|\mathcal{S}| = (G : G_P)$, where $G_P = N[P]$. So $|\mathcal{S}|$ divides $|G|$. Since $\gcd(|\mathcal{S}|, p) = 1$ (because $|\mathcal{S}| \equiv 1 \pmod{p}$), $|\mathcal{S}|$ must divide $m$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Applications             %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Applications of the Sylow Theorems}
+
+The Sylow theorems are the primary tool for analyzing finite groups of small order and for showing that groups of certain orders cannot be simple.
+
+\Theorem{Groups of Order $pq$}{
+    Let $p$ and $q$ be distinct primes with $p < q$. Then every group $G$ of order $pq$ has a unique (hence normal) Sylow $q$-subgroup. In particular, $G$ is not simple. If $q \not\equiv 1 \pmod{p}$, then $G$ is cyclic.
+}
+
+\Proof{
+    The number of Sylow $q$-subgroups is congruent to $1 \pmod{q}$ and divides $pq$. Since $p < q$, the only possibility is $1$. So there is a unique Sylow $q$-subgroup $Q$, and $Q \trianglelefteq G$.
+
+    The number of Sylow $p$-subgroups divides $pq$ and is $\equiv 1 \pmod{p}$, so it is either $1$ or $q$. If $q \not\equiv 1 \pmod{p}$, the number must be $1$, giving a unique normal Sylow $p$-subgroup $P$.
+
+    In this case $P \cap Q = \{e\}$ (since $|P| = p$, $|Q| = q$ are coprime), and $P \vee Q = G$ (since $|PQ| = pq/1 = pq = |G|$). Since both are normal with trivial intersection, $G \cong P \times Q \cong \Z_p \times \Z_q \cong \Z_{pq}$, which is cyclic.
+}
+
+\Example{}{
+    Every group of order $15 = 3 \cdot 5$ is cyclic, since $5 \not\equiv 1 \pmod{3}$. Similarly, every group of order $35 = 5 \cdot 7$ is cyclic, since $7 \not\equiv 1 \pmod{5}$.
+}
+
+\Lemma{Product Counting}{
+    If $H$ and $K$ are finite subgroups of $G$, then \[
+        |HK| = \frac{|H| \cdot |K|}{|H \cap K|}.
+    \]
+}
+
+\Proof{
+    Let $h_1(H \cap K), h_2(H \cap K), \ldots, h_r(H \cap K)$ be the distinct left cosets of $H \cap K$ in $H$, and pick one representative $h_i$ from each. Define $f : \{h_1, \ldots, h_r\} \times K \to HK$ by $f(h_i, k) = h_i k$. One checks that $f$ is a bijection: surjectivity follows because any $hk \in HK$ has $h$ in some coset $h_i(H \cap K)$, so $h = h_i x$ for some $x \in H \cap K$ and $hk = h_i(xk)$ with $xk \in K$; injectivity follows because $h_i k = h_j k'$ implies $h_j^{-1} h_i = k'k^{-1} \in H \cap K$, forcing $i = j$ and $k = k'$.
+
+    Thus $|HK| = r \cdot |K| = \frac{|H|}{|H \cap K|} \cdot |K|$.
+}
+
+\Note{
+    This lemma is used in ``squeezing'' arguments: if $H$ and $K$ are large subgroups with small intersection, then $|HK|$ would exceed $|G|$, which is impossible. This forces the intersection to be large.
+}
+
+\Example{No Group of Order 15 Between 60 and 168 is Simple (Sample Arguments)}{
+    We illustrate the techniques with a few representative orders.
+
+    \textbf{Order 20:} A group $G$ of order $20 = 2^2 \cdot 5$ has Sylow $5$-subgroups in number dividing $4$ and $\equiv 1 \pmod{5}$. Only $1$ satisfies both conditions, so the unique Sylow $5$-subgroup is normal. Hence $G$ is not simple.
+
+    \textbf{Order 30:} $|G| = 2 \cdot 3 \cdot 5$. The number of Sylow $5$-subgroups is $1$ or $6$, and the number of Sylow $3$-subgroups is $1$ or $10$. If both are maximal ($6$ and $10$), we need $6 \cdot 4 = 24$ elements of order $5$ and $10 \cdot 2 = 20$ of order $3$, totaling $44 > 30$. So at least one Sylow subgroup is unique and hence normal.
+
+    \textbf{Order 48:} $|G| = 2^4 \cdot 3$. The number of Sylow $2$-subgroups is $1$ or $3$. If it is $1$, we are done. If there are three Sylow $2$-subgroups $H$ and $K$ of order $16$, then $|H \cap K| \geq 8$ (since $|HK| = 16 \cdot 16 / |H \cap K| \leq 48$). Then $H \cap K$ has index $2$ in both $H$ and $K$, making it normal in both. The normalizer $N[H \cap K]$ contains both $H$ and $K$ so has order $> 16$ dividing $48$, forcing $N[H \cap K] = G$, i.e., $H \cap K \trianglelefteq G$.
+}
+
+\Example{Groups of Prime-Power Order}{
+    No group of order $p^r$ (with $r > 1$) is simple. By the First Sylow Theorem, $G$ has a subgroup of order $p^{r-1}$ that is normal in a subgroup of order $p^r = |G|$. Thus $G$ has a proper nontrivial normal subgroup.
+}
+
+\Example{Every Group of Order 255 is Abelian}{
+    Let $|G| = 255 = 3 \cdot 5 \cdot 17$. By the Third Sylow Theorem, $G$ has a unique Sylow $17$-subgroup $H$ (the number must divide $15$ and be $\equiv 1 \pmod{17}$; only $1$ works). Then $G/H$ has order $15$ and is cyclic by the $pq$-theorem, so $G/H$ is abelian.
+
+    Thus the commutator subgroup $C \leq H$, so $|C|$ is $1$ or $17$. Similarly, one can show $G$ has a unique normal subgroup $K$ of order $3$ or $5$ (a counting argument eliminates the possibility of $85$ subgroups of order $3$ and $51$ of order $5$ simultaneously). Then $G/K$ has order $85 = 5 \cdot 17$ or $51 = 3 \cdot 17$, both cyclic by the $pq$-theorem. So $C \leq K$, giving $|C| \in \{1, 3, 5\}$. Since $|C| \in \{1, 17\}$ and $|C| \in \{1, 3, 5\}$, we must have $|C| = 1$. Hence $G$ is abelian, and in fact cyclic by the Fundamental Theorem.
+}

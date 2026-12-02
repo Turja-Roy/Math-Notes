@@ -1,0 +1,928 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{pifont}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+\newmdenv[linecolor=black!20, linewidth=0.4pt, innertopmargin=6pt,
+    innerbottommargin=6pt, innerleftmargin=8pt, innerrightmargin=8pt,
+    backgroundcolor=gray!5]{probbox}
+
+\theoremstyle{remark}
+\newtheorem*{solution}{Solution}
+
+\titleformat{\section}[block]{\large\bfseries}{}{0pt}{}
+\setlength{\parskip}{4pt}
+
+\begin{document}
+
+\begin{center}
+    {\LARGE \textbf{Homework Solutions — Sections I through III.12}}\\[6pt]
+    {\large Abstract Algebra I — Fraleigh 8th ed.}\\[3pt]
+    Sections 1–10, 12
+\end{center}
+
+\vspace{6pt}
+\textit{Note: Similar exercises within each section are consolidated; the most substantive
+representative is solved. Section~12 solutions appear in the companion file
+\texttt{hw-solutions.tex}.}
+
+\bigskip
+
+%=============================================================
+\section*{Section 1 — Binary Operations}
+%=============================================================
+
+\subsection*{Exercise 1.10}
+\begin{probbox}
+The operation $*$ defined on $\Z^+$ by $a * b = 2^{ab}$.
+Is $*$ associative? Commutative? Does $\Z^+$ have an identity element for $*$?
+\end{probbox}
+
+\begin{solution}
+\textbf{Closure}: $2^{ab} \in \Z^+$ for all $a,b\in\Z^+$. \\checkmark
+
+\textbf{Commutative}: $a * b = 2^{ab} = 2^{ba} = b * a$. Yes.
+
+\textbf{Not associative}: Take $a=1,\,b=2,\,c=3$.
+\[
+(1 * 2) * 3 = 2^2 * 3 = 4 * 3 = 2^{12}, \qquad
+1 * (2 * 3) = 1 * 2^6 = 1 * 64 = 2^{64}.
+\]
+Since $2^{12} \neq 2^{64}$, $*$ is not associative.
+
+\textbf{No identity}: An identity $e$ would satisfy $e * a = 2^{ea} = a$ for all $a$, i.e., $ea = \log_2 a$, giving $e = (\log_2 a)/a$, which depends on $a$. No such constant $e$ exists.
+\end{solution}
+
+\subsection*{Exercise 1.20}
+\begin{probbox}
+Is there an example of a set $S$, a binary operation on $S$, and two \emph{different} elements
+$e_1,e_2\in S$ such that $e_1 * a = a$ and $a * e_2 = a$ for all $a\in S$?
+\end{probbox}
+
+\begin{solution}
+No. Suppose $e_1$ is a left identity and $e_2$ is a right identity. Setting $a = e_2$ in the first condition:
+\[e_1 * e_2 = e_2.\]
+Setting $a = e_1$ in the second:
+\[e_1 * e_2 = e_1.\]
+Therefore $e_1 = e_2$. No such distinct pair exists.
+\end{solution}
+
+\subsection*{Exercise 1.26}
+\begin{probbox}
+On $\Z^+$, define $a * b = c$, where $c$ is the largest integer \emph{strictly less than} $ab$.
+Is $*$ a binary operation on $\Z^+$?
+\end{probbox}
+
+\begin{solution}
+No. Take $a = b = 1$: $ab = 1$, and the largest integer strictly less than $1$ is $0 \notin \Z^+$.
+The closure condition fails, so $*$ is not a binary operation on $\Z^+$.
+\end{solution}
+
+\subsection*{Exercise 1.30}
+\begin{probbox}
+Let $*$ be associative and commutative on $S$. Prove that
+$(a * b) * (c * d) = [(d * c) * a] * b$ for all $a,b,c,d \in S$.
+\end{probbox}
+
+\begin{solution}
+\begin{align*}
+(a * b) * (c * d)
+&= (c * d) * (a * b) && \text{(commutativity)} \\
+&= (d * c) * (a * b) && \text{(commutativity: } c * d = d * c\text{)} \\
+&= [(d * c) * a] * b  && \text{(associativity: } x*(y*z)=(x*y)*z \text{ with } x=d*c,\,y=a,\,z=b\text{).} \qedhere
+\end{align*}
+\end{solution}
+
+%=============================================================
+\section*{Section 2 — Groups}
+%=============================================================
+
+\subsection*{Exercise 2.4}
+\begin{probbox}
+Let $*$ be defined on $\Q$ by $a * b = ab$. Does this give a group structure on $\Q$?
+\end{probbox}
+
+\begin{solution}
+No. The element $0 \in \Q$ has no multiplicative inverse ($0 \cdot x = 0 \neq 1$ for all $x$), so axiom $\mathcal{G}_3$ fails.
+\end{solution}
+
+\subsection*{Exercise 2.8}
+\begin{probbox}
+The operation $*$ on $\{a,b\}$ defined by Table 2.27: $a*a=a,\ a*b=b,\ b*a=b,\ b*b=a$.
+Does this give a group?
+\end{probbox}
+
+\begin{solution}
+\textbf{Identity}: $a * x = x$ and $x * a = x$ for $x \in \{a,b\}$, so $a$ is the identity.
+
+\textbf{Inverses}: $a^{-1} = a$ (since $a * a = a$); $b^{-1} = b$ (since $b * b = a$).
+
+\textbf{Associativity}: The only non-trivial case is $(b*b)*b = a*b = b = b*(b*b)$. \\checkmark
+
+Therefore $\{a,b\}$ under $*$ is a group (isomorphic to $\Z_2$ with $a \leftrightarrow 0$, $b \leftrightarrow 1$).
+\end{solution}
+
+\subsection*{Exercise 2.29}
+\begin{probbox}
+Show that if $G$ is a finite group with identity $e$ and $|G|$ is even, then there exists
+$a \neq e$ in $G$ such that $a * a = e$.
+\end{probbox}
+
+\begin{solution}
+Partition $G \setminus \{e\}$ into pairs: if $x \neq x^{-1}$, pair $x$ with $x^{-1}$.
+Elements $x$ with $x = x^{-1}$ (i.e., $x^2 = e$) cannot be paired this way.
+Let $k$ be the number of such elements (including $e$). Elements with $x \neq x^{-1}$
+account for $|G| - k$ elements, which come in pairs, so $|G| - k$ is even.
+Since $|G|$ is even, $k$ is even. Since $k \geq 1$ (it includes $e$) and $k$ is even, $k \geq 2$.
+Hence there exists $a \neq e$ with $a^2 = e$.
+\end{solution}
+
+%=============================================================
+\section*{Section 3 — Abelian Examples (Complex Numbers, $\Z_n$)}
+%=============================================================
+
+\subsection*{Exercise 3.8}
+\begin{probbox}
+Compute $(1+i)^3$.
+\end{probbox}
+
+\begin{solution}
+$(1+i)^2 = 1 + 2i - 1 = 2i$. Then $(1+i)^3 = 2i(1+i) = 2i + 2i^2 = 2i - 2 = \boxed{-2+2i}$.
+\end{solution}
+
+\subsection*{Exercise 3.10}
+\begin{probbox}
+Find $|5 - 12i|$.
+\end{probbox}
+
+\begin{solution}
+$|5 - 12i| = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = \boxed{13}$.
+\end{solution}
+
+\subsection*{Exercise 3.12}
+\begin{probbox}
+Write $3 - 4i$ in polar form $|z|(p + qi)$ where $|p + qi| = 1$.
+\end{probbox}
+
+\begin{solution}
+$|3 - 4i| = \sqrt{9 + 16} = 5$. So $3 - 4i = 5\!\left(\tfrac{3}{5} - \tfrac{4}{5}i\right)$.
+One checks $\left|\tfrac{3}{5} - \tfrac{4}{5}i\right| = \sqrt{\tfrac{9}{25}+\tfrac{16}{25}} = 1$. \\checkmark
+\end{solution}
+
+\subsection*{Exercise 3.27}
+\begin{probbox}
+Compute $2\sqrt{2} +_{\!\sqrt{32}} 3\sqrt{2}$ (addition modulo $\sqrt{32}$).
+\end{probbox}
+
+\begin{solution}
+$\sqrt{32} = 4\sqrt{2}$. We compute $2\sqrt{2} + 3\sqrt{2} = 5\sqrt{2}$ and reduce mod $4\sqrt{2}$:
+$5\sqrt{2} - 4\sqrt{2} = \sqrt{2}$. Answer: $\boxed{\sqrt{2}}$.
+\end{solution}
+
+\subsection*{Exercise 3.32}
+\begin{probbox}
+Find all solutions to $x +_{13} x +_{13} x = 5$ in $\Z_{13}$.
+\end{probbox}
+
+\begin{solution}
+The equation is $3x \equiv 5 \pmod{13}$. We need $3^{-1} \pmod{13}$: since $3 \cdot 9 = 27 \equiv 1 \pmod{13}$, we have $3^{-1} \equiv 9$. Thus $x \equiv 9 \cdot 5 = 45 \equiv 6 \pmod{13}$. The unique solution is $\boxed{x = 6}$.
+\end{solution}
+
+\subsection*{Exercise 3.46}
+\begin{probbox}
+Prove that for any $n \geq 1$, $U_n = \{z \in \C \mid z^n = 1\}$ is a group under multiplication.
+\end{probbox}
+
+\begin{solution}
+We verify the three subgroup conditions in the ambient group $(\C^*, \cdot)$.
+
+\textit{Identity}: $1^n = 1$, so $1 \in U_n$.
+
+\textit{Closure}: If $z_1^n = z_2^n = 1$, then $(z_1 z_2)^n = z_1^n z_2^n = 1$, so $z_1 z_2 \in U_n$.
+
+\textit{Inverses}: If $z^n = 1$, then $(z^{-1})^n = (z^n)^{-1} = 1^{-1} = 1$, so $z^{-1} \in U_n$.
+
+Associativity is inherited from $\C^*$. Hence $U_n$ is a group.
+\end{solution}
+
+%=============================================================
+\section*{Section 4 — Nonabelian Examples ($S_n$, $D_n$)}
+%=============================================================
+
+Recall $\sigma = (1\,5)(3\,4)$, $\tau = (1\,3\,4\,5\,6\,2)$, $\mu$ as defined in the text.
+
+\subsection*{Exercise 4.4}
+\begin{probbox}
+Compute $\sigma^{-2}\tau$ for the permutations $\sigma$ and $\tau$ in $S_6$.
+\end{probbox}
+
+\begin{solution}
+In cycle notation, $\sigma = (1\,5)(3\,4)$, so $\sigma^2 = \iota$ (product of disjoint transpositions).
+Hence $\sigma^{-2} = (\sigma^2)^{-1} = \iota$.
+
+$\tau$ in two-row notation is $\begin{pmatrix}1&2&3&4&5&6\\3&1&4&5&6&2\end{pmatrix}$,
+which in cycle notation is $\tau = (1\,3\,4\,5\,6\,2)$.
+
+Therefore $\sigma^{-2}\tau = \iota \cdot \tau = \boxed{(1\,3\,4\,5\,6\,2)}$.
+\end{solution}
+
+\subsection*{Exercise 4.6}
+\begin{probbox}
+Compute $\sigma^6$.
+\end{probbox}
+
+\begin{solution}
+$\sigma = (1\,5)(3\,4)$ has order $2$, so $\sigma^6 = (\sigma^2)^3 = \iota^3 = \iota$.
+\end{solution}
+
+\subsection*{Exercise 4.11}
+\begin{probbox}
+Convert the following permutations in $S_8$ from disjoint cycle notation to two-row notation.\\
+(a)\ $(1,4,5)(2,3)$ \quad (b)\ $(1,8,5)(2,6,7,3,4)$ \quad (c)\ $(1,2,3)(4,5)(6,7,8)$
+\end{probbox}
+
+\begin{solution}
+Read off the mappings directly from each cycle.
+
+(a) $1\!\to\!4,\,4\!\to\!5,\,5\!\to\!1,\,2\!\to\!3,\,3\!\to\!2,\,6,7,8$ fixed:
+$\displaystyle\begin{pmatrix}1&2&3&4&5&6&7&8\\4&3&2&5&1&6&7&8\end{pmatrix}$
+
+(b) $1\!\to\!8,\,8\!\to\!5,\,5\!\to\!1;\; 2\!\to\!6,\,6\!\to\!7,\,7\!\to\!3,\,3\!\to\!4,\,4\!\to\!2$:
+$\displaystyle\begin{pmatrix}1&2&3&4&5&6&7&8\\8&6&4&2&1&7&3&5\end{pmatrix}$
+
+(c) $1\!\to\!2,\,2\!\to\!3,\,3\!\to\!1;\;4\!\to\!5,\,5\!\to\!4;\;6\!\to\!7,\,7\!\to\!8,\,8\!\to\!6$:
+$\displaystyle\begin{pmatrix}1&2&3&4&5&6&7&8\\2&3&1&5&4&7&8&6\end{pmatrix}$
+\end{solution}
+
+\subsection*{Exercise 4.12}
+\begin{probbox}
+Compute the following products in disjoint cycle notation.\\
+(a)\ $(1,5,2,4)(1,5,2,3)$\quad (b)\ $(1,5,3)(1,2,3,4,5,6)(1,5,3)^{-1}$\quad
+(c)\ $[(1,6,7,2)^2(4,5,2,6)^{-1}(1,7,3)]^{-1}$\quad (d)\ $(1,6)(1,5)(1,4)(1,3)(1,2)$
+\end{probbox}
+
+\begin{solution}
+\textbf{(a)} Apply right cycle first, trace each element:\\
+$1\xrightarrow{(1,5,2,3)}5\xrightarrow{(1,5,2,4)}2$; $\;2\xrightarrow{}3\xrightarrow{}3$; $\;3\xrightarrow{}1\xrightarrow{}5$; $\;4\xrightarrow{}4\xrightarrow{}1$; $\;5\xrightarrow{}2\xrightarrow{}4$.\\
+Result: $(1,2,3,5,4)$.
+
+\textbf{(b)} Conjugation: $\sigma(a_1\cdots a_k)\sigma^{-1} = (\sigma(a_1)\cdots\sigma(a_k))$ where $\sigma=(1,5,3)$.
+Apply $\sigma$ to each entry of $(1,2,3,4,5,6)$: $1\mapsto5,\,2\mapsto2,\,3\mapsto1,\,4\mapsto4,\,5\mapsto3,\,6\mapsto6$.
+Result: $(5,2,1,4,3,6)$.
+
+\textbf{(c)} Use $[\,ABC\,]^{-1} = C^{-1}B^{-1}A^{-1}$.
+First, $(1,6,7,2)^2$: applying twice gives $1\!\to\!7,\,6\!\to\!2,\,7\!\to\!1,\,2\!\to\!6$, i.e., $(1,7)(2,6)$.
+$(4,5,2,6)^{-1} = (4,6,2,5)$; $(1,7,3)^{-1} = (1,3,7)$.
+
+So $[\cdots]^{-1} = (1,3,7)\cdot(4,5,2,6)\cdot(1,7)(2,6)$.
+
+Compute $(4,5,2,6)(1,7)(2,6)$ by tracing: $1\to7\to7$; $7\to1\to1$; $2\to6\to4$; $4\to4\to5$; $5\to5\to2$; $6\to2\to6$. This is $(1,7)(2,4,5)$.
+
+Then $(1,3,7)(1,7)(2,4,5)$: $1\to7\to1$; $2\to4\to4$; $3\to3\to7$; $4\to5\to5$; $5\to2\to2$; $7\to1\to3$.
+Result: $\boxed{(2,4,5)(3,7)}$.
+
+\textbf{(d)} Apply from right to left (rightmost first). Tracing each element:\\
+$x=1$: $(1,2)\to2\to2\to2\to2\to2$. $x=2$: $\to1\to3\to3\to3\to3$. $x=3$: $\to3\to1\to4\to4\to4$.
+$x=4$: $\to4\to4\to1\to5\to5$. $x=5$: $\to5\to5\to5\to1\to6$. $x=6$: $\to6\to6\to6\to6\to1$.
+Result: $(1,2,3,4,5,6)$.
+\end{solution}
+
+\subsection*{Exercise 4.13}
+\begin{probbox}
+Compute the following elements of $D_{12}$. (In $D_n$: $\rho^n=\iota$, $\mu^2=\iota$, $\rho^k\mu=\mu\rho^{n-k}$.)\\
+(a)\ $\mu\rho^2\mu\rho^8$ \quad (b)\ $\mu\rho^{10}\mu\rho^{-1}$ \quad (c)\ $\rho\mu\rho^{-1}$ \quad (d)\ $(\mu\rho^3\mu^{-1}\rho^{-1})^{-1}$
+\end{probbox}
+
+\begin{solution}
+Key tool: $\mu\rho^k\mu = \rho^{n-k}$ (derived by multiplying $\rho^k\mu=\mu\rho^{n-k}$ on both sides by $\mu$).
+Here $n=12$.
+
+\textbf{(a)} $\mu\rho^2\mu\rho^8 = (\mu\rho^2\mu)\rho^8 = \rho^{10}\rho^8 = \rho^{18} = \rho^{6}$.
+
+\textbf{(b)} $\rho^{-1} = \rho^{11}$. $\mu\rho^{10}\mu\rho^{11} = (\mu\rho^{10}\mu)\rho^{11} = \rho^{2}\rho^{11} = \rho^{13} = \rho$.
+
+\textbf{(c)} $\rho\mu\rho^{11}$. Use $\rho\mu = \mu\rho^{11}$: then $\rho\mu\rho^{11} = \mu\rho^{11}\rho^{11} = \mu\rho^{22} = \mu\rho^{10}$.
+
+\textbf{(d)} $\mu\rho^3\mu^{-1}\rho^{-1} = \mu\rho^3\mu\rho^{-1} = (\mu\rho^3\mu)\rho^{-1} = \rho^9\rho^{-1} = \rho^8$.
+Hence $(\rho^8)^{-1} = \rho^{-8} = \rho^4$.
+\end{solution}
+
+\subsection*{Exercise 4.16}
+\begin{probbox}
+Find the orbit of $1$ under $\tau = (1,3,4,5,6,2)$ in $S_6$.
+\end{probbox}
+
+\begin{solution}
+$\tau$ is a 6-cycle, so $O_{1,\tau} = \{\tau^n(1) \mid n\in\Z\} = \{1,3,4,5,6,2\} = \{1,2,3,4,5,6\}$.
+The orbit is all of $\{1,2,3,4,5,6\}$.
+\end{solution}
+
+\subsection*{Exercise 4.26}
+\begin{probbox}
+Determine whether $f_3 : \R \to \R$ defined by $f_3(x) = -x^3$ is a permutation of $\R$.
+\end{probbox}
+
+\begin{solution}
+\textit{Injective}: If $-x^3 = -y^3$, then $x^3 = y^3$, so $x = y$ (real cube root is unique).
+
+\textit{Surjective}: Given $y \in \R$, set $x = -\sqrt[3]{y}$; then $f_3(x) = -(-\sqrt[3]{y})^3 = y$.
+
+Thus $f_3$ is bijective, hence a permutation of $\R$.
+\end{solution}
+
+\subsection*{Exercise 4.32}
+\begin{probbox}
+Show that if $n \geq 3$, the only $\sigma \in S_n$ with $\sigma\gamma = \gamma\sigma$ for all $\gamma \in S_n$ is $\sigma = \iota$.
+\end{probbox}
+
+\begin{solution}
+Suppose $\sigma \neq \iota$, so $\sigma(a) = b \neq a$ for some $a$. Since $n \geq 3$, pick $c \notin \{a, b\}$.
+Let $\gamma = (b, c)$. Then:
+\[
+(\gamma\sigma)(a) = \gamma(\sigma(a)) = \gamma(b) = c,
+\]
+\[
+(\sigma\gamma)(a) = \sigma(\gamma(a)) = \sigma(a) = b,
+\]
+since $\gamma$ fixes $a$. As $b \neq c$, we have $\sigma\gamma \neq \gamma\sigma$, a contradiction.
+Therefore $\sigma = \iota$. \qed
+\end{solution}
+
+%=============================================================
+\section*{Section 5 — Subgroups}
+%=============================================================
+
+\subsection*{Exercise 5.6}
+\begin{probbox}
+Is $\{\pi^n \mid n \in \Z\}$ a subgroup of $(\C, +)$?
+\end{probbox}
+
+\begin{solution}
+No. The set $S = \{\ldots, \pi^{-1}, 1, \pi, \pi^2, \ldots\}$ is not closed under addition.
+For instance, $\pi, \pi^{-1} \in S$ but $\pi + \pi^{-1} = \pi + \frac{1}{\pi} \approx 3.566$, which is not
+a power of $\pi$ (one can verify $\pi + \pi^{-1}$ is transcendental but not $\pi^k$ for any integer $k$,
+or simply check numerically that $\log_\pi(\pi + \pi^{-1}) \notin \Z$).
+Hence $S$ is not closed, so it is not a subgroup.
+\end{solution}
+
+\subsection*{Exercise 5.8}
+\begin{probbox}
+Is the set of $n\times n$ matrices with $\det(A) \geq 1$ a subgroup of $GL(n,\R)$?
+\end{probbox}
+
+\begin{solution}
+No. The matrix $A = \mathrm{diag}(2,1,\ldots,1)$ has $\det(A) = 2 \geq 1$, so $A$ is in the set.
+But $\det(A^{-1}) = \frac{1}{2} < 1$, so $A^{-1}$ is not in the set. Closure under inverses fails.
+\end{solution}
+
+\subsection*{Exercise 5.16}
+\begin{probbox}
+Let $\tilde{F}$ be the group of nowhere-zero real functions under multiplication.
+Is $H = \{f \in \tilde{F} \mid f(1) = 1\}$ a subgroup of $(\tilde{F}, \cdot)$?
+What about as a subgroup of $(F, +)$?
+\end{probbox}
+
+\begin{solution}
+\textbf{Under multiplication:} Yes.
+\begin{itemize}
+    \item \textit{Identity}: The constant function $\mathbf{1}$ satisfies $\mathbf{1}(1)=1$. \\checkmark
+    \item \textit{Closure}: $(fg)(1) = f(1)g(1) = 1$. \\checkmark
+    \item \textit{Inverses}: $(f^{-1})(1) = 1/f(1) = 1$. \\checkmark
+\end{itemize}
+
+\textbf{Under addition:} No. If $f(1)=g(1)=1$, then $(f+g)(1)=2\neq 1$. Not closed.
+\end{solution}
+
+\subsection*{Exercise 5.22}
+\begin{probbox}
+Describe all elements in the cyclic subgroup of $GL(2,\R)$ generated by $A = \begin{pmatrix}0&{-1}\\{-1}&0\end{pmatrix}$.
+\end{probbox}
+
+\begin{solution}
+$A^2 = \begin{pmatrix}0&-1\\-1&0\end{pmatrix}^2 = \begin{pmatrix}0\cdot0+(-1)(-1)&0(-1)+(-1)(0)\\(-1)(0)+(0)(-1)&(-1)(-1)+0\cdot0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix} = I$.
+
+Since $A^2 = I$, $\mathrm{ord}(A)=2$ and
+\[
+\langle A \rangle = \left\{ I,\; \begin{pmatrix}0&-1\\-1&0\end{pmatrix} \right\}.
+\]
+\end{solution}
+
+\subsection*{Exercise 5.32}
+\begin{probbox}
+Find the order of the cyclic subgroup of $S_8$ generated by $(2,4,6,9)(3,5,7)$.
+
+\noindent(Note: the permutation lives in $S_9$ by size of the entries, but the problem states $S_8$; we interpret it as $S_9$.)
+\end{probbox}
+
+\begin{solution}
+The permutation $(2,4,6,9)(3,5,7)$ is the product of a 4-cycle and a disjoint 3-cycle.
+Its order is $\mathrm{lcm}(4,3) = \boxed{12}$.
+\end{solution}
+
+\subsection*{Exercise 5.43}
+\begin{probbox}
+Let $B \subseteq A$ and let $\sigma[B] = \{\sigma(x) \mid x \in B\}$.
+Is $\{{\sigma \in S_A \mid \sigma[B] \subseteq B}\}$ a subgroup of $S_A$?
+\end{probbox}
+
+\begin{solution}
+Not in general. Let $A = \Z$, $B = \Z_{\geq 0} = \{0,1,2,\ldots\}$, and $\sigma(n) = n+1$.
+Then $\sigma[B] = \{1,2,3,\ldots\} \subseteq B$, so $\sigma$ is in the set.
+But $\sigma^{-1}(n) = n-1$ and $\sigma^{-1}[B] = \{-1,0,1,\ldots\} \not\subseteq B$ (since $-1 \notin B$).
+Hence the set is not closed under inverses and is not a subgroup.
+\end{solution}
+
+\subsection*{Exercise 5.44}
+\begin{probbox}
+Is $H = \{\sigma \in S_A \mid \sigma[B] = B\}$ a subgroup of $S_A$?
+\end{probbox}
+
+\begin{solution}
+Yes.
+\begin{itemize}
+    \item \textit{Identity}: $\iota[B] = B$. \\checkmark
+    \item \textit{Closure}: $(\sigma\tau)[B] = \sigma[\tau[B]] = \sigma[B] = B$. \\checkmark
+    \item \textit{Inverses}: If $\sigma[B] = B$, then $\sigma$ restricts to a bijection $B \to B$.
+    Hence $\sigma^{-1}[B] = B$. \\checkmark
+\end{itemize}
+\end{solution}
+
+\subsection*{Exercise 5.54}
+\begin{probbox}
+Let $G$ be an abelian group with identity $e$ and $n \geq 1$ a fixed integer.
+Show that $H = \{x \in G \mid x^n = e\}$ is a subgroup of $G$.
+\end{probbox}
+
+\begin{solution}
+\begin{itemize}
+    \item \textit{Identity}: $e^n = e$. \\checkmark
+    \item \textit{Closure}: If $x^n = y^n = e$, then $(xy)^n = x^n y^n = e$ (using commutativity of $G$). \\checkmark
+    \item \textit{Inverses}: If $x^n = e$, then $(x^{-1})^n = (x^n)^{-1} = e^{-1} = e$. \\checkmark
+\end{itemize}
+Hence $H \leq G$.
+\end{solution}
+
+%=============================================================
+\section*{Section 6 — Cyclic Groups}
+%=============================================================
+
+\subsection*{Exercise 6.20}
+\begin{probbox}
+Find the number of elements in the cyclic subgroup of $\C^*$ generated by $(1+i)/\sqrt{2}$.
+\end{probbox}
+
+\begin{solution}
+Note $\left|\frac{1+i}{\sqrt{2}}\right| = \frac{|1+i|}{\sqrt{2}} = \frac{\sqrt{2}}{\sqrt{2}} = 1$, so $(1+i)/\sqrt{2} \in U$.
+In polar form: $\frac{1+i}{\sqrt{2}} = e^{i\pi/4}$.
+The order is the smallest $n$ with $e^{in\pi/4} = 1$, i.e., $n\pi/4 \equiv 0 \pmod{2\pi}$, i.e., $8 \mid n$.
+The subgroup has $\boxed{8}$ elements.
+\end{solution}
+
+\subsection*{Exercise 6.28}
+\begin{probbox}
+Find the maximum possible order for an element of $S_8$.
+\end{probbox}
+
+\begin{solution}
+The order of a permutation in $S_n$ is the lcm of its cycle lengths; cycle lengths partition $n$.
+We maximize $\mathrm{lcm}$ over all partitions of $8$:
+
+\medskip
+\begin{tabular}{ll}
+Partition & lcm \\\hline
+$5+3$ & $15$ \\
+$4+3+1$ & $12$ \\
+$4+3$ & $12$ \\
+$8$ & $8$ \\
+$3+2+2+1$ & $6$ \\
+\end{tabular}
+\medskip
+
+The maximum is $\mathbf{15}$, achieved by a permutation of cycle type $(5,3)$, e.g., $(1,2,3,4,5)(6,7,8)$.
+\end{solution}
+
+\subsection*{Exercise 6.56}
+\begin{probbox}
+Let $a,b$ be elements of a group $G$. Show that if $ab$ has finite order $n$, then $ba$ also has order $n$.
+\end{probbox}
+
+\begin{solution}
+\textbf{Step 1}: Show $(ba)^n = e$. Observe the identity $(ba)^k = b(ab)^{k-1}a$ for all $k \geq 1$
+(proved by induction: $(ba)^{k+1} = (ba)^k(ba) = b(ab)^{k-1}a \cdot ba = b(ab)^k a$).
+For $k=n$: $(ba)^n = b(ab)^{n-1}a$. Since $(ab)^n=e$, we have $(ab)^{n-1}=b^{-1}a^{-1}$, so
+$(ba)^n = b\cdot b^{-1}a^{-1}\cdot a = e$. Hence $\mathrm{ord}(ba) \mid n$.
+
+\textbf{Step 2}: Show $n \mid \mathrm{ord}(ba)$. Let $m = \mathrm{ord}(ba)$. The same argument with $a$ and $b$ swapped gives $(ab)^m = a(ba)^{m-1}b = a \cdot a^{-1}b^{-1} \cdot b = e$. So $n \mid m$.
+
+From $m \mid n$ and $n \mid m$, we conclude $m = n$.
+\end{solution}
+
+\subsection*{Exercise 6.62}
+\begin{probbox}
+Let $p$ and $q$ be distinct primes. Find the number of generators of $\Z_{pq}$.
+\end{probbox}
+
+\begin{solution}
+An element $r \in \Z_{pq}$ generates $\Z_{pq}$ iff $\gcd(r, pq) = 1$.
+The count is Euler's totient: $\phi(pq) = \phi(p)\phi(q) = (p-1)(q-1)$.
+\end{solution}
+
+%=============================================================
+\section*{Section 7 — Generating Sets}
+%=============================================================
+
+\subsection*{Exercise 7.6}
+\begin{probbox}
+List the elements of the subgroup of $\Z$ generated by $\{18, 24, 39\}$.
+\end{probbox}
+
+\begin{solution}
+Every subgroup of $\Z$ is of the form $d\Z$. The subgroup generated by a finite set equals
+$\gcd(\text{elements}) \cdot \Z$:
+\[
+\gcd(18, 24) = 6, \qquad \gcd(6, 39) = 3.
+\]
+Therefore $\langle 18, 24, 39 \rangle = 3\Z = \{\ldots,-6,-3,0,3,6,\ldots\}$.
+\end{solution}
+
+%=============================================================
+\section*{Section 8 — Groups of Permutations and Homomorphisms}
+%=============================================================
+
+\subsection*{Exercise 8.5}
+\begin{probbox}
+Is $\phi : D_4 \to \Z_4$ defined by $\phi(\rho^i) = \phi(\mu\rho^i) = i$ a group homomorphism?
+\end{probbox}
+
+\begin{solution}
+No. In $D_4$ we have $\rho\mu = \mu\rho^3$, so $\phi(\rho\mu) = \phi(\mu\rho^3) = 3$.
+But $\phi(\rho) + \phi(\mu) = 1 + 0 = 1 \neq 3$ in $\Z_4$. The homomorphism property fails.
+\end{solution}
+
+\subsection*{Exercise 8.8}
+\begin{probbox}
+Let $F$ be the additive group of continuous functions $\R \to \R$.
+Is $\phi : F \to \R$ defined by $\phi(g) = \int_0^1 g(x)\,dx$ a group homomorphism?
+\end{probbox}
+
+\begin{solution}
+Yes. By linearity of integration:
+\[
+\phi(f + g) = \int_0^1 (f+g)(x)\,dx = \int_0^1 f(x)\,dx + \int_0^1 g(x)\,dx = \phi(f) + \phi(g).
+\]
+\end{solution}
+
+\subsection*{Exercise 8.13}
+\begin{probbox}
+Compute $\ker(\phi)$ for $\phi : \Z \times \Z \to \Z$ defined by $\phi(1,0) = 3$, $\phi(0,1) = -5$.
+\end{probbox}
+
+\begin{solution}
+$\phi(m,n) = 3m - 5n$. The kernel is $\{(m,n) \mid 3m = 5n\}$.
+Since $\gcd(3,5)=1$, the equation $3m = 5n$ forces $5 \mid m$ and $3 \mid n$.
+Write $m = 5k$; then $3(5k) = 5n$ gives $n = 3k$. So
+\[
+\ker(\phi) = \{(5k, 3k) \mid k \in \Z\} = \langle (5,3) \rangle.
+\]
+\end{solution}
+
+\subsection*{Exercise 8.16}
+\begin{probbox}
+Let $D$ be the additive group of differentiable functions $\R \to \R$ and $F$ the additive group of all functions. Find $\ker(\phi)$ for $\phi : D \to F$ defined by $\phi(f) = f'$.
+\end{probbox}
+
+\begin{solution}
+$\ker(\phi) = \{f \in D \mid f' = 0\} = $ the set of constant functions on $\R$.
+(A differentiable function with identically zero derivative on $\R$ is constant by the Mean Value Theorem.)
+\end{solution}
+
+\subsection*{Exercise 8.20}
+\begin{probbox}
+Find all orbits of $\sigma : \Z \to \Z$ defined by $\sigma(n) = n + 1$.
+\end{probbox}
+
+\begin{solution}
+The orbit of any $n$ is $\{\sigma^k(n) \mid k \in \Z\} = \{n + k \mid k \in \Z\} = \Z$.
+There is exactly \textbf{one orbit}: all of $\Z$.
+\end{solution}
+
+\subsection*{Exercise 8.40}
+\begin{probbox}
+Let $\phi : G \to G'$ be a group homomorphism. Show that $\phi[G]$ is abelian if and only if
+$xyx^{-1}y^{-1} \in \ker(\phi)$ for all $x,y \in G$.
+\end{probbox}
+
+\begin{solution}
+($\Rightarrow$) Suppose $\phi[G]$ is abelian. For any $x,y \in G$:
+$\phi(x)\phi(y) = \phi(y)\phi(x)$, so $\phi(x)\phi(y)\phi(x)^{-1}\phi(y)^{-1} = e'$.
+By the homomorphism property, $\phi(xyx^{-1}y^{-1}) = e'$, so $xyx^{-1}y^{-1} \in \ker(\phi)$.
+
+($\Leftarrow$) Suppose $xyx^{-1}y^{-1} \in \ker(\phi)$ for all $x,y$. Then
+$\phi(xyx^{-1}y^{-1}) = e'$, i.e., $\phi(x)\phi(y)\phi(x)^{-1}\phi(y)^{-1} = e'$,
+so $\phi(x)\phi(y) = \phi(y)\phi(x)$ for all $x,y$. Every pair of elements in $\phi[G]$ commutes, so $\phi[G]$ is abelian.
+\end{solution}
+
+\subsection*{Exercise 8.48}
+\begin{probbox}
+Show that if $\sigma$ is a cycle of odd length, then $\sigma^2$ is a cycle.
+\end{probbox}
+
+\begin{solution}
+Let $\sigma = (a_1, a_2, \ldots, a_{2k+1})$. Then $\sigma^2(a_i) = a_{i+2}$ (indices mod $2k+1$).
+
+Starting from $a_1$, repeatedly applying $\sigma^2$ gives: $a_1, a_3, a_5, \ldots$
+Since $\gcd(2, 2k+1) = 1$ (as $2k+1$ is odd), stepping by $2$ modulo $2k+1$ generates all residues before returning to $0$. Thus $\sigma^2$ traverses all $2k+1$ elements $a_1, a_3, \ldots, a_{2k+1}, a_2, \ldots, a_{2k}, a_1$ in a single cycle of length $2k+1$.
+\end{solution}
+
+%=============================================================
+\section*{Section 9 — Finitely Generated Abelian Groups}
+%=============================================================
+
+\subsection*{Exercise 9.2}
+\begin{probbox}
+List the elements of $\Z_3 \times \Z_4$, find the order of each, and determine whether the group is cyclic.
+\end{probbox}
+
+\begin{solution}
+$|\Z_3 \times \Z_4| = 12$. The order of $(i,j)$ is $\mathrm{lcm}(\mathrm{ord}_{\Z_3}(i),\, \mathrm{ord}_{\Z_4}(j))$:
+
+\medskip
+\begin{center}
+\begin{tabular}{c|c||c|c}
+Element & Order & Element & Order \\\hline
+$(0,0)$ & $1$ & $(1,0)$ & $3$ \\
+$(0,1)$ & $4$ & $(1,1)$ & $12$ \\
+$(0,2)$ & $2$ & $(1,2)$ & $6$ \\
+$(0,3)$ & $4$ & $(1,3)$ & $12$ \\
+& & $(2,0)$ & $3$ \\
+& & $(2,1)$ & $12$ \\
+& & $(2,2)$ & $6$ \\
+& & $(2,3)$ & $12$ \\
+\end{tabular}
+\end{center}
+\medskip
+
+Since $(1,1)$ has order $12 = |\Z_3 \times \Z_4|$, the group is \textbf{cyclic}: $\Z_3 \times \Z_4 \cong \Z_{12}$ (as $\gcd(3,4)=1$).
+\end{solution}
+
+\subsection*{Exercise 9.6}
+\begin{probbox}
+Find the order of $(3,10,9)$ in $\Z_4 \times \Z_{12} \times \Z_{15}$.
+\end{probbox}
+
+\begin{solution}
+\begin{align*}
+\mathrm{ord}(3 \text{ in } \Z_4) &= 4/\gcd(3,4) = 4, \\
+\mathrm{ord}(10 \text{ in } \Z_{12}) &= 12/\gcd(10,12) = 12/2 = 6, \\
+\mathrm{ord}(9 \text{ in } \Z_{15}) &= 15/\gcd(9,15) = 15/3 = 5.
+\end{align*}
+Order of $(3,10,9)$ = $\mathrm{lcm}(4,6,5) = \boxed{60}$.
+\end{solution}
+
+\subsection*{Exercise 9.12}
+\begin{probbox}
+Find all subgroups of $\Z_2 \times \Z_2 \times \Z_4$ isomorphic to the Klein 4-group $V$.
+\end{probbox}
+
+\begin{solution}
+A Klein 4-group subgroup has order 4 with every nonidentity element of order 2.
+Elements of $\Z_2\times\Z_2\times\Z_4$ with order dividing 2 are those with third component in $\{0,2\}$:
+these form $W = \Z_2\times\Z_2\times\{0,2\} \cong \Z_2^3$.
+
+We need all subgroups of $W \cong \Z_2^3$ isomorphic to $\Z_2^2$ (i.e., all ``planes'' in the 3-dimensional $\mathbb{F}_2$-vector space). There are exactly $\frac{(2^3-1)(2^3-2)}{(2^2-1)(2^2-2)} = 7$ such subgroups.
+
+Writing elements as $(a,b,c)$ with $c \in \{0,2\}$, the seven Klein 4-subgroups are:
+\begin{enumerate}[noitemsep]
+    \item $\{(0,0,0),(1,0,0),(0,1,0),(1,1,0)\}$
+    \item $\{(0,0,0),(1,0,0),(0,0,2),(1,0,2)\}$
+    \item $\{(0,0,0),(0,1,0),(0,0,2),(0,1,2)\}$
+    \item $\{(0,0,0),(1,1,0),(0,0,2),(1,1,2)\}$
+    \item $\{(0,0,0),(1,0,0),(1,1,2),(0,1,2)\}$
+    \item $\{(0,0,0),(0,1,0),(1,0,2),(1,1,2)\}$
+    \item $\{(0,0,0),(1,0,2),(0,1,2),(1,1,0)\}$
+\end{enumerate}
+\end{solution}
+
+\subsection*{Exercise 9.23}
+\begin{probbox}
+Find all abelian groups (up to isomorphism) of order 32.
+\end{probbox}
+
+\begin{solution}
+$32 = 2^5$. Abelian groups of order $p^5$ correspond to partitions of 5:
+\[
+5,\quad 4{+}1,\quad 3{+}2,\quad 3{+}1{+}1,\quad 2{+}2{+}1,\quad 2{+}1{+}1{+}1,\quad 1{+}1{+}1{+}1{+}1.
+\]
+The seven groups are:
+\[
+\Z_{32},\;\Z_{16}{\times}\Z_2,\;\Z_8{\times}\Z_4,\;\Z_8{\times}\Z_2{\times}\Z_2,\;\Z_4{\times}\Z_4{\times}\Z_2,\;\Z_4{\times}\Z_2^3,\;\Z_2^5.
+\]
+\end{solution}
+
+\subsection*{Exercise 9.34}
+\begin{probbox}
+(a) How many subgroups of $\Z_5 \times \Z_6$ are isomorphic to $\Z_5 \times \Z_6$?\\
+(b) How many subgroups of $\Z \times \Z$ are isomorphic to $\Z \times \Z$?
+\end{probbox}
+
+\begin{solution}
+\textbf{(a)} $\gcd(5,6)=1$, so $\Z_5\times\Z_6 \cong \Z_{30}$, which is cyclic. A cyclic group of order $n$ has exactly one subgroup of each order dividing $n$, so there is \textbf{exactly one} subgroup of order 30, namely $\Z_{30}$ itself.
+
+\textbf{(b)} Infinitely many. For each nonsingular $2\times 2$ integer matrix $M$, the subgroup generated by the rows (or columns) of $M$ is a rank-2 free abelian subgroup isomorphic to $\Z\times\Z$. For instance, for each $n \geq 1$, the subgroup $n\Z \times n\Z \cong \Z\times\Z$ is distinct. Hence there are \textbf{infinitely many} such subgroups.
+\end{solution}
+
+\subsection*{Exercise 9.46}
+\begin{probbox}
+Prove that a direct product of abelian groups is abelian.
+\end{probbox}
+
+\begin{solution}
+Let $G = G_1 \times \cdots \times G_n$ with each $G_i$ abelian. For any $(a_1,\ldots,a_n),(b_1,\ldots,b_n)\in G$:
+\[
+(a_1,\ldots,a_n)(b_1,\ldots,b_n)
+= (a_1 b_1,\ldots,a_n b_n)
+= (b_1 a_1,\ldots,b_n a_n)
+= (b_1,\ldots,b_n)(a_1,\ldots,a_n),
+\]
+where the middle equality uses commutativity in each $G_i$. Hence $G$ is abelian.
+\end{solution}
+
+%=============================================================
+\section*{Section 10 — Cosets and the Theorem of Lagrange}
+%=============================================================
+
+\subsection*{Exercise 10.5}
+\begin{probbox}
+Find all cosets of the subgroup $\langle 18 \rangle$ in $\Z_{36}$.
+\end{probbox}
+
+\begin{solution}
+$\mathrm{ord}(18 \text{ in } \Z_{36}) = 36/\gcd(18,36) = 2$, so $\langle 18\rangle = \{0,18\}$.
+There are $36/2 = 18$ cosets: $k + \{0,18\}$ for $k = 0, 1, \ldots, 17$.
+\end{solution}
+
+\subsection*{Exercise 10.8}
+\begin{probbox}
+For $H = \{\iota,\rho^4,\mu,\mu\rho^4\} \leq D_8$, are the left and right cosets of $H$ identical?
+If not, exhibit a left coset that differs from every right coset.
+\end{probbox}
+
+\begin{solution}
+Using $\rho^k\mu = \mu\rho^{8-k}$ in $D_8$:
+
+Left coset $\rho H$: $\{\rho,\rho^5,\rho\mu,\rho\mu\rho^4\} = \{\rho,\rho^5,\mu\rho^7,\mu\rho^3\}$.
+
+Right coset $H\rho$: $\{\rho,\rho^5,\mu\rho,\mu\rho^5\}$.
+
+Since $\mu\rho^7 \neq \mu\rho$ and $\mu\rho^3 \neq \mu\rho^5$, we have $\rho H \neq H\rho$.
+
+The four left cosets are $H,\; \rho H,\; \rho^2 H,\; \rho^3 H$; the left and right cosets of $H$ do \textbf{not} coincide ($H$ is not normal in $D_8$).
+\end{solution}
+
+\subsection*{Exercise 10.10}
+\begin{probbox}
+Find all left and right cosets of $\langle\rho^2\rangle$ in $D_4$.
+Are they the same? If so, identify the structure of the factor group.
+\end{probbox}
+
+\begin{solution}
+$\langle\rho^2\rangle = \{\iota,\rho^2\}$. Left cosets (index 4):
+$N = \{\iota,\rho^2\}$, $\rho N = \{\rho,\rho^3\}$, $\mu N = \{\mu,\mu\rho^2\}$, $\mu\rho N = \{\mu\rho,\mu\rho^3\}$.
+
+Right cosets: using $N\rho = \{\rho,\rho^3\}$, $N\mu = \{\mu,\rho^2\mu\}$. Since $\rho^2\mu = \mu\rho^{4-2}=\mu\rho^2$, $N\mu = \{\mu,\mu\rho^2\} = \mu N$. Similarly $N\mu\rho = \mu\rho N$.
+
+\textbf{Left cosets $=$ right cosets}, so $N = \langle\rho^2\rangle \trianglelefteq D_4$.
+
+In $D_4/N$: $(\rho N)^2 = \rho^2 N = N$, $(\mu N)^2 = N$, $(\mu\rho N)^2 = N$.
+All non-identity elements have order 2, so $D_4/\langle\rho^2\rangle \cong V$ (Klein 4-group).
+\end{solution}
+
+\subsection*{Exercise 10.14}
+\begin{probbox}
+Find the index of $12\Z$ in $3\Z$.
+\end{probbox}
+
+\begin{solution}
+$12\Z \subseteq 3\Z$. The cosets of $12\Z$ in $3\Z$ are $k + 12\Z$ for $k \in 3\Z$.
+The distinct ones are $0+12\Z,\; 3+12\Z,\; 6+12\Z,\; 9+12\Z$ (since $12+12\Z = 0+12\Z$).
+Hence $[3\Z : 12\Z] = 4$.
+\end{solution}
+
+\subsection*{Exercise 10.16}
+\begin{probbox}
+Let $\mu = (1,2,4,5)(3,6)$ in $S_6$. Find the index of $\langle\mu\rangle$ in $S_6$.
+\end{probbox}
+
+\begin{solution}
+$\mathrm{ord}(\mu) = \mathrm{lcm}(4,2) = 4$, so $|\langle\mu\rangle| = 4$.
+$|S_6| = 720$. Hence $[S_6 : \langle\mu\rangle] = 720/4 = \boxed{180}$.
+\end{solution}
+
+\subsection*{Exercise 10.31}
+\begin{probbox}
+Let $H \leq G$. Prove that if the partition into left cosets of $H$ equals the partition into
+right cosets, then $g^{-1}hg \in H$ for all $g \in G$, $h \in H$.
+\end{probbox}
+
+\begin{solution}
+Assume the left and right coset partitions coincide, so $xH = Hx$ for all $x \in G$.
+Let $g \in G$ and $h \in H$. Applying the assumption to $x = g^{-1}$: $g^{-1}H = Hg^{-1}$.
+The element $g^{-1}h \in g^{-1}H = Hg^{-1}$, so $g^{-1}h = h'g^{-1}$ for some $h' \in H$.
+Multiplying on the right by $g$: $g^{-1}hg = h' \in H$. \qed
+\end{solution}
+
+\subsection*{Exercise 10.32}
+\begin{probbox}
+Prove or give a counterexample: If $aH = bH$, then $Ha = Hb$.
+\end{probbox}
+
+\begin{solution}
+\textbf{False.} Let $G = S_3$, $H = \{e,(2,3)\}$, $a = (1,2)$, $b = (1,2,3)$.
+
+\textit{$aH = bH$}: $(1,2)H = \{(1,2),\,(1,2)(2,3)\} = \{(1,2),(1,2,3)\}$; since $(1,2,3) \in (1,2)H$, we have $bH = (1,2,3)H$. One checks $(1,2,3)H = \{(1,2,3),(1,3,2)(2,3)^{-1}\cdot...\}$; since $(1,2,3) \in (1,2)H$, we have $aH = bH$.
+
+\textit{$Ha \neq Hb$}: $H(1,2) = \{(1,2),(2,3)(1,2)\} = \{(1,2),(1,3,2)\}$.
+$H(1,2,3) = \{(1,2,3),(2,3)(1,2,3)\} = \{(1,2,3),(1,3)\}$.
+Since $(1,2) \neq (1,2,3)$ and $(1,3,2) \neq (1,3)$, we have $Ha \neq Hb$.
+\end{solution}
+
+\subsection*{Exercise 10.34}
+\begin{probbox}
+Prove: If $aH = bH$, then $Ha^{-1} = Hb^{-1}$.
+\end{probbox}
+
+\begin{solution}
+$aH = bH$ if and only if $b^{-1}a \in H$.
+Since $H$ is a subgroup, $(b^{-1}a)^{-1} = a^{-1}b \in H$.
+But $a^{-1}b \in H$ if and only if $Ha^{-1} = Hb^{-1}$ (by the criterion for equal right cosets).
+\end{solution}
+
+\subsection*{Exercise 10.38}
+\begin{probbox}
+Using Lagrange's Theorem, show that if $G$ is an abelian group of order $2n$ with $n$ odd, then $G$ contains precisely one element of order 2.
+\end{probbox}
+
+\begin{solution}
+\textit{Existence}: By Exercise~2.29, $G$ contains at least one $a \neq e$ with $a^2 = e$.
+
+\textit{Uniqueness}: Suppose $a \neq b$ are both distinct from $e$ with $a^2 = b^2 = e$.
+Since $G$ is abelian, $(ab)^2 = a^2b^2 = e$, and $ab \neq e$ (else $b = a^{-1} = a$, contradicting $a \neq b$).
+Then $\{e,a,b,ab\}$ is a subgroup of $G$ isomorphic to $V$ (Klein 4-group) of order 4.
+By Lagrange, $4 \mid |G| = 2n$, so $2 \mid n$, contradicting $n$ odd.
+Hence $G$ has exactly one element of order 2.
+\end{solution}
+
+\subsection*{Exercise 10.39}
+\begin{probbox}
+Show that a group $G$ with $|G| \geq 2$ and no proper nontrivial subgroups must be finite and of prime order.
+\end{probbox}
+
+\begin{solution}
+Pick $a \in G$, $a \neq e$. The cyclic subgroup $\langle a\rangle$ is nontrivial, so by hypothesis $\langle a\rangle = G$.
+Thus $G$ is cyclic.
+
+If $G$ is infinite: $G \cong \Z$, which has proper nontrivial subgroups $2\Z, 3\Z, \ldots$. Contradiction.
+
+So $G$ is finite cyclic, $G \cong \Z_n$ for some $n \geq 2$.
+If $n$ is composite, $n = rs$ with $1 < r,s < n$, then $\Z_n$ has a subgroup of order $r$ (proper and nontrivial). Contradiction.
+Hence $n$ is prime.
+\end{solution}
+
+\subsection*{Exercise 10.40}
+\begin{probbox}
+Prove that if $K \leq H \leq G$, then $[G:K] = [G:H][H:K]$.
+\end{probbox}
+
+\begin{solution}
+Let $\{a_i H \mid i=1,\ldots,r\}$ be the distinct left cosets of $H$ in $G$ and
+$\{b_j K \mid j=1,\ldots,s\}$ the distinct left cosets of $K$ in $H$.
+
+\textit{Covering}: Any $g \in G$ lies in some $a_i H$, say $g = a_i h$, and $h \in b_j K$ for some $j$,
+so $g = a_i b_j k \in a_i b_j K$. The $rs$ cosets $a_i b_j K$ cover $G$.
+
+\textit{Disjointness}: Suppose $a_i b_j K = a_m b_\ell K$. Then $(a_i b_j)^{-1}(a_m b_\ell) \in K \leq H$.
+So $b_j^{-1}a_i^{-1}a_m b_\ell \in H$, giving $a_i^{-1}a_m \in b_j H b_j^{-1} \cdot \ldots$ — more directly:
+$a_m b_\ell = a_i b_j k$ for some $k \in K$, so $a_i^{-1}a_m = b_j k b_\ell^{-1}$.
+The right side is in $H$ (since $b_j, k, b_\ell \in H$), so $a_i^{-1}a_m \in H$, giving $a_i H = a_m H$,
+hence $i = m$. Then $b_j K = b_\ell K$, so $j = \ell$.
+
+Thus the $rs$ cosets $a_i b_j K$ are distinct and partition $G$, giving $[G:K] = rs = [G:H][H:K]$. \qed
+\end{solution}
+
+\bigskip
+\begin{center}
+\textit{Section 12 solutions are in \texttt{hw-solutions.tex}.}
+\end{center}
+
+\end{document}

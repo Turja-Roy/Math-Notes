@@ -66,12 +66,12 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 }
 
 \Proof{
-    Let $G = \langle a \rangle$ be a cyclic group and let $H \leq G$. If $H = \{e\}$, then $H = \langle e \rangle$ is cyclic. If $H \neq \{e\}$, then $a^n \in H$ for some $n \in \Z^+$ (if $a^{-n} \in H$, then $(a^{-n})^{-1} = a^n \in H$ too). Let $m$ be the smallest positive integer such that $a^m \in H$. We claim $H = \langle a^m \rangle$.
+    Let $G = \langle g \rangle$ be a cyclic group and let $H \leq G$. If $H = \{e\}$, then $H = \langle e \rangle$ is cyclic. If $H \neq \{e\}$, then $g^n \in H$ for some $n \in \Z^+$ (if $g^{-n} \in H$, then $(g^{-n})^{-1} = g^n \in H$ too). Let $m$ be the smallest positive integer such that $g^m \in H$. We claim $H = \langle g^m \rangle$.
 
-    Let $b \in H$. Since $b \in G = \langle a \rangle$, we have $b = a^n$ for some $n \in \Z$. By the division algorithm, $n = mq + r$ where $0 \leq r < m$. Then \[
-        a^r = a^{n - mq} = a^n (a^m)^{-q}
+    Let $b \in H$. Since $b \in G = \langle g \rangle$, we have $b = g^n$ for some $n \in \Z$. By the division algorithm, $n = mq + r$ where $0 \leq r < m$. Then \[
+        g^r = g^{n - mq} = g^n (g^m)^{-q}
     \]
-    Since $a^n \in H$ and $a^m \in H$ (hence $(a^m)^{-q} \in H$), we get $a^r \in H$. But $m$ was the smallest positive integer with $a^m \in H$ and $0 \leq r < m$, so $r = 0$. Thus $n = mq$ and $b = a^n = (a^m)^q$, showing $b \in \langle a^m \rangle$.
+    Since $g^n \in H$ and $g^m \in H$ (hence $(g^m)^{-q} \in H$), we get $g^r \in H$. But $m$ was the smallest positive integer with $g^m \in H$ and $0 \leq r < m$, so $r = 0$. Thus $n = mq$ and $b = g^n = (g^m)^q$, showing $b \in \langle g^m \rangle$.
 }
 
 \Corollary{}{
@@ -110,7 +110,7 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 \subsubsection{The Structure of Cyclic Groups}
 
 \Theorem{Classification of Cyclic Groups}{
-    Let $G = \langle a \rangle$ be a cyclic group.
+    Let $G = \langle g \rangle$ be a cyclic group.
     \begin{itemize}
         \item If $G$ has infinite order, then $G \cong \langle \Z, + \rangle$.
         \item If $G$ has finite order $n$, then $G \cong \langle \Z_n, +_n \rangle$.
@@ -118,22 +118,22 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 }
 
 \Proof{
-    \textbf{Case 1 (infinite order):} Define $\phi : \Z \to G$ by $\phi(n) = a^n$. We verify that $\phi$ is an isomorphism:
+    \textbf{Case 1 (infinite order):} Define $\phi : \Z \to G$ by $\phi(n) = g^n$. We verify that $\phi$ is an isomorphism:
     \begin{itemize}
-        \item \textbf{Homomorphism:} For $m, n \in \Z$, we have $\phi(m + n) = a^{m+n} = a^m a^n = \phi(m) \phi(n)$.
-        \item \textbf{Injective:} If $\phi(n) = e$, then $a^n = e$. Since $G$ has infinite order, the only power of $a$ that equals $e$ is $a^0 = e$, so $n = 0$. Thus $\ker(\phi) = \{0\}$ and $\phi$ is injective.
-        \item \textbf{Surjective:} For any $g \in G$, we have $g = a^k$ for some $k \in \Z$, so $\phi(k) = g$. Thus $\phi$ is surjective.
+        \item \textbf{Homomorphism:} For $m, n \in \Z$, we have $\phi(m + n) = g^{m+n} = g^m g^n = \phi(m) \phi(n)$.
+        \item \textbf{Injective:} If $\phi(n) = e$, then $g^n = e$. Since $G$ has infinite order, the only power of $g$ that equals $e$ is $g^0 = e$, so $n = 0$. Thus $\ker(\phi) = \{0\}$ and $\phi$ is injective.
+        \item \textbf{Surjective:} For any $g \in G$, we have $g = g^k$ for some $k \in \Z$, so $\phi(k) = g$. Thus $\phi$ is surjective.
     \end{itemize}
-    \textbf{Case 2 (finite order):} Let $n = |G|$. Define $\phi : \Z_n \to G$ by $\phi(k) = a^k$. We verify that $\phi$ is an isomorphism:
+    \textbf{Case 2 (finite order):} Let $n = |G|$. Define $\phi : \Z_n \to G$ by $\phi(k) = g^k$. We verify that $\phi$ is an isomorphism:
     \begin{itemize}
-        \item \textbf{Homomorphism:} For $k, r \in \Z_n$, we have $\phi(k +_n r) = a^{k +_n r} = a^k a^r = \phi(k) \phi(r)$.
-        \item \textbf{Injective:} If $\phi(k) = e$, then $a^k = e$. Since $G$ has order $n$, the smallest positive integer $m$ such that $a^m = e$ is $n$. Thus, if $0 < k < n$, then $a^k \neq e$. The only way for $a^k$ to equal $e$ is if $k = 0$ in $\Z_n$. Hence $\ker(\phi) = \{0\}$ and $\phi$ is injective.
-        \item \textbf{Surjective:} For any $g \in G$, we have $g = a^k$ for some $k \in \Z_n$, so $\phi(k) = g$. Thus $\phi$ is surjective.
+        \item \textbf{Homomorphism:} For $k, r \in \Z_n$, we have $\phi(k +_n r) = g^{k +_n r} = g^k g^r = \phi(k) \phi(r)$.
+        \item \textbf{Injective:} If $\phi(k) = e$, then $g^k = e$. Since $G$ has order $n$, the smallest positive integer $m$ such that $g^m = e$ is $n$. Thus, if $0 < k < n$, then $g^k \neq e$. The only way for $g^k$ to equal $e$ is if $k = 0$ in $\Z_n$. Hence $\ker(\phi) = \{0\}$ and $\phi$ is injective.
+        \item \textbf{Surjective:} For any $g \in G$, we have $g = g^k$ for some $k \in \Z_n$, so $\phi(k) = g$. Thus $\phi$ is surjective.
     \end{itemize}
 }
 
 \Note{
-    This theorem tells us there is essentially only one cyclic group of each order (up to isomorphism): $\Z$ for infinite order, and $\Z_n$ for order $n$. We can visualize the elements of a finite cyclic group $\langle a \rangle$ of order $n$ as points evenly spaced around a circle, with multiplication corresponding to ``adding angles'' modulo $n$:
+    This theorem tells us there is essentially only one cyclic group of each order (up to isomorphism): $\Z$ for infinite order, and $\Z_n$ for order $n$. We can visualize the elements of a finite cyclic group $\langle g \rangle$ of order $n$ as points evenly spaced around a circle, with multiplication corresponding to ``adding angles'' modulo $n$:
 }
 
 \begin{figure}[H]
@@ -145,7 +145,7 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
             \pgfmathsetmacro{\angle}{90 - \k * 360/\n}
             \filldraw (\angle:1) circle (1.5pt);
             \pgfmathsetmacro{\labelangle}{90 - \k * 360/\n}
-            \node at (\labelangle:1.35) {$a^{\k}$};
+            \node at (\labelangle:1.35) {$g^{\k}$};
         }
     % Arrow showing multiplication direction
         \draw[->, thick, blue!60] (80:1.05) arc (80:50:1.05);
@@ -155,7 +155,7 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 \end{figure}
 
 \Corollary{}{
-    The order of an element $a$ in a group $G$ is the smallest positive integer $n$ such that $a^n = e$, if such $n$ exists. Otherwise, $a$ has infinite order.
+    The order of an element $g$ in a group $G$ is the smallest positive integer $n$ such that $g^n = e$, if such $n$ exists. Otherwise, $g$ has infinite order.
 }
 
 \Example{Order of a $k$-cycle}{
@@ -174,19 +174,19 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 \subsubsection{Subgroups of Finite Cyclic Groups}
 
 \Theorem{Subgroups of $\Z_n$}{
-    Let $G = \langle a \rangle$ be a cyclic group of order $n$, and let $b = a^s \in G$. Then $b$ generates a cyclic subgroup $H$ of $G$ containing $n/d$ elements, where $d = \gcd(n, s)$. Moreover, $\langle a^s \rangle = \langle a^t \rangle$ if and only if $\gcd(n, s) = \gcd(n, t)$.
+    Let $G = \langle g \rangle$ be a cyclic group of order $n$, and let $b = g^s \in G$. Then $b$ generates a cyclic subgroup $H$ of $G$ containing $n/d$ elements, where $d = \gcd(n, s)$. Moreover, $\langle g^s \rangle = \langle g^t \rangle$ if and only if $\gcd(n, s) = \gcd(n, t)$.
 }
 
 \Proof{
-    By the classification theorem, $H$ has as many elements as the smallest positive integer $m$ such that $b^m = e$. Now $b^m = (a^s)^m = a^{sm}$, and $a^{sm} = e$ if and only if $n \mid sm$.
+    By the classification theorem, $H$ has as many elements as the smallest positive integer $m$ such that $b^m = e$. Now $b^m = (g^s)^m = g^{sm}$, and $g^{sm} = e$ if and only if $n \mid sm$.
 
     Let $d = \gcd(n, s)$. We want the smallest $m$ such that $n \mid sm$, i.e., such that $\frac{sm}{n} = \frac{(s/d)m}{n/d}$ is an integer. Since $\gcd(s/d, n/d) = 1$ (dividing out the gcd makes them coprime), we need $\frac{n}{d} \mid m$. Thus the smallest such $m$ is $n/d$, and $|H| = n/d$.
 
-    For the second claim: since $\langle a^s \rangle$ has $n/\gcd(n,s)$ elements and there is exactly one subgroup of each order dividing $n$ in a cyclic group, $\langle a^s \rangle = \langle a^t \rangle$ iff $\gcd(n,s) = \gcd(n,t)$.
+    For the second claim: since $\langle g^s \rangle$ has $n/\gcd(n,s)$ elements and there is exactly one subgroup of each order dividing $n$ in a cyclic group, $\langle g^s \rangle = \langle g^t \rangle$ iff $\gcd(n,s) = \gcd(n,t)$.
 }
 
 \Corollary{Generators of $\Z_n$}{
-    If $a$ is a generator of a finite cyclic group $G$ of order $n$, then $a^r$ is also a generator of $G$ if and only if $\gcd(r, n) = 1$, i.e., $r$ is relatively prime to $n$.
+    If $g$ is a generator of a finite cyclic group $G$ of order $n$, then $g^r$ is also a generator of $G$ if and only if $\gcd(r, n) = 1$, i.e., $r$ is relatively prime to $n$.
 }
 
 \Example{}{
@@ -230,7 +230,7 @@ Cyclic groups are fundamental building blocks in group theory. Every finite Abel
 }
 
 \Proof{
-    Since $G$ is cyclic, $H$ is cyclic by the earlier theorem. If $G = \langle a \rangle$ and $H$ is generated by $a^s$, then $|H| = n/\gcd(n,s)$, which divides $n = |G|$.
+    Since $G$ is cyclic, $H$ is cyclic by the earlier theorem. If $G = \langle g \rangle$ and $H$ is generated by $g^s$, then $|H| = n/\gcd(n,s)$, which divides $n = |G|$.
 }
 
 \Note{

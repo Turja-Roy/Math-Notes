@@ -1,0 +1,283 @@
+\documentclass[10pt,landscape]{article}
+\usepackage[a4paper, margin=0.5in]{geometry}
+\usepackage{multicol}
+\usepackage{amsmath,amsfonts,amssymb,mathtools}
+\usepackage{array,booktabs}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\columnsep}{10pt}
+
+\titleformat{\section}{\normalfont\bfseries\small}{}{0pt}{}[\vspace{-4pt}\rule{\linewidth}{0.5pt}]
+\titlespacing{\section}{0pt}{4pt}{2pt}
+\titleformat{\subsection}{\normalfont\bfseries\footnotesize\itshape}{}{0pt}{}
+\titlespacing{\subsection}{0pt}{3pt}{1pt}
+
+\newcommand{\dv}[2]{\dfrac{d#1}{d#2}}
+\newcommand{\ddv}[2]{\dfrac{d^2#1}{d#2^2}}
+\newcommand{\pdv}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\IF}{\mu}
+
+\begin{document}
+\begin{multicols*}{3}
+
+{\centering\large\textbf{ODE Formula Sheet}\par}
+\vspace{4pt}
+
+%==============================================================
+\section{FIRST-ORDER ODEs}
+
+\subsection{Standard Forms}
+\textbf{Derivative form:} $\dfrac{dy}{dx} = f(x,y)$ \quad
+\textbf{Differential form:} $M\,dx + N\,dy = 0$
+
+%--------------------------------------------------------------
+\subsection{Exact Equations}
+$M\,dx + N\,dy = 0$ is \textbf{exact} iff $\displaystyle\pdv{M}{y} = \pdv{N}{x}$
+
+\textbf{Solution:} Find $F(x,y)$ with $F_x = M$, $F_y = N$; then $F(x,y) = c$.
+
+\textbf{Method:} $F = \int M\,\partial x + \phi(y)$, then $F_y = N$ to find $\phi$.
+
+%--------------------------------------------------------------
+\subsection{Integrating Factors}
+
+If $\dfrac{1}{N}\!\left(\pdv{M}{y}-\pdv{N}{x}\right)$ depends on $x$ only:
+\[
+  \mu(x) = \exp\!\left\{\int\frac{1}{N}\!\left(\pdv{M}{y}-\pdv{N}{x}\right)dx\right\}
+\]
+If $\dfrac{1}{M}\!\left(\pdv{N}{x}-\pdv{M}{y}\right)$ depends on $y$ only:
+\[
+  \mu(y) = \exp\!\left\{\int\frac{1}{M}\!\left(\pdv{N}{x}-\pdv{M}{y}\right)dy\right\}
+\]
+
+%--------------------------------------------------------------
+\subsection{Separable Equations}
+$F(x)G(y)\,dx + f(x)g(y)\,dy = 0$
+
+Divide by $f(x)G(y)$ and integrate:
+\[
+  \int\frac{F(x)}{f(x)}\,dx + \int\frac{g(y)}{G(y)}\,dy = c
+\]
+
+%--------------------------------------------------------------
+\subsection{Homogeneous Equations}
+$M(x,y)\,dx + N(x,y)\,dy = 0$ with $M,N$ homogeneous of same degree.
+
+\textbf{Substitution:} $y = vx \;\Rightarrow\; \dfrac{dy}{dx} = v + x\dfrac{dv}{dx}$, reduces to separable in $v,x$.
+
+\textbf{Solution form:} $F\!\left(\dfrac{y}{x}\right) + \ln|x| = c$
+
+%--------------------------------------------------------------
+\subsection{Linear Equations}
+$\dfrac{dy}{dx} + P(x)y = Q(x)$
+
+\textbf{IF:} $\mu = e^{\int P(x)\,dx}$
+
+\textbf{Solution:}
+\[
+  y\,e^{\int P\,dx} = \int e^{\int P\,dx}\,Q(x)\,dx + c
+\]
+
+%--------------------------------------------------------------
+\subsection{Bernoulli Equations}
+$\dfrac{dy}{dx} + P(x)y = Q(x)y^n$ \quad ($n \neq 0,1$)
+
+\textbf{Substitution:} $v = y^{1-n} \;\Rightarrow\; \dfrac{dv}{dx} + (1-n)P(x)v = (1-n)Q(x)$
+(linear in $v$)
+
+%--------------------------------------------------------------
+\subsection{Special Transformation}
+$(a_1 x + b_1 y + c_1)\,dx + (a_2 x + b_2 y + c_2)\,dy = 0$
+
+\textbf{Case 1:} $\dfrac{a_2}{a_1} \neq \dfrac{b_2}{b_1}$. Let $x = X+h$, $y = Y+k$ where $(h,k)$ solves
+$a_1 h+b_1 k+c_1=0$, $a_2 h+b_2 k+c_2=0$. Reduces to homogeneous.
+
+\textbf{Case 2:} $\dfrac{a_2}{a_1} = \dfrac{b_2}{b_1}$. Let $z = a_1 x + b_1 y$. Reduces to separable.
+
+%==============================================================
+\section{HIGHER-ORDER LINEAR ODEs}
+
+\subsection{General Structure}
+$a_0 y^{(n)} + a_1 y^{(n-1)} + \cdots + a_n y = F(x)$
+
+\textbf{General solution:} $y = y_c + y_p$
+
+$y_c = c_1 y_1 + c_2 y_2 + \cdots + c_n y_n$ (complementary function)
+
+$y_p$ = any particular solution (no arbitrary constants)
+
+%--------------------------------------------------------------
+\subsection{Wronskian}
+\[
+  W(f_1,\ldots,f_n) =
+  \begin{vmatrix}
+    f_1 & f_2 & \cdots & f_n \\
+    f_1' & f_2' & \cdots & f_n' \\
+    \vdots & \vdots & \ddots & \vdots \\
+    f_1^{(n-1)} & f_2^{(n-1)} & \cdots & f_n^{(n-1)}
+  \end{vmatrix}
+\]
+$f_1,\ldots,f_n$ linearly independent on $[a,b]$ $\Leftrightarrow$ $W \neq 0$ somewhere on $[a,b]$.
+
+%--------------------------------------------------------------
+\subsection{Reduction of Order}
+Given one solution $f$ of $a_0 y'' + a_1 y' + a_2 y = 0$, let $y = f(x)v$:
+\[
+  g(x) = f(x)\int\frac{\exp\!\left[-\int\frac{a_1}{a_0}\,dx\right]}{[f(x)]^2}\,dx
+\]
+General solution: $y = c_1 f + c_2 g$
+
+%--------------------------------------------------------------
+\subsection{Const. Coeff. Homogeneous: Characteristic Equation}
+$a_0 m^n + a_1 m^{n-1} + \cdots + a_{n-1}m + a_n = 0$
+
+\begin{tabular}{@{}p{0.44\linewidth}p{0.5\linewidth}@{}}
+  \textbf{Root type} & \textbf{Solution contribution} \\
+  \midrule
+  Distinct real $m$ & $e^{mx}$ \\
+  Repeated real $m$ ($k$ times) & $(c_1+c_2 x+\cdots+c_k x^{k-1})e^{mx}$ \\
+  Complex $a\pm bi$ (simple) & $e^{ax}(c_1\sin bx+c_2\cos bx)$ \\
+  Complex $a\pm bi$ ($k$-fold) & $e^{ax}\!\big[(c_1+\cdots+c_k x^{k-1})\sin bx$ \\
+  & \quad $+(c_{k+1}+\cdots+c_{2k}x^{k-1})\cos bx\big]$ \\
+\end{tabular}
+
+%--------------------------------------------------------------
+\subsection{UC Sets for Undetermined Coefficients}
+
+\begin{tabular}{@{}p{0.36\linewidth}p{0.58\linewidth}@{}}
+  \textbf{$F(x)$ term} & \textbf{UC set} \\
+  \midrule
+  $x^n$ & $\{x^n, x^{n-1},\ldots,x,1\}$ \\
+  $e^{ax}$ & $\{e^{ax}\}$ \\
+  $\sin(bx+c)$ or $\cos(bx+c)$ & $\{\sin(bx+c),\cos(bx+c)\}$ \\
+  $x^n e^{ax}$ & $\{x^k e^{ax}: 0\le k\le n\}$ \\
+  $e^{ax}\sin(bx+c)$ & $\{e^{ax}\sin(bx+c), e^{ax}\cos(bx+c)\}$ \\
+  $x^n\sin(bx+c)$ & $\{x^k\sin(bx+c)\}\cup\{x^k\cos(bx+c)\}$, $0\le k\le n$ \\
+  $x^n e^{ax}\sin(bx+c)$ & $\{x^k e^{ax}\sin(bx+c)\}\cup\{x^k e^{ax}\cos(bx+c)\}$, $0\le k\le n$ \\
+\end{tabular}
+
+\textbf{Procedure:}
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=0pt]
+  \item Form UC sets $S_1,\ldots,S_m$ for each term of $F$.
+  \item Drop any $S_j \subseteq S_k$.
+  \item If $S_l$ contains solutions of the homogeneous eq., multiply each member by $x^s$ (smallest $s$ eliminating overlap).
+  \item $y_p = $ linear combo of remaining sets; substitute and solve for coefficients.
+\end{enumerate}
+
+%--------------------------------------------------------------
+\subsection{Variation of Parameters}
+For $a_0 y'' + a_1 y' + a_2 y = F(x)$ with $y_c = c_1 y_1 + c_2 y_2$:
+
+$y_p = v_1(x)y_1(x) + v_2(x)y_2(x)$ where
+\[
+  v_1' = -\frac{F(x)\,y_2(x)}{a_0(x)\,W[y_1,y_2]}, \qquad
+  v_2' = \frac{F(x)\,y_1(x)}{a_0(x)\,W[y_1,y_2]}
+\]
+then integrate (set constants $= 0$).
+
+\textbf{$n$th-order extension:} $y_p = \sum_{k=1}^n v_k y_k$, impose
+$\sum_k v_k' y_k^{(j)} = 0$ for $j=0,\ldots,n-2$ and $\sum_k v_k' y_k^{(n-1)} = F/a_0$.
+
+%==============================================================
+\section{SERIES SOLUTIONS}
+
+\subsection{Ordinary / Singular Points}
+Normalized form: $y'' + P_1(x)y' + P_2(x)y = 0$
+
+$x_0$ \textbf{ordinary} if $P_1, P_2$ analytic at $x_0$; else \textbf{singular}.
+
+$x_0$ \textbf{regular singular} if $(x-x_0)P_1$ and $(x-x_0)^2 P_2$ both analytic at $x_0$.
+
+%--------------------------------------------------------------
+\subsection{Power Series (Ordinary Point $x_0$)}
+
+Assume $y = \displaystyle\sum_{n=0}^\infty c_n(x-x_0)^n$; substitute, reindex, set each coefficient $= 0$ to get recurrence. Two free constants $c_0, c_1$ give two independent solutions; series converges for $|x-x_0| < R$ (distance to nearest singular point).
+
+%--------------------------------------------------------------
+\subsection{Frobenius Method (Regular Singular Point $x_0$)}
+
+Assume $y = \displaystyle\sum_{n=0}^\infty c_n(x-x_0)^{n+r}$, $c_0 \neq 0$.
+
+\textbf{Indicial equation:} lowest-power coefficient $= 0$, gives quadratic $F(r)=0$ with roots $r_1 \ge r_2$.
+
+\begin{tabular}{@{}p{0.38\linewidth}p{0.56\linewidth}@{}}
+  \textbf{Condition on $r_1-r_2$} & \textbf{Second solution $y_2$} \\
+  \midrule
+  $r_1-r_2 \notin \mathbb{Z}_{\ge 0}$ & $(x-x_0)^{r_2}\sum c_n^*(x-x_0)^n$ \\
+  $r_1-r_2 = N > 0$ (integer) & $(x-x_0)^{r_2}\sum c_n^*(x-x_0)^n + C\,y_1\ln|x-x_0|$ ($C$ may be $0$) \\
+  $r_1 = r_2$ & $(x-x_0)^{r_1+1}\sum c_n^*(x-x_0)^n + y_1\ln|x-x_0|$ \\
+\end{tabular}
+
+%--------------------------------------------------------------
+\subsection{Bessel's Equation of Order $p$}
+\[
+  x^2 y'' + x y' + (x^2-p^2)y = 0
+\]
+Indicial roots: $r_{1,2} = \pm p$.
+
+\textbf{Bessel function of the first kind:}
+\[
+  J_p(x) = \sum_{n=0}^\infty \frac{(-1)^n}{n!\,(n+p)!}\left(\frac{x}{2}\right)^{2n+p}
+\]
+($(n+p)! = \Gamma(n+p+1)$ when $p \notin \mathbb{Z}^+$)
+
+$J_0(x) = \displaystyle\sum_{n=0}^\infty \frac{(-1)^n}{(n!)^2}\left(\frac{x}{2}\right)^{2n}$
+
+\textbf{General solution:}
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+  \item $p \notin \mathbb{Z}^+$: $y = C_1 J_p(x) + C_2 J_{-p}(x)$
+  \item $p \in \mathbb{Z}^+$ or $p=0$: $y = C_1 J_p(x) + C_2 Y_p(x)$
+\end{itemize}
+where $Y_0(x) = \dfrac{2}{\pi}\!\left[J_0(x)\!\left(\ln\dfrac{x}{2}+\gamma\right)+\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{2^{2n}(n!)^2}\phi_n\,x^{2n}\right]$,
+
+$\gamma \approx 0.5772$ (Euler's constant), $\phi_n = 1+\tfrac{1}{2}+\cdots+\tfrac{1}{n}$.
+
+\textbf{Key values:} $J_0(0)=1$; $J_p(0)=0$ for $p>0$; $Y_p(x)\to-\infty$ as $x\to 0^+$.
+
+\textbf{Gamma function:} $\Gamma(N)=\int_0^\infty e^{-t}t^{N-1}\,dt$; $\;\Gamma(N+1)=N\Gamma(N)$; $\;\Gamma(n+1)=n!$
+
+%==============================================================
+\section{SYSTEMS OF LINEAR ODEs}
+
+\subsection{Matrix Form}
+$\dfrac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x}$, \quad $\mathbf{A}$ constant $n\times n$.
+
+Try $\mathbf{x} = \boldsymbol{\alpha}e^{\lambda t}$:
+\[
+  (\mathbf{A} - \lambda \mathbf{I})\boldsymbol{\alpha} = \mathbf{0}
+\]
+Non-trivial iff $|\mathbf{A}-\lambda\mathbf{I}|=0$ (characteristic equation).
+
+$2\times2$: $\lambda^2 - \mathrm{tr}(\mathbf{A})\lambda + \det(\mathbf{A}) = 0$
+
+%--------------------------------------------------------------
+\subsection{Distinct Eigenvalues $\lambda_1,\ldots,\lambda_n$}
+\[
+  \mathbf{x} = c_1\boldsymbol{\alpha}^{(1)}e^{\lambda_1 t} + \cdots + c_n\boldsymbol{\alpha}^{(n)}e^{\lambda_n t}
+\]
+Complex $\lambda = a\pm bi$: use $e^{(a\pm bi)t} = e^{at}(\cos bt \pm i\sin bt)$ to get real solutions.
+
+%--------------------------------------------------------------
+\subsection{Repeated Eigenvalue $\lambda$ (multiplicity $m$)}
+
+\textbf{$p = m$ independent eigenvectors:} each gives $\boldsymbol{\alpha}^{(k)}e^{\lambda t}$.
+
+\textbf{$p < m$:} seek generalized solutions. For $m=2$, $p=1$:
+\[
+  \mathbf{x}^{(2)} = (\boldsymbol{\alpha}\,t + \boldsymbol{\beta})e^{\lambda t}
+\]
+where $(\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\alpha}=\mathbf{0}$ and $(\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\beta}=\boldsymbol{\alpha}$.
+
+General solution: $\mathbf{x} = c_1\boldsymbol{\alpha}e^{\lambda t} + c_2(\boldsymbol{\alpha}t+\boldsymbol{\beta})e^{\lambda t}$
+
+For $m=3$, $p=1$: also seek $\left(\boldsymbol{\alpha}\dfrac{t^2}{2}+\boldsymbol{\beta}t+\boldsymbol{\gamma}\right)e^{\lambda t}$
+with $(\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\gamma}=\boldsymbol{\beta}$.
+
+For $m=3$, $p=2$: two eigenvector solutions; third is $(\boldsymbol{\alpha}t+\boldsymbol{\beta})e^{\lambda t}$ where $\boldsymbol{\alpha}=k_1\boldsymbol{\alpha}^{(1)}+k_2\boldsymbol{\alpha}^{(2)}$ chosen so $(\mathbf{A}-\lambda\mathbf{I})\boldsymbol{\beta}=\boldsymbol{\alpha}$ is solvable.
+
+\end{multicols*}
+\end{document}

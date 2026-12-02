@@ -1,0 +1,144 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Isomorphism Theorems    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Isomorphism Theorems}
+
+The isomorphism theorems describe how factor groups interact with subgroups and with one another. They are among the most powerful structural tools in group theory.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The First Isomorphism Theorem  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The First Isomorphism Theorem (Review)}
+
+We have already encountered this result as the Fundamental Homomorphism Theorem (Theorem 12.14). We restate it here in the language of Part IV for easy reference.
+
+\Theorem{First Isomorphism Theorem}{
+    Let $\phi : G \to G'$ be a homomorphism with kernel $K$, and let $\gamma_K : G \to G/K$ be the canonical homomorphism. There is a unique isomorphism $\mu : G/K \to \phi[G]$ such that $\phi(x) = \mu(\gamma_K(x))$ for each $x \in G$.
+}
+
+\Note{
+    In diagram form, $\phi$ factors as $G \xrightarrow{\gamma} G/K \xrightarrow{\mu} \phi[G]$. The quotient $G/K$ collapses exactly the information that $\phi$ forgets, and nothing more.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%
+%  Lattice Lemma    %
+%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Lattice Lemma}
+
+The following lemma establishes a bijection between normal subgroups of $G$ containing $N$ and normal subgroups of $G/N$. It is sometimes called the ``lattice isomorphism theorem'' because it preserves the inclusion ordering.
+
+\Lemma{}{
+    Let $N$ be a normal subgroup of a group $G$ and let $\gamma : G \to G/N$ be the canonical homomorphism. Then the map $\phi$ from the set of normal subgroups of $G$ containing $N$ to the set of normal subgroups of $G/N$, given by $\phi(L) = \gamma[L] = L/N$, is a bijection.
+}
+
+\Proof{
+    If $L$ is a normal subgroup of $G$ with $N \leq L$, then $\gamma[L] = L/N$ is a normal subgroup of $G/N$. Since $N \leq L$, every coset $xN$ with $x \in L$ lies in $L$, so $\gamma^{-1}[\gamma[L]] = L$. Thus if $\phi(L) = \phi(M)$, then $L = \gamma^{-1}[\phi(L)] = \gamma^{-1}[\phi(M)] = M$, and $\phi$ is one-to-one.
+
+    For surjectivity, let $H$ be a normal subgroup of $G/N$. Then $\gamma^{-1}[H]$ is a normal subgroup of $G$ containing $N$ (since $N = \gamma^{-1}[\{N\}] \subseteq \gamma^{-1}[H]$), and $\phi(\gamma^{-1}[H]) = \gamma[\gamma^{-1}[H]] = H$. So $\phi$ is onto.
+}
+
+\Note{
+    The lemma says that the subgroup structure of $G/N$ is a ``copy'' of the part of the subgroup lattice of $G$ that lies above $N$. This is why working with factor groups preserves so much structural information about $G$.
+}
+
+
+%%%%%%%%%%%%%
+%  HN, Join  %
+%%%%%%%%%%%%%
+
+\subsubsection{Joins and Products of Subgroups}
+
+\Definition{Join and Product of Subgroups}{
+    Let $H$ and $N$ be subgroups of a group $G$. The set $HN = \{hn \mid h \in H, n \in N\}$ is called the \textbf{product} of $H$ and $N$. The \textbf{join} $H \vee N$ is the smallest subgroup of $G$ containing both $H$ and $N$.
+}
+
+In general, $HN$ need not be a subgroup. However, normality of one factor remedies this.
+
+\Lemma{}{
+    If $N$ is a normal subgroup of $G$ and $H$ is any subgroup of $G$, then $H \vee N = HN = NH$. Furthermore, if $H$ is also normal in $G$, then $HN$ is normal in $G$.
+}
+
+\Proof{
+    We show $HN$ is a subgroup. Let $h_1 n_1, h_2 n_2 \in HN$. Since $N \trianglelefteq G$, we have $n_1 h_2 = h_2 n_3$ for some $n_3 \in N$. Then $(h_1 n_1)(h_2 n_2) = h_1(n_1 h_2)n_2 = h_1(h_2 n_3)n_2 = (h_1 h_2)(n_3 n_2) \in HN$, so $HN$ is closed. Clearly $e = e \cdot e \in HN$. For inverses, $(hn)^{-1} = n^{-1}h^{-1} = h^{-1}n'$ for some $n' \in N$ (using normality), so $(hn)^{-1} \in HN$. Thus $HN \leq G$, and since $HN$ contains both $H$ and $N$, we get $H \vee N = HN$. A symmetric argument gives $NH = H \vee N$.
+
+    If $H$ is also normal, then for any $g \in G$, $h \in H$, $n \in N$: $g(hn)g^{-1} = (ghg^{-1})(gng^{-1}) \in HN$, so $HN \trianglelefteq G$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Second Isomorphism Theorem  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Second Isomorphism Theorem}
+
+\Theorem{Second Isomorphism Theorem}{
+    Let $H$ be a subgroup of $G$ and let $N$ be a normal subgroup of $G$. Then \[
+        HN / N \cong H / (H \cap N).
+    \]
+}
+
+\Proof{
+    Since $N \trianglelefteq G$ and $N \leq HN$, the factor group $HN/N$ is well-defined. Define $\phi : H \to HN/N$ by $\phi(h) = hN$ for all $h \in H$. This is a homomorphism since $\phi(h_1 h_2) = (h_1 h_2)N = (h_1 N)(h_2 N) = \phi(h_1)\phi(h_2)$.
+
+    \textbf{Surjectivity:} Any element of $HN/N$ is a coset $hnN = hN = \phi(h)$ for some $h \in H$, $n \in N$.
+
+    \textbf{Kernel:} $\ker(\phi) = \{h \in H \mid hN = N\} = \{h \in H \mid h \in N\} = H \cap N$.
+
+    By the First Isomorphism Theorem, $\mu : H/(H \cap N) \to HN/N$ given by $\mu(h(H \cap N)) = hN$ is an isomorphism.
+}
+
+\Example{}{
+    Let $G = \Z \times \Z \times \Z$, $H = \Z \times \Z \times \{0\}$, and $N = \{0\} \times \Z \times \Z$. Then $HN = G$ and $H \cap N = \{0\} \times \Z \times \{0\}$. The theorem gives $G/N \cong H/(H \cap N)$. Both sides are isomorphic to $\Z$.
+}
+
+\Example{}{
+    Let $G = \Z$, $N = \langle n \rangle$, and $H = \langle h \rangle$ where $n, h > 0$. Then $N + H = \langle \gcd(n,h) \rangle$ and $N \cap H = \langle \text{lcm}(n,h) \rangle$. The theorem gives \[
+        \langle \gcd(n,h) \rangle / \langle n \rangle \cong \langle h \rangle / \langle \text{lcm}(n,h) \rangle.
+    \]
+    Comparing orders recovers the number-theoretic identity $n \cdot h = \gcd(n,h) \cdot \text{lcm}(n,h)$.
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Third Isomorphism Theorem  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The Third Isomorphism Theorem}
+
+\Theorem{Third Isomorphism Theorem}{
+    Let $H$ and $K$ be normal subgroups of $G$ with $K \leq H$. Then $H/K$ is a normal subgroup of $G/K$, and \[
+        (G/K) / (H/K) \cong G/H.
+    \]
+}
+
+\Proof{
+    Since $K \leq H$, every coset $gK$ is contained in some coset $gH$. Define $\phi : G/K \to G/H$ by $\phi(gK) = gH$. This map sends a coset of $K$ to the coset of $H$ that contains it.
+
+    \textbf{Homomorphism:} $\phi((g_1 K)(g_2 K)) = \phi((g_1 g_2)K) = (g_1 g_2)H = (g_1 H)(g_2 H) = \phi(g_1 K)\phi(g_2 K)$.
+
+    \textbf{Surjectivity:} For any $gH \in G/H$, we have $\phi(gK) = gH$.
+
+    \textbf{Kernel:} $\ker(\phi) = \{gK \in G/K \mid gH = H\} = \{gK \mid g \in H\} = H/K$.
+
+    By the First Isomorphism Theorem, $(G/K)/(H/K) \cong G/H$.
+}
+
+\Note{
+    Intuitively, collapsing $H$ in $G$ can be done in one step ($G \to G/H$), or in two steps: first collapse $K$ to form $G/K$, then collapse the image $H/K$ inside $G/K$. Either way we reach the same group.
+}
+
+\Example{}{
+    Let $G = \Z_8$, $H = \langle 2 \rangle = \{0, 2, 4, 6\}$, and $K = \langle 4 \rangle = \{0, 4\}$. Then:
+    \begin{itemize}
+        \item $G/K = \{\{0,4\}, \{1,5\}, \{2,6\}, \{3,7\}\} \cong \Z_4$
+        \item $G/H = \{\{0,2,4,6\}, \{1,3,5,7\}\} \cong \Z_2$
+        \item $H/K = \{\{0,4\}, \{2,6\}\} \cong \Z_2$
+        \item $(G/K)/(H/K) = \{\{\{0,4\},\{2,6\}\}, \{\{1,5\},\{3,7\}\}\} \cong \Z_2$
+    \end{itemize}
+    Indeed, $(G/K)/(H/K) \cong G/H \cong \Z_2$, confirming the theorem.
+}

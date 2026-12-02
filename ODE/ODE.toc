@@ -38,3 +38,26 @@
 \contentsline {subsubsection}{\numberline {B}The Method}{53}{subsubsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.4}Variation of Parameters}{58}{subsection.3.4}%
 \contentsline {subsubsection}{\numberline {A}The Method}{58}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {B}Examples}{59}{subsubsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.5}The Cauchy-Euler Equation}{62}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {A}The Equation and the Method of Solution}{62}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {B}Examples}{63}{subsubsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.6}Statements and Proofs of Theorems on the Second-Order Homogeneous Linear Equation}{64}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {A}Main Theorems}{65}{subsubsection.3.6.1}%
+\contentsline {section}{\numberline {4}Series Solutions of Linear Differential Equations}{67}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Power Series Solutions About an Ordinary Point}{67}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {A}Basic Concepts and Results}{67}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {B}The Method}{68}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Solutions About Singular Points; The Method of Frobenius}{70}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {A}Regular Singular Points}{70}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {B}The Method of Frobenius}{71}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Bessel's Equation and Bessel Functions}{75}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {A}Bessel's Equation of Order Zero}{75}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {B}Bessel's Equation of Order $p$}{76}{subsubsection.4.3.2}%
+\contentsline {section}{\numberline {5}Systems of Linear Differential Equations: The Matrix Method}{79}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The Matrix Method: Two Equations in Two Unknown Functions}{80}{subsection.5.1}%
+\contentsline {subsubsection}{\numberline {A}Case of Two Distinct Characteristic Values}{80}{subsubsection.5.1.1}%
+\contentsline {subsubsection}{\numberline {B}Case of a Double Characteristic Value}{81}{subsubsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.2}The Matrix Method: $n$ Equations in $n$ Unknown Functions}{82}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {A}Case of $n$ Distinct Characteristic Values}{82}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {B}Case of Repeated Characteristic Values}{83}{subsubsection.5.2.2}%

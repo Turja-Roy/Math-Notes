@@ -1,0 +1,682 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Series Solutions of Linear Differential Equations    %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Series Solutions of Linear Differential Equations}
+
+In the preceding chapter we learned to solve certain classes of higher-order linear
+differential equations in terms of elementary functions. In general, however, higher-order
+linear equations have no solutions expressible in such a simple manner. One systematic
+means of expressing solutions is through infinite series. This chapter develops methods of
+obtaining solutions in power series form.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Power Series Solutions About an Ordinary Point   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Power Series Solutions About an Ordinary Point}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Basic Concepts and Results       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Basic Concepts and Results}
+
+Consider the second-order homogeneous linear differential equation
+\begin{equation}
+    \label{eq:series-general}
+    \tag{4.1.1}
+    a_0(x)y'' + a_1(x)y' + a_2(x)y = 0.
+\end{equation}
+Writing this in normalized form by dividing by $a_0(x)$,
+\begin{equation}
+    \label{eq:series-normalized}
+    \tag{4.1.2}
+    y'' + P_1(x)y' + P_2(x)y = 0,
+    \qquad
+    P_1 = \frac{a_1}{a_0},\; P_2 = \frac{a_2}{a_0}.
+\end{equation}
+
+\Definition{Analytic Function}{
+A function $f$ is said to be \textbf{analytic at $x_0$} if its Taylor series about $x_0$,
+\[
+    \sum_{n=0}^{\infty} \frac{f^{(n)}(x_0)}{n!}(x - x_0)^n,
+\]
+exists and converges to $f(x)$ for all $x$ in some open interval containing $x_0$.
+Every polynomial, $e^x$, $\sin x$, and $\cos x$ are analytic everywhere. A rational function
+is analytic except where its denominator is zero.
+}
+
+\Definition{Ordinary Point and Singular Point}{
+The point $x_0$ is called an \textbf{ordinary point} of Equation \eqref{eq:series-general} if
+both $P_1$ and $P_2$ in the normalized form \eqref{eq:series-normalized} are analytic at $x_0$.
+If either $P_1$ or $P_2$ (or both) is not analytic at $x_0$, then $x_0$ is called a
+\textbf{singular point} of \eqref{eq:series-general}.
+}
+
+\Example{
+    Consider \[
+        y'' + xy' + (x^2+2)y = 0. \tag{4.1.3}\label{eq:series-ex1}
+    \]
+}{
+    Here $P_1(x) = x$ and $P_2(x) = x^2+2$ are polynomials, hence analytic everywhere.
+    Thus \textbf{all} points are ordinary points.
+}
+
+\Example{
+    Consider \[
+        (x-1)\,y'' + x\,y' + \frac{1}{x(x-1)}\,y = 0.
+    \]
+}{
+    In normalized form: $P_1(x) = \tfrac{x}{x-1}$, $P_2(x) = \tfrac{1}{x(x-1)}$.
+    $P_1$ fails to be analytic at $x=1$; $P_2$ fails at $x=0$ and $x=1$.
+    Thus $x=0$ and $x=1$ are \textbf{singular points}; all other points are ordinary.
+    Note that $x=0$ is a singular point even though $P_1$ is analytic there, because $P_2$
+    is not.
+}
+
+\Theorem{Existence of Power Series Solutions}{
+    \\\textbf{Hypothesis:} The point $x_0$ is an ordinary point of Equation~\ref{eq:series-general}.\\~\\
+    \textbf{Conclusion:} Equation~\ref{eq:series-general} has two nontrivial linearly independent
+    solutions of the form
+    \[
+        y = \sum_{n=0}^{\infty} c_n(x-x_0)^n,
+    \]
+    and these power series converge in some interval $|x - x_0| < R$ ($R > 0$) about $x_0$.
+}
+
+Since Theorem 4.1.3 guarantees two linearly independent power series solutions when $x_0$ is an ordinary point, we may obtain the general solution of \ref{eq:series-general} as their linear combination.
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%  The Method         %
+%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}
+\subsubsection{The Method}
+
+Assuming $x_0$ is an ordinary point of \eqref{eq:series-general} we seek a solution of
+the form
+\begin{equation}
+    \label{eq:series-assumed}
+    \tag{4.1.4}
+    y = \sum_{n=0}^{\infty} c_n(x-x_0)^n.
+\end{equation}
+Since the series converges on some $|x-x_0|<R$, we may differentiate term by term:
+\[
+    y' = \sum_{n=1}^{\infty} n\,c_n(x-x_0)^{n-1}, \qquad
+    y'' = \sum_{n=2}^{\infty} n(n-1)\,c_n(x-x_0)^{n-2}.
+\]
+Substituting into \eqref{eq:series-general}, simplifying by reindexing summations so every
+series is in powers of $(x-x_0)^n$, and collecting like powers, the resulting expression
+takes the form
+\[
+    K_0 + K_1(x-x_0) + K_2(x-x_0)^2 + \cdots = 0.
+\]
+For this to hold for all $x$ in the interval of convergence, every coefficient must vanish:
+$K_i = 0$ for all $i$. This yields a set of conditions on the $c_n$ that typically includes a
+\textbf{recurrence formula} expressing $c_{n+2}$ in terms of earlier coefficients. Two of
+the conditions express $c_2$ in terms of $c_0$ and $c_3$ in terms of $c_1$; then the
+recurrence formula determines all higher coefficients. Since $c_0$ and $c_1$ remain free,
+the solution splits naturally into two linearly independent series corresponding to
+arbitrary $c_0$ and $c_1$.
+
+\Example{
+    Find the power series solution of
+    \[
+        y'' + xy' + (x^2+2)y = 0 \tag{4.1.3}
+    \]
+    in powers of $x$ (about $x_0 = 0$).
+}{
+    We assume $y = \displaystyle\sum_{n=0}^{\infty} c_n x^n$, so
+    \[
+        y' = \sum_{n=1}^{\infty} n\,c_n x^{n-1}, \qquad
+        y'' = \sum_{n=2}^{\infty} n(n-1)\,c_n x^{n-2}.
+    \]
+    Substituting into \eqref{eq:series-ex1}:
+    \[
+        \sum_{n=2}^{\infty} n(n-1)c_n x^{n-2}
+        + \sum_{n=1}^{\infty} n\,c_n x^n
+        + \sum_{n=0}^{\infty} c_n x^{n+2}
+        + 2\sum_{n=0}^{\infty} c_n x^n = 0.
+    \]
+    Reindex the first sum (let $m = n-2$) and the third sum (let $m = n+2$) so all have the
+    exponent $n$:
+    \[
+        \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}\,x^n
+        + \sum_{n=1}^{\infty} n\,c_n x^n
+        + \sum_{n=2}^{\infty} c_{n-2}\,x^n
+        + 2\sum_{n=0}^{\infty} c_n x^n = 0.
+    \]
+    Collecting the $n=0$ and $n=1$ terms separately and writing the remainder:
+    \[
+        (2c_0 + 2c_2) + (3c_1 + 6c_3)\,x
+        + \sum_{n=2}^{\infty}\bigl[(n+2)(n+1)c_{n+2} + (n+2)c_n + c_{n-2}\bigr]x^n = 0.
+    \]
+    Equating each coefficient to zero:
+    \begin{align*}
+        &2c_0 + 2c_2 = 0 &&\Rightarrow\quad c_2 = -c_0, \\
+        &3c_1 + 6c_3 = 0 &&\Rightarrow\quad c_3 = -\tfrac{1}{2}c_1, \\
+        &(n+2)(n+1)c_{n+2} + (n+2)c_n + c_{n-2} = 0,\quad n\ge 2.
+        \tag{4.1.5}\label{eq:series-recurrence}
+    \end{align*}
+    The recurrence formula \eqref{eq:series-recurrence} gives
+    \[
+        c_{n+2} = -\frac{(n+2)c_n + c_{n-2}}{(n+2)(n+1)}, \qquad n \ge 2.
+    \]
+    For $n=2$: $c_4 = -\dfrac{4c_2 + c_0}{12} = -\dfrac{-4c_0 + c_0}{12} = \dfrac{c_0}{4}$.\\[4pt]
+    For $n=3$: $c_5 = -\dfrac{5c_3 + c_1}{20} = -\dfrac{-5c_1/2 + c_1}{20} = \dfrac{3c_1}{40}$.\\[6pt]
+    Substituting these values into the assumed solution and collecting terms in $c_0$ and $c_1$:
+    \[
+        \boxed{y = c_0\!\left(1 - x^2 + \tfrac{1}{4}x^4 + \cdots\right)
+        + c_1\!\left(x - \tfrac{1}{2}x^3 + \tfrac{3}{40}x^5 + \cdots\right)}
+    \]
+    The two series in parentheses are the power series expansions of two linearly independent
+    solutions; $c_0$ and $c_1$ are arbitrary constants, so this is the general solution through
+    terms in $x^5$.
+    Since $P_1(x) = x$ and $P_2(x) = x^2+2$ are analytic for all $x$, both series converge
+    for all $x \in (-\infty, \infty)$.
+}
+
+\Example{
+    Find the power series solution (in powers of $x$) of the initial-value problem
+    \[
+        (x^2 - 1)y'' + 3xy' + xy = 0, \tag{4.1.6}\label{eq:series-ivp-de}
+    \]
+    \[
+        y(0) = 4, \quad y'(0) = 6.
+    \]
+}{
+    Singular points are $x = \pm 1$; all other points are ordinary. We seek a solution
+    in powers of $x$ (about $x_0 = 0$). Assume $y = \displaystyle\sum_{n=0}^{\infty} c_n x^n$.
+    Substituting into \eqref{eq:series-ivp-de} and reindexing:
+    \[
+        -2c_2 + (c_0 + 3c_1 - 6c_3)\,x
+        + \sum_{n=2}^{\infty}\bigl[-(n+2)(n+1)c_{n+2} + n(n+2)c_n + c_{n-1}\bigr]x^n = 0.
+    \]
+    Equating to zero:
+    \begin{align*}
+        c_2 &= 0, \\
+        c_3 &= \frac{c_0 + 3c_1}{6} = \frac{c_0}{6} + \frac{c_1}{2}, \\
+        c_{n+2} &= \frac{n(n+2)c_n + c_{n-1}}{(n+1)(n+2)}, \quad n \ge 2.
+    \end{align*}
+    For $n=2$: $c_4 = \dfrac{0 + c_1}{12} = \dfrac{c_1}{12}$.\\[4pt]
+    For $n=3$: $c_5 = \dfrac{15c_3 + c_2}{20} = \dfrac{3c_3}{4} = \dfrac{c_0}{8} + \dfrac{3c_1}{8}$.\\[6pt]
+    The general solution (through $x^5$) is
+    \[
+        y = c_0\!\left(1 + \tfrac{1}{6}x^3 + \tfrac{1}{8}x^5 + \cdots\right)
+        + c_1\!\left(x + \tfrac{1}{2}x^3 + \tfrac{1}{12}x^4 + \tfrac{3}{8}x^5 + \cdots\right).
+    \]
+    Applying initial conditions: $y(0) = c_0 = 4$ and $y'(0) = c_1 = 6$. Thus
+    \[
+        \boxed{y = 4 + 6x + \tfrac{11}{3}x^3 + \tfrac{1}{2}x^4 + \tfrac{11}{4}x^5 + \cdots}
+    \]
+    This series converges at least for $|x| < 1$ (distance from $x_0=0$ to the nearest
+    singular point $x = \pm 1$).
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Solutions About Singular Points; Frobenius        %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{Solutions About Singular Points; The Method of Frobenius}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Regular Singular Points       %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Regular Singular Points}
+
+When $x_0$ is a singular point of \eqref{eq:series-general}, Theorem 4.1.1 does not apply
+and there is generally no solution of the pure power series form. However, under a
+weaker condition on the nature of the singularity, solutions of the form
+\begin{equation}
+    \label{eq:frobenius-form}
+    \tag{4.2.1}
+    y = |x - x_0|^r \sum_{n=0}^{\infty} c_n(x-x_0)^n,
+\end{equation}
+where $r$ is a (real or complex) constant, can be guaranteed.
+
+\Definition{Regular and Irregular Singular Points}{
+    Consider Equation \eqref{eq:series-general} with singular point $x_0$, and form the
+    products
+    \[
+        (x-x_0)P_1(x) \quad \text{and} \quad (x-x_0)^2 P_2(x).
+    \]
+    If \emph{both} of these products are analytic at $x_0$, then $x_0$ is called a
+    \textbf{regular singular point}. If either (or both) is not analytic at $x_0$, then $x_0$
+    is called an \textbf{irregular singular point}.
+}
+
+\Example{}{
+    For the equation
+    \begin{equation}
+        \label{eq:frobenius-ex1}
+        \tag{4.2.2}
+        2x^2\,y'' - x\,y' + (x-5)y = 0,
+    \end{equation}
+    the normalized form gives $P_1(x) = -\tfrac{1}{2x}$ and $P_2(x) = \tfrac{x-5}{2x^2}$, which
+    are not analytic at $x=0$. Forming the products:
+    \[
+        xP_1(x) = -\tfrac{1}{2}, \qquad x^2P_2(x) = \tfrac{x-5}{2}.
+    \]
+    Both are analytic at $x=0$, so $x=0$ is a \textbf{regular singular point}.
+}
+
+\Example{}{
+    For the equation
+    \[
+        x^2(x-2)^2\,y'' + 2(x-2)\,y' + (x+1)y = 0,
+    \]
+    $P_1 = \tfrac{2}{x^2(x-2)}$ and $P_2 = \tfrac{x+1}{x^2(x-2)^2}$.
+    Singular points are $x=0$ and $x=2$.
+    \begin{itemize}
+        \item At $x=0$: $xP_1 = \tfrac{2}{x(x-2)}$ is not analytic at $x=0$, so $x=0$ is an
+            \textbf{irregular} singular point.
+        \item At $x=2$: $(x-2)P_1 = \tfrac{2}{x^2}$ and $(x-2)^2P_2 = \tfrac{x+1}{x^2}$ are
+            both analytic at $x=2$, so $x=2$ is a \textbf{regular} singular point.
+    \end{itemize}
+}
+
+\Theorem{Existence at Regular Singular Points (Theorem 6.2)}{
+    \\\textbf{Hypothesis:} The point $x_0$ is a regular singular point of \eqref{eq:series-general}.\\~\\
+    \textbf{Conclusion:} Equation \eqref{eq:series-general} has at least one nontrivial solution
+    of the form
+    \[
+        y = |x-x_0|^r \sum_{n=0}^{\infty} c_n(x-x_0)^n,
+    \]
+    where $r$ is a constant that can be determined, valid in some deleted interval
+    $0 < |x-x_0| < R$ about $x_0$.
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  The Method of Frobenius  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}
+\subsubsection{The Method of Frobenius}
+
+With $x_0$ a regular singular point and seeking solutions valid for $0 < x - x_0 < R$
+(so $|x-x_0| = x - x_0$), we write the assumed solution in the form
+\begin{equation}
+    \label{eq:frobenius-assumed}
+    \tag{4.2.3}
+    y = \sum_{n=0}^{\infty} c_n(x-x_0)^{n+r}, \qquad c_0 \neq 0.
+\end{equation}
+Term-by-term differentiation gives
+\[
+    y' = \sum_{n=0}^{\infty}(n+r)\,c_n(x-x_0)^{n+r-1}, \qquad
+    y'' = \sum_{n=0}^{\infty}(n+r)(n+r-1)\,c_n(x-x_0)^{n+r-2}.
+\]
+
+\Note[Outline of the Method of Frobenius]{
+    \begin{enumerate}
+        \item Substitute \eqref{eq:frobenius-assumed} and its derivatives into \eqref{eq:series-general} and simplify to the form
+            \[
+                K_0(x-x_0)^{r+k} + K_1(x-x_0)^{r+k+1} + \cdots = 0.
+            \]
+        \item Set $K_0 = K_1 = \cdots = 0$.
+        \item Setting $K_0 = 0$ (the coefficient of the \emph{lowest} power of $x-x_0$)
+            yields the \textbf{indicial equation}, a quadratic in $r$:
+            \[
+                F(r) = 0.
+            \]
+            Its roots $r_1, r_2$ (with $\operatorname{Re}(r_1) \ge \operatorname{Re}(r_2)$) are
+            called the \textbf{exponents} of the equation.
+        \item Setting $K_n = 0$ for $n \ge 1$ gives a recurrence formula for the $c_n$ in
+            terms of $r$.
+        \item Substitute $r = r_1$ into the recurrence formula and solve for
+            $c_1, c_2, \ldots$ in terms of $c_0$. The resulting series is the first solution
+            $y_1$.
+        \item If $r_2 \neq r_1$, substitute $r = r_2$ and repeat; this may yield a second
+            linearly independent solution $y_2$ of the form \eqref{eq:frobenius-assumed}.
+            Whether this always works depends on $r_1 - r_2$ (see Theorem 4.2.2).
+    \end{enumerate}
+}
+
+\Example{
+    Use the method of Frobenius to find solutions of \eqref{eq:frobenius-ex1} in the interval
+    $0 < x < R$.
+}{
+    Since $x=0$ is a regular singular point, we assume $y = \displaystyle\sum_{n=0}^{\infty} c_n x^{n+r}$, $c_0 \neq 0$. Substituting into \eqref{eq:frobenius-ex1}:
+    \[
+        [2r(r-1) - r - 5]\,c_0\,x^r
+        + \sum_{n=1}^{\infty}\bigl\{[2(n+r)(n+r-1)-(n+r)-5]\,c_n + c_{n-1}\bigr\}x^{n+r} = 0.
+    \]
+    \textbf{Indicial equation} (from the $x^r$ coefficient, since $c_0 \neq 0$):
+    \[
+        2r^2 - 3r - 5 = 0 \implies (2r-5)(r+1) = 0 \implies r_1 = \tfrac{5}{2},\quad r_2 = -1.
+    \]
+    \textbf{Recurrence formula} (from higher powers):
+    \[
+        [2(n+r)(n+r-1)-(n+r)-5]\,c_n + c_{n-1} = 0, \quad n \ge 1.
+    \]
+    \textbf{Solution with $r_1 = 5/2$:} The recurrence simplifies to $n(2n+7)\,c_n + c_{n-1} = 0$, giving
+    \[
+        c_n = -\frac{c_{n-1}}{n(2n+7)}, \quad n \ge 1
+        \implies c_1 = -\frac{c_0}{9},\; c_2 = -\frac{c_0}{198},\; c_3 = -\frac{c_0}{7722},\;\ldots
+    \]
+    \[
+        y_1 = c_0\,x^{5/2}\!\left(1 - \tfrac{1}{9}x + \tfrac{1}{198}x^2 - \tfrac{1}{7722}x^3 + \cdots\right).
+    \]
+    \textbf{Solution with $r_2 = -1$:} The recurrence simplifies to $n(2n-7)\,c_n + c_{n-1} = 0$, giving
+    \[
+        c_n = -\frac{c_{n-1}}{n(2n-7)}, \quad n \ge 1
+        \implies c_1 = 5c_0,\; c_2 = 30c_0,\; c_3 = 90c_0,\;\ldots
+    \]
+    \[
+        y_2 = c_0\,x^{-1}\!\left(1 + 5x + 30x^2 + 90x^3 - \cdots\right).
+    \]
+    Since $r_1 - r_2 = 7/2$ is not zero or a positive integer, $y_1$ and $y_2$ are linearly
+    independent (Theorem 4.2.2, Conclusion 1 below), and the general solution is
+    \[
+        y = C_1 y_1(x) + C_2 y_2(x).
+    \]
+}
+
+Whether the method of Frobenius always produces two linearly independent solutions of the
+form \eqref{eq:frobenius-assumed} depends on the relationship between $r_1$ and $r_2$.
+
+\Theorem{Structure of Solutions at Regular Singular Points (Theorem 6.3)}{
+    Let $x_0$ be a regular singular point of \eqref{eq:series-general}, and let $r_1, r_2$
+    (with $\operatorname{Re}(r_1) \ge \operatorname{Re}(r_2)$) be the roots of the indicial
+    equation. For $0 < x - x_0 < R$:
+    \begin{enumerate}
+        \item \textbf{If $r_1 - r_2 \neq N$} (where $N$ is any nonnegative integer), then there are
+            two linearly independent solutions
+            \[
+                y_1 = (x-x_0)^{r_1}\sum_{n=0}^{\infty} c_n(x-x_0)^n,\quad
+                y_2 = (x-x_0)^{r_2}\sum_{n=0}^{\infty} c_n^*(x-x_0)^n.
+            \]
+        \item \textbf{If $r_1 - r_2 = N > 0$} (positive integer), then one solution is always
+            \[
+                y_1 = (x-x_0)^{r_1}\sum_{n=0}^{\infty} c_n(x-x_0)^n,
+            \]
+            and a linearly independent second solution is of the form
+            \[
+                y_2 = (x-x_0)^{r_2}\sum_{n=0}^{\infty} c_n^*(x-x_0)^n + C\,y_1(x)\ln|x-x_0|,
+            \]
+            where $C$ is a constant that may or may not be zero.
+        \item \textbf{If $r_1 = r_2$}, then one solution is
+            \[
+                y_1 = (x-x_0)^{r_1}\sum_{n=0}^{\infty} c_n(x-x_0)^n,
+            \]
+            and a second linearly independent solution always involves a logarithm:
+            \[
+                y_2 = (x-x_0)^{r_1+1}\sum_{n=0}^{\infty} c_n^*(x-x_0)^n + y_1(x)\ln|x-x_0|.
+            \]
+    \end{enumerate}
+}
+
+\Example{
+    Use the method of Frobenius to find solutions of
+    \begin{equation}
+        \label{eq:frobenius-ex2}
+        \tag{4.2.4}
+        2x^2\,y'' + x\,y' + \left(x^2 - \tfrac{3}{4}\right)y = 0
+    \end{equation}
+    in $0 < x < R$. (Illustrates Conclusion 1.)
+}{
+    $x = 0$ is a regular singular point. Assume $y = \sum_{n=0}^{\infty} c_n x^{n+r}$.
+    Substituting into \eqref{eq:frobenius-ex2} and simplifying:
+    \begin{align*}
+        [2r(r-1)+&r-\tfrac{3}{4}]\,c_0\,x^r \\
+                 &+ [2(r+1)r+(r+1)-\tfrac{3}{4}]\,c_1\,x^{r+1} \\
+                 &+ \sum_{n=2}^{\infty}\bigl\{[2(n+r)(n+r-1)+(n+r)-\tfrac{3}{4}]\,c_n + c_{n-2}\bigr\}x^{n+r} \\
+                 &= 0.
+    \end{align*}
+    \textbf{Indicial equation:} $2r^2 - r - \tfrac{3}{4} = 0 \Rightarrow r_1 = \tfrac{3}{2}$, $r_2 = -\tfrac{1}{2}$.
+
+    Since $r_1 - r_2 = 2$ is a positive integer, Conclusion 2 of Theorem 4.2.2 formally applies. However, working from the \emph{smaller} root first (a worthwhile strategy):
+
+    with $r_2 = -\tfrac{1}{2}$, the coefficient condition for $c_1$ gives $c_1 = 0$, and the recurrence formula $n(2n-5)c_n = -c_{n-2}$ ($n \ge 2$) shows that all odd coefficients vanish. For even indices the recurrence is \[
+        c_{2n} = \frac{c_{2n-2}}{2n(2n-5)}, \quad n \ge 2.
+    \]
+    Writing out the even coefficients, one finds that $c_3 = 0$ introduces a second arbitrary constant into the solution corresponding to $r_2$; this second arbitrary constant turns out to multiply precisely the solution $y_1$ (corresponding to $r_1 = \tfrac{3}{2}$). Hence the solution from $r_2 = -\tfrac{1}{2}$ alone yields the \emph{general} solution (with $C = 0$, so no logarithm arises), giving \[
+        y = C_1 y_1(x) + C_2 y_2(x)
+    \]
+    where
+    \begin{align*}
+        y_1 &= x^{3/2}\!\left[1 + \sum_{n=1}^{\infty}\frac{(-1)^n x^{2n}}{[2\cdot4\cdots(2n)][5\cdot7\cdots(2n+3)]}\right] \\
+        y_2 &= x^{-1/2}\!\left[1 - \frac{x^2}{2} - \sum_{n=3}^{\infty}\frac{x^{2n}}{[2\cdot4\cdots(2n)][3\cdot5\cdots(2n-3)]}\right].
+    \end{align*}
+}
+
+\Example{
+    Use the method of Frobenius to find solutions of
+    \begin{equation}
+        \label{eq:frobenius-ex3}
+        \tag{4.2.5}
+        x^2\,y'' + (x^2 - 3x)\,y' + 3y = 0
+    \end{equation}
+    in $0 < x < R$. (\emph{Illustrates Conclusion 2 with $C \neq 0$.})
+}{
+    $x = 0$ is a regular singular point. Assume $y = \sum_{n=0}^{\infty} c_n x^{n+r}$.
+    Substituting into \eqref{eq:frobenius-ex3}:
+    \[
+        [r(r-1) - 3r + 3]\,c_0\,x^r
+        + \sum_{n=1}^{\infty}\bigl\{[(n+r)(n+r-1)-3(n+r)+3]\,c_n + (n+r-1)\,c_{n-1}\bigr\}x^{n+r} = 0.
+    \]
+    \textbf{Indicial equation:} $r^2 - 4r + 3 = 0 \Rightarrow r_1 = 3$, $r_2 = 1$.
+
+    \textbf{Solution with $r_1 = 3$:} The recurrence $c_n = -c_{n-1}/n$ gives
+    $c_n = (-1)^n c_0/n!$, so the series sums to a recognizable closed form:
+    \[
+        y_1 = c_0\,x^3 \sum_{n=0}^{\infty} \frac{(-x)^n}{n!} = c_0\,x^3 e^{-x}.
+    \]
+
+    \textbf{Attempt with $r_2 = 1$:} The recurrence $n(n-2)c_n + nc_{n-1} = 0$ ($n \ge 1$) for
+    $n = 2$ gives $0 \cdot c_2 + 2c_1 = 0$, forcing $c_1 = 0$; but $c_1 = c_0$, so $c_0 = 0$,
+    a contradiction. No solution of the form \eqref{eq:frobenius-assumed} exists for $r_2 = 1$.
+    By Theorem 4.2.2 (Conclusion 2), the second linearly independent solution must involve
+    a logarithm ($C \neq 0$):
+    \[
+        y_2 = x^{-p} \sum_{n=0}^{\infty} c_n^* x^n + C\,y_1(x)\ln x
+    \]
+    for some $C \neq 0$.\\[6pt]
+    We find $y_2$ by the method of reduction of order. Setting $y = x^3 e^{-x} v$ in
+    \eqref{eq:frobenius-ex3} and letting $w = v'$, we arrive at the first-order equation
+    \[
+        x\,\frac{dw}{dx} + (3 - x)\,w = 0,
+    \]
+    which has the particular solution $w = x^{-3}e^x$. Integrating the Maclaurin series for
+    $x^{-3}e^x$ term by term yields
+    \[
+        y_2 = \left(-\tfrac{1}{2}x^{-1} - \tfrac{1}{2}x^{-2} + \cdots\right) + \tfrac{1}{2}\,x^3 e^{-x}\ln x,
+    \]
+    so indeed $C = \tfrac{1}{2} \neq 0$ and the general solution is
+    \[
+        y = C_1\,x^3 e^{-x} + C_2\,y_2(x).
+    \]
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bessel's Equation and Bessel Functions  %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}\rule{3in}{1pt}
+\subsection{Bessel's Equation and Bessel Functions}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bessel's Equation of Order 0   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Bessel's Equation of Order Zero}
+
+The differential equation
+\begin{equation}
+    \label{eq:bessel-general}
+    \tag{4.3.1}
+    x^2\,y'' + x\,y' + (x^2 - p^2)\,y = 0,
+\end{equation}
+where $p$ is a parameter, is called \textbf{Bessel's equation of order $p$}. Any solution of
+\eqref{eq:bessel-general} is called a \textbf{Bessel function of order $p$}. Bessel's equation
+and Bessel functions arise throughout physics and engineering.
+
+When $p = 0$, Equation \eqref{eq:bessel-general} reduces to \textbf{Bessel's equation of order zero}:
+\begin{equation}
+    \label{eq:bessel-zero}
+    \tag{4.3.2}
+    x\,y'' + y' + x\,y = 0.
+\end{equation}
+The point $x = 0$ is a regular singular point (verify: $xP_1 = 1$ and $x^2P_2 = x^2$ are
+analytic at $x = 0$). We seek solutions valid for $0 < x < R$, so assume
+\[
+    y = \sum_{n=0}^{\infty} c_n x^{n+r}, \qquad c_0 \neq 0.
+\]
+Differentiating and substituting into \eqref{eq:bessel-zero} (equivalently into $x^2y'' + xy' + x^2y = 0$):
+\[
+    \sum_{n=0}^{\infty}(n+r)^2\,c_n\,x^{n+r-1} + \sum_{n=0}^{\infty} c_n\,x^{n+r+1} = 0.
+\]
+Reindexing the second sum:
+\[
+    r^2\,c_0\,x^{r-1} + (1+r)^2\,c_1\,x^r + \sum_{n=2}^{\infty}\bigl[(n+r)^2\,c_n + c_{n-2}\bigr]x^{n+r-1} = 0.
+\]
+\textbf{Indicial equation} ($r^2 = 0$): equal roots $r_1 = r_2 = 0$.
+
+From the $x^r$ coefficient: $(1+r)^2 c_1 = 0 \Rightarrow c_1 = 0$ (at $r=0$).
+
+\textbf{Recurrence formula:} $(n+r)^2 c_n + c_{n-2} = 0 \Rightarrow c_n = -c_{n-2}/(n+r)^2$.
+
+Setting $r = 0$: $c_n = -c_{n-2}/n^2$. Since $c_1 = 0$, all odd coefficients vanish, and
+\[
+    c_{2n} = \frac{(-1)^n c_0}{(2^n n!)^2} = \frac{(-1)^n c_0}{2^{2n}(n!)^2}.
+\]
+Setting $c_0 = 1$ gives the first solution, called the \textbf{Bessel function of the first kind
+of order zero} and denoted $J_0$:
+\begin{equation}
+    \label{eq:J0}
+    \tag{4.3.3}
+    \boxed{J_0(x) = \sum_{n=0}^{\infty} \frac{(-1)^n}{(n!)^2}\left(\frac{x}{2}\right)^{2n}
+    = 1 - \frac{x^2}{4} + \frac{x^4}{64} - \frac{x^6}{2304} + \cdots}
+\end{equation}
+
+Since the roots of the indicial equation are equal ($r_1 = r_2 = 0$), Conclusion 3 of
+Theorem 4.2.2 guarantees that a second linearly independent solution must be of the form
+\[
+    y_2 = x\sum_{n=0}^{\infty} c_n^* x^n + J_0(x)\ln x.
+\]
+By the method of reduction of order (Theorem 3.1.7 with $f = J_0$):
+\[
+    y_2(x) = J_0(x) \int \frac{1}{[J_0(x)]^2\,x}\,dx.
+\]
+Expanding $1/[J_0(x)]^2\,x$ as a Maclaurin series and integrating term by term, one finds
+\[
+    y_2(x) = J_0(x)\ln x + \frac{x^2}{2} - \frac{3x^4}{128} + \frac{11x^6}{13824} - \cdots
+\]
+It can be shown that the general coefficient in this series is
+\[
+    y_2(x) = J_0(x)\ln x + \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{2^{2n}(n!)^2}\left(1 + \frac{1}{2} + \cdots + \frac{1}{n}\right)x^{2n}.
+\]
+The standard second solution of \eqref{eq:bessel-zero} is not $y_2$ directly, but a
+particular linear combination defined by
+\begin{equation}
+    \label{eq:Y0}
+    \tag{4.3.4}
+    Y_0(x) = \frac{2}{\pi}\left[y_2(x) + (\gamma - \ln 2)\,J_0(x)\right],
+\end{equation}
+where $\gamma \approx 0.5772$ is \textbf{Euler's constant}, defined by
+$\gamma = \lim_{n\to\infty}\bigl(1 + \tfrac{1}{2} + \cdots + \tfrac{1}{n} - \ln n\bigr)$.
+The function $Y_0$ is called the \textbf{Bessel function of the second kind of order zero}
+(Weber's form). Explicitly:
+\begin{equation}
+    \tag{4.3.5}
+    Y_0(x) = \frac{2}{\pi}\left[J_0(x)\!\left(\ln\frac{x}{2}+\gamma\right)
+    + \sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{2^{2n}(n!)^2}\!\left(1+\frac{1}{2}+\cdots+\frac{1}{n}\right)x^{2n}\right].
+\end{equation}
+Therefore, the \textbf{general solution} of Bessel's equation of order zero for $0 < x < R$ is
+\begin{equation}
+    \tag{4.3.6}
+    y = c_1 J_0(x) + c_2 Y_0(x).
+\end{equation}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Bessel's Equation of Order p   %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{20pt}
+\subsubsection{Bessel's Equation of Order $p$}
+
+We now consider Equation \eqref{eq:bessel-general} for $p > 0$, seeking solutions valid for
+$0 < x < R$. The point $x = 0$ is again a regular singular point (verify directly).
+Assuming $y = \sum_{n=0}^{\infty} c_n x^{n+r}$ and substituting, we obtain
+\[
+    (r^2-p^2)\,c_0\,x^r + [(r+1)^2-p^2]\,c_1\,x^{r+1}
+    + \sum_{n=2}^{\infty}\bigl\{[(n+r)^2-p^2]\,c_n + c_{n-2}\bigr\}x^{n+r} = 0.
+\]
+\textbf{Indicial equation:} $r^2 - p^2 = 0 \Rightarrow r_1 = p > 0,\; r_2 = -p$.
+
+From the $x^{r+1}$ coefficient: $[(r+1)^2 - p^2]c_1 = 0$. For $r = r_1 = p$: $(2p+1)c_1 = 0$,
+so $c_1 = 0$ (since $p > 0$). All odd coefficients then vanish.
+
+\textbf{Recurrence formula} (for $r = p$): $n(n+2p)c_n + c_{n-2} = 0$, giving
+\[
+    c_{2n} = \frac{(-1)^n c_0}{2^{2n}\,n!\,(1+p)(2+p)\cdots(n+p)}, \qquad n \ge 1.
+\]
+
+\Definition{The Gamma Function}{
+    For $N > 0$ the \textbf{gamma function} is defined by the convergent improper integral
+    \[
+        \Gamma(N) = \int_0^{\infty} e^{-t}\,t^{N-1}\,dt.
+    \]
+    For positive integers: $\Gamma(N+1) = N!$. The gamma function satisfies the
+    \textbf{recurrence relation}
+    \[
+        \Gamma(N+1) = N\,\Gamma(N) \qquad (N > 0),
+    \]
+    which extends the definition to all $N \neq 0, -1, -2, \ldots$ The expression $(n+p)!$ is
+    defined to mean $\Gamma(n+p+1)$ when $p$ is not a positive integer.
+}
+
+Using the gamma function, the coefficient $c_{2n}$ with $c_0 = 1/(2^p\,p!)$ gives the
+important particular solution called the \textbf{Bessel function of the first kind of order $p$}:
+\begin{equation}
+    \label{eq:Jp}
+    \tag{4.3.7}
+    \boxed{J_p(x) = \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,(n+p)!}\left(\frac{x}{2}\right)^{2n+p}}
+\end{equation}
+where $(n+p)! = \Gamma(n+p+1)$ if $p$ is not a positive integer.
+
+\textbf{Finding a second independent solution.} The exponents are $r_1 = p$ and $r_2 = -p$
+with $r_1 - r_2 = 2p$.
+
+\begin{enumerate}
+    \item \textbf{If $p$ is \emph{not} a positive integer}, then $2p$ is not a positive integer.
+        Setting $r = r_2 = -p$ in the recurrence gives a second independent solution
+        denoted $J_{-p}$, obtained from \eqref{eq:Jp} by replacing $p$ with $-p$:
+        \begin{equation}
+            \label{eq:J-p}
+            \tag{4.3.8}
+            J_{-p}(x) = \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,(n-p)!}\left(\frac{x}{2}\right)^{2n-p},
+        \end{equation}
+        where $(n-p)! = \Gamma(n-p+1)$. The general solution of \eqref{eq:bessel-general} is
+        \[
+            y = C_1 J_p(x) + C_2 J_{-p}(x).
+        \]
+
+    \item \textbf{If $p$ is a positive integer}, then $r_1 - r_2 = 2p$ is a positive integer.
+        The second linearly independent solution must include a logarithm and is found by the
+        method of reduction of order. The standard choice of second solution is the
+        \textbf{Bessel function of the second kind of order $p$} (Weber's form), denoted $Y_p$
+        and defined by
+        \begin{equation}
+            \label{eq:Yp}
+            \tag{4.3.9}
+            Y_p(x) = \frac{2}{\pi}\left[J_p(x)\!\left(\ln\frac{x}{2}+\gamma\right)
+                - \frac{1}{2}\sum_{n=0}^{p-1}\frac{(p-n-1)!}{n!}\!\left(\frac{x}{2}\right)^{2n-p}
+                - \frac{1}{2}\sum_{n=0}^{\infty}\frac{(-1)^n\!\left(\phi_n + \phi_{n+p}\right)}{n!\,(n+p)!}
+            \!\left(\frac{x}{2}\right)^{2n+p}\right],
+        \end{equation}
+        where $\phi_0 = 0$ and $\phi_m = 1 + \tfrac{1}{2} + \cdots + \tfrac{1}{m}$ for $m \ge 1$.
+        The general solution of \eqref{eq:bessel-general} is then
+        \[
+            y = C_1 J_p(x) + C_2 Y_p(x).
+        \]
+\end{enumerate}
+
+\Note{
+    The functions $J_p$ and $Y_p$ have been extensively tabulated. Key properties:
+    \begin{itemize}
+        \item $J_0(0) = 1$; $J_p(0) = 0$ for $p > 0$; $Y_0(x) \to -\infty$ and $Y_p(x) \to -\infty$ as $x \to 0^+$.
+        \item For large $x$, $J_p$ and $Y_p$ each exhibit \textbf{damped oscillatory} behavior; the
+            positive zeros of $J_p$ and $J_{p+1}$ separate each other.
+        \item Special case: $J_1(x) = \displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{n!(n+1)!}\left(\frac{x}{2}\right)^{2n+1}$.
+    \end{itemize}
+}
